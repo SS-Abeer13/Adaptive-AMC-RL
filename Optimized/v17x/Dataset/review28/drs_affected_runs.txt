@@ -1,0 +1,60 @@
+B4 -- Training runs that used the RTT 8 trainer path with the post-transmit scheduled rate
+(Optimized/v17/DeepA2C_Shared_v17.m lines 429-435)
+Generated 28 Nov 2026 by static code analysis and stored-environment reads; no runs.
+
+1. When the lines execute
+   v17/DeepA2C_Shared_v17.m:195  useRTT = isfield(env, 'harq_rtt') && env.harq_rtt > 0;
+   v17/DeepA2C_Shared_v17.m:197  useScheduledPF = isfield(env, 'pf_avg') && strcmpi(env.pf_avg, 'scheduled');
+   v17/DeepA2C_Shared_v17.m:389  if useRTT                      (block 389-606, parsed by keyword matching)
+   v17/DeepA2C_Shared_v17.m:416  [H, Q, bl1, isRetxTx] = harqTransmit_v17(...)   (transmit happens first)
+   v17/DeepA2C_Shared_v17.m:425  if useScheduledPF               (block 425-472; its else at 442)
+   v17/DeepA2C_Shared_v17.m:429-435:
+        if isRetxTx(sch_u)
+            retx_p = find(H.proc_isRetx(sch_u, :));
+            if ~isempty(retx_p)
+                r_sched(sch_u) = H.proc_tbs(sch_u, retx_p(1)) * 1e-3;
+            else
+                r_sched(sch_u) = tbsFromMCSandRB_v17(H.proc_mcs(sch_u, 1), rb(sch_u)) * 1e-3;
+            end
+   => The lines run in training iff env.harq_rtt > 0 AND env.pf_avg = 'scheduled'.
+
+2. Environments (stored, read from the .mat files with h5py)
+   v17/Dataset/results_v17_M1_dl_rtt8.mat  results.env: harq_rtt 8, harq_nproc 8, pf_avg 'scheduled'   -> AFFECTED
+   v17/Dataset/results_v17_M3_gp_rtt8.mat  results.env: harq_rtt 8, harq_nproc 8, pf_avg 'scheduled'   -> AFFECTED
+   v17/Dataset/results_v17_M2_dl_rtt0.mat  results.env: harq_rtt 0, pf_avg 'scheduled'                  -> not affected (useRTT false)
+   v17/Dataset/results_v17_M4_gp_rtt0.mat  results.env: harq_rtt 0, pf_avg 'scheduled'                  -> not affected
+   v17x/Dataset/ckpt/g10/calib_single_G2_hi_d10.mat out.env: harq_rtt 8, pf_avg 'scheduled', pkt_bits 14000, deadline 10
+   v17x/Dataset/ckpt/g10/calib_single_G3_lo_d18.mat out.env: harq_rtt 8, pf_avg 'scheduled', pkt_bits 8000, deadline 18
+   Source of pf_avg: v17/v17_setup.m:19  'pf_avg', 'scheduled', 'drain', true, ... (common to all v17 cases)
+   RTT: v17/v17_setup.m:39 (M1 harq_rtt = 8), :47 (M2 = 0), :54 (M3 = 8), :61 (M4 = 0)
+   No v17x stage assigns harq_rtt or pf_avg before training (grep "harq_rtt\s*=|pf_avg\s*=" over
+   Optimized/v17x/stage_*.m: only stage_a6.m:80-81 and eot/eval_pfdiag_eot.m:57, neither of which trains).
+   v17x checkpoints (ckpt/*/train_*.mat) store the networks only, not the env; the env is inherited as below.
+
+3. Affected training runs (policies used in results; smoke/preflight/test runs excluded)
+   stage / policy                         | seeds (training seed values)        | episodes | evidence
+   ---------------------------------------+-------------------------------------+----------+--------------------------------------------
+   v17 M1_dl_rtt8, primary residual A2C   | 10: baseSeed 20042 + 200 + s = 20243-20252 | 3000 | v17_setup.m:39-41; runComparison_v17.m:532,537
+   v17 M1_dl_rtt8, offset A2C (a2co)      | 10: 20042 + 500 + s = 20543-20552   | 800      | v17_setup.m:42; runComparison_v17.m:80-81,561,567
+   v17 M1_dl_rtt8, residual A2C 800 ep    | 10: 20042 + 300 + s = 20343-20352   | 800      | v17_setup.m:43; runComparison_v17.m:571,573,577
+   v17 M3_gp_rtt8, primary residual A2C   | 10: 22042 + 200 + s = 22243-22252   | 800      | v17_setup.m:54-57; runComparison_v17.m:537
+   v17 M3_gp_rtt8, offset A2C (a2co)      | 5:  22042 + 500 + s = 22543-22547   | 800      | v17_setup.m:56; runComparison_v17.m:561,567
+   NR1 (non-oracle base, M1 traces)       | 10: 24042 + 200 + s = 24243-24252   | 3000     | stage_nr1.m:14,17-18,21,23,48,80,86
+   NR2 (confirmatory)                     | 10: 25042 + 200 + s = 25243-25252   | 3000     | stage_nr2.m:19,22-23,26,28,41,297-305
+   R5, NR2 seeds 11-20                    | 10: 25042 + 210 + sp = 25253-25262  | 3000     | stage_r5_seeds.m:23,26-27,31,41,49-55,107-111
+   G10, G2_hi_d10 (M1 recipe)             | 5:  31042 + 200 + s = 31243-31247   | 3000     | stage_g10.m:13,16-17,20-21,33,92-96,413-418
+   G10, G3_lo_d18 (M1 recipe)             | 5:  32042 + 200 + s = 32243-32247   | 3000     | stage_g10.m:100-101,413-418
+   NR-G10, G2_hi_d10                      | 5:  33042 + 200 + s = 33243-33247   | 3000     | stage_nr_g10.m:14,17-18,21-22,39,52,100-101,116-120
+   NR-G10, G3_lo_d18                      | 5:  34042 + 200 + s = 34243-34247   | 3000     | stage_nr_g10.m:104-105,116-120
+   R5, G2 seeds 6-10                      | 5:  33042 + 205 + sp = 33248-33252  | 3000     | stage_r5_seeds.m:76-91,107-111
+   R5, G3 seeds 6-10                      | 5:  34042 + 205 + sp = 34248-34252  | 3000     | stage_r5_seeds.m:76-91,107-111
+   R6, RL-full (residual -2..+4)          | 10: 27042 + 200 + s = 27243-27252   | 3000     | stage_r6_fullaction.m:30,43,53-56,58,192-201
+
+   Total: 15 policy groups, 120 trained policies.
+
+4. Not affected
+   v17 M2_dl_rtt0 and M4_gp_rtt0 (RTT 0: useRTT false); all earlier versions (v9-v16 use their own
+   trainer files, not DeepA2C_Shared_v17.m); the supervised learners (R1, R1b, R1c; no A2C training);
+   W1, G6, A1, A3, A6, HR1, S-EOT/D-PF, FT, S-SYM, T-GBT (evaluation or analysis only, no DeepA2C_Shared_v17 call
+   in their stage files). Smoke/preflight calls (stage_*_preflight.m, stage_r6_fullaction.m:157) and
+   v17 test_*.m scripts also execute the path but produce no reported policy.
