@@ -8,7 +8,7 @@ RL's advantage shrinks at each rung of the ladder and turns into a loss at the t
 \end{figure}
 
 \subsection{Rung~\lit{1}: RL against OLLA}\label{sec:rung1}
-Against OLLA, RL looks strong, but much of the gap is OLLA's slow start and a missing calibration. The original policy beats OLLA by \nosign{\NWoneOLLAWarmMar}\,\% after a \NWoneTTI-TTI warm-up, against \nosign{\NWoneOLLAColdMar}\,\% from a cold start. A single calibrated offset already captures \NMoneCalibShareFixed\,\% of the RL policy's gain over OLLA. A comparison with OLLA alone therefore credits learning with what calibration provides. The next rung gives the comparator that calibration.
+Against OLLA, RL looks strong, but much of the gap is OLLA's slow start and a missing calibration. The original policy beats OLLA by \nosign{\NWoneOLLAWarmMar}\,\% after a \NWoneTTI-TTI warm-up, against \nosign{\NWoneOLLAColdMar}\,\% from a cold start. A single calibrated offset already captures \NMoneCalibShareFixed\,\% of the original policy's gain over cold-start OLLA (Table~\ref{tab:m1}). A comparison with OLLA alone therefore credits learning with what calibration provides. The next rung gives the comparator that calibration.
 
 \subsection{Rung~\lit{2}: RL against calibrated rules}\label{sec:rung2}
 Once the rules are calibrated well, the original policy's win becomes a coin flip across seeds. Its margin over the combined table is \NGsixCtxJMar\,\%, and only \NGsixCtxJAbove{} of \NCfgSeeds{} seeds are ahead (hierarchical interval [\NGsixCtxJHierLo, \NGsixCtxJHierHi]\,\%). The richer table, more than the larger calibration budget, shrank the margin: re-calibrating the Context table alone moved it only from \nosign{\NMonePrimCtxMar}\,\% to \nosign{\NGsixCtxDMar}\,\% (Appendix~\ref{app:tables}).
@@ -18,7 +18,7 @@ The RL policy, which starts from the calibrated Fixed offset instead of the orac
 What the policy learned is a deadline-aware gamble. It raises the MCS one step in \NPSDAllPlus\,\% of decisions, and in \NPSDSlackLoPlus\,\% when the deadline is close. This is consistent with a simple rule: a larger transport block is worth a higher risk of failure when there is no time for a second attempt. This is a per-decision trade-off, which raises the question of whether a simpler learner could estimate it directly.
 
 \subsection{Rung~\lit{3}: RL against a supervised one-step learner}\label{sec:rung3}\label{sec:learners}
-The supervised one-step learner, trained only on ACK/NACK, beats RL. With the same actions, the RL policy delivers \NPSGbtResAckAdv\,\% fewer packets on time, and none of its \NCfgSeeds{} seeds is ahead (Table~\ref{tab:attrib}). This is the main result of the paper. Four questions test it.
+The supervised one-step learner, trained only on ACK/NACK, beats RL. This is the main result of the paper, and the cleanest evidence for it comes from the fresh-trace bank, evaluated once after every policy was frozen. With the same actions, RL delivered \NFtResGapPp{} percentage points fewer packets on time than the mean of the learner's four training draws, about \NFtResGapPerK{} packets per \lit{1000}. Every draw beat RL, and none of the \NCfgSeeds{} RL seeds was ahead of any draw (Table~\ref{tab:ftdraw}). On the confirmation traces the picture is the same: against the first training draw, RL delivers \NPSGbtResAckAdv\,\% fewer packets on time, again with no seed ahead (Table~\ref{tab:attrib}). Four questions test the result.
 
 \begin{table}[t]
 \caption{Residual A2C against rules and supervised learners on the confirmation traces}\label{tab:attrib}
@@ -30,11 +30,34 @@ Comparator & On-time & RL margin (\%) [hier.\ CI] & RL seeds ahead\\
 \midrule
 Combined table & \NPSOntCtxJ & +\NRtwo{margin_ctxj}\enspace[\NRtwo{hier_lo}, \NRtwo{hier_hi}] & \NRtwo{seeds_above}\\
 Designed rule & \NPSOntRuleCal & \NPSRuleCalMar\enspace[\NPSRuleCalHierLo, \NPSRuleCalHierHi] & \NPSRuleCalSeeds\\
-Supervised, restricted & \NPSOntGbtResAck & \NPSGbtResAckMar\enspace[\NPSGbtResAckHierLo, \NPSGbtResAckHierHi] & \NPSGbtResAckSeeds\\
-Supervised, full & \NPSOntGbtFullAck & \NPSGbtFullAckMar\enspace[\NPSGbtFullAckHierLo, \NPSGbtFullAckHierHi] & \NPSGbtFullAckSeeds\\
+Supervised, restricted (draw~\lit{1}) & \NPSOntGbtResAck & \NPSGbtResAckMar\enspace[\NPSGbtResAckHierLo, \NPSGbtResAckHierHi] & \NPSGbtResAckSeeds\\
+Supervised, full (draw~\lit{1}) & \NPSOntGbtFullAck & \NPSGbtFullAckMar\enspace[\NPSGbtFullAckHierLo, \NPSGbtFullAckHierHi] & \NPSGbtFullAckSeeds\\
 \bottomrule
 \end{tabular}\\[2pt]
-\parbox{\columnwidth}{\scriptsize Residual A2C reaches \NPSOntNRtwo{} on time (mean of \NCfgSeeds{} seeds). Hierarchical \NLevHier\,\% CI over seeds and traces. A negative margin means that the comparator delivers more packets on time. Learners trained on simulator labels and fairness indices: supplement.}
+\parbox{\columnwidth}{\scriptsize Residual A2C reaches \NPSOntNRtwo{} on time (mean of \NCfgSeeds{} seeds). Hierarchical \NLevHier\,\% CI over seeds and traces. A negative margin means that the comparator delivers more packets on time. Supervised rows: the first of four training draws; Table~\ref{tab:r1c} gives the mean of all four. Learners trained on simulator labels and fairness indices: supplement.}
+\end{table}
+
+\begin{table}[t]
+\caption{Fresh-trace bank: RL against each training draw of the supervised learner}\label{tab:ftdraw}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Draw & Difference (pp) & RL margin (\%) & hier.\ \NLevHier\,\% CI (\%)\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Same actions: residual A2C against the restricted learner}}\\
+\lit{1} & \NFtResDrawOnePp & \NFtResDrawOneMar & [\NFtResDrawOneLo, \NFtResDrawOneHi]\\
+\lit{2} & \NFtResDrawTwoPp & \NFtResDrawTwoMar & [\NFtResDrawTwoLo, \NFtResDrawTwoHi]\\
+\lit{3} & \NFtResDrawThreePp & \NFtResDrawThreeMar & [\NFtResDrawThreeLo, \NFtResDrawThreeHi]\\
+\lit{4} & \NFtResDrawFourPp & \NFtResDrawFourMar & [\NFtResDrawFourLo, \NFtResDrawFourHi]\\
+\multicolumn{4}{@{}l}{\emph{Full actions: RL-full against the full learner}}\\
+\lit{1} & \NFtFullDrawOnePp & \NFtFullDrawOneMar & [\NFtFullDrawOneLo, \NFtFullDrawOneHi]\\
+\lit{2} & \NFtFullDrawTwoPp & \NFtFullDrawTwoMar & [\NFtFullDrawTwoLo, \NFtFullDrawTwoHi]\\
+\lit{3} & \NFtFullDrawThreePp & \NFtFullDrawThreeMar & [\NFtFullDrawThreeLo, \NFtFullDrawThreeHi]\\
+\lit{4} & \NFtFullDrawFourPp & \NFtFullDrawFourMar & [\NFtFullDrawFourLo, \NFtFullDrawFourHi]\\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize \NCfgEval{} traces generated after all policies were frozen. Difference: RL on-time ratio minus the learner's, in percentage points (pp); negative favours the learner. RL: mean of \NCfgSeeds{} seeds (\NFtOntNRtwo{} for residual A2C, \NFtOntRLfull{} for RL-full). The interval resamples seeds and traces for each fixed training draw, so it does not include the variation between draws; the four rows show that variation. RL seeds ahead of any draw: \lit{0} of \NCfgSeeds.}
 \end{table}
 
 \emph{Is it the action set? No.} The full learner may choose offsets that the RL policy cannot reach, so we gave RL the same range (RL-full). RL-full used the wider range in \NRsixOutside\,\% of its decisions, yet still delivered \NRsixFullLossMin--\NRsixFullLossMax\,\% fewer packets on time than the supervised learner, with no seed ahead (Table~\ref{tab:r6}). Extra actions do not help RL find the trade-off.
@@ -57,10 +80,10 @@ Draw & RL-full margin (\%) & hier.\ \NLevHier\,\% CI (\%)\\
 
 \emph{Is it one lucky fit? No.} We refitted the supervised learner on four independent training draws, each with its own calibration data. We also retrained it at two other operating points, one with a higher load and one with a longer deadline (Table~\ref{tab:r1c}). \wordingsel{R1Cabs}{R1C}{verdict_full}{unrun} The ranking is not an accident of one training draw.
 
-\emph{Does it hold on the fresh-trace bank? Yes.} The comparisons above reuse the confirmation traces, and the supervised learner was designed after the RL confirmation. We therefore froze every policy and evaluated all of them once more on the fresh-trace bank, under a decision rule fixed in advance. Every training draw of the supervised learner beat RL again: by \NFtResLossMin--\NFtResLossMax\,\% with the same actions, and by \NFtFullLossMin--\NFtFullLossMax\,\% against RL-full with the full ones. No RL seed was ahead, and every hierarchical interval lay entirely below \NFtHierUpperMax\,\% (Table~\ref{tab:r1c}, last row).
+\emph{Does it hold on the fresh-trace bank? Yes.} The comparisons above reuse the confirmation traces, and the supervised learner was designed after the RL confirmation. We therefore froze every policy and evaluated all of them once more on the fresh-trace bank, under a decision rule fixed in advance. Every training draw of the supervised learner beat RL again: by \NFtResLossMin--\NFtResLossMax\,\% with the same actions, and by \NFtFullLossMin--\NFtFullLossMax\,\% against RL-full with the full ones. No RL seed was ahead, and every hierarchical interval lay entirely below \NFtHierUpperMax\,\% (Table~\ref{tab:ftdraw}).
 
 \begin{table}[t]
-\caption{Supervised learner across training draws, operating points and trace banks}\label{tab:r1c}
+\caption{Supervised learner across training draws and operating points}\label{tab:r1c}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lccc@{}}
@@ -70,10 +93,9 @@ Setting & RL & Supervised, restricted & Supervised, full\\
 Main scenario & \Ronec{rl_nrtwo} & \Ronec{mean_nrtwo_res} [\Ronec{min_nrtwo_res}, \Ronec{max_nrtwo_res}] & \Ronec{mean_nrtwo_full} [\Ronec{min_nrtwo_full}, \Ronec{max_nrtwo_full}]\\
 Higher load & \Ronec{rl_gtwo} & \Ronec{mean_gtwo_res} [\Ronec{min_gtwo_res}, \Ronec{max_gtwo_res}] & \Ronec{mean_gtwo_full} [\Ronec{min_gtwo_full}, \Ronec{max_gtwo_full}]\\
 Longer deadline & \Ronec{rl_gthree} & \Ronec{mean_gthree_res} [\Ronec{min_gthree_res}, \Ronec{max_gthree_res}] & \Ronec{mean_gthree_full} [\Ronec{min_gthree_full}, \Ronec{max_gthree_full}]\\
-Main, fresh-trace bank & \NFtOntNRtwo & \NFtOntResMean{} [\NFtOntResMin, \NFtOntResMax] & \NFtOntFullMean{} [\NFtOntFullMin, \NFtOntFullMax]\\
 \bottomrule
 \end{tabular}\\[2pt]
-\parbox{\columnwidth}{\scriptsize On-time ratio; supervised learner: mean over four training draws [lowest, highest]. Fresh-trace bank: \NCfgEval{} traces generated after all policies were frozen. Per-draw tests are in the supplement.}
+\parbox{\columnwidth}{\scriptsize On-time ratio on the confirmation traces of each setting; supervised learner: mean over four training draws, with [lowest, highest] of the four, which is a range, not a confidence interval. Fresh-trace bank: Table~\ref{tab:ftdraw}. Per-draw tests are in the supplement.}
 \end{table}
 
 \emph{What does it cost?} The supervised learner wins by being more selective, not by taking more risk. Its first-transmission block-error rate is \NPSBlerGbtResAck\,\%, below the \NPSBlerNRtwo\,\% of RL; both sit above the OLLA target, as expected under deadline pressure. Its probability estimates are well calibrated (expected calibration error at most \NPSEceMax), and its fairness across users is at least that of RL. Its price is the $\varepsilon$-greedy exploration used to log its training data, a throughput cost in a live network, and more computation per decision (Section~\ref{sec:calfirst}).

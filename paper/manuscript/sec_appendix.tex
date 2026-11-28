@@ -26,7 +26,7 @@ Training seeds per case & \NCfgSeeds\\
 \end{table}
 
 \section{Results of the original RL policy}\label{app:tables}
-The original policy starts from a per-class offset (FixedPU) that uses each user's true delay and speed class. Table~\ref{tab:m1} compares it with the rules calibrated in the main round, and Table~\ref{tab:g6} with the rules re-calibrated on \NGsixCalTraces{} traces. Tables~\ref{tab:m2}--\ref{tab:m4} give the scenarios with instantaneous feedback and with full-buffer traffic. $^\dagger$RTT~0 results use scheduling-time PF averaging at evaluation, while training used ACK-time averaging; Section~\ref{sec:limits} reports both. The margin is the paired gain of the RL policy over the comparator; ``Beats'' means that the trace-level rule of Section~\ref{sec:protocol} is met.
+The original policy starts from a per-class offset (FixedPU) that uses each user's true delay and speed class. Table~\ref{tab:m1} compares it with the rules calibrated in the main round, and Table~\ref{tab:g6} with the rules re-calibrated on \NGsixCalTraces{} traces. Tables~\ref{tab:m2}--\ref{tab:m4} give the scenarios with instantaneous feedback and with full-buffer traffic. $^\dagger$The RTT~\lit{0} tables are sensitivity analyses: those policies were trained with ACK-time PF averaging but evaluated with scheduling-time averaging, so their margins depend on the PF definition. Section~\ref{sec:limits} reports both definitions; no claim of the paper rests on these two tables. The margin is the paired gain of the RL policy over the comparator; ``Beats'' means that the trace-level rule of Section~\ref{sec:protocol} is met.
 
 \begin{table*}[t]
 \caption{Original RL policy against the original comparators, main scenario}\label{tab:m1}
@@ -63,7 +63,7 @@ Comparator & Margin (\%) & \NLevTrace\,\% CI (\%) & Holm $p$ & Beats & Seeds ahe
 \end{table*}
 
 \begin{table}[h]
-\caption{Original RL policy, deadline traffic with instantaneous feedback (RTT~0)$^\dagger$}\label{tab:m2}
+\caption{Sensitivity analysis: original RL policy, deadline traffic with instantaneous feedback (RTT~0)$^\dagger$}\label{tab:m2}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lcccc@{}}
@@ -89,7 +89,7 @@ Comparator & Margin (\%) & \NLevTrace\,\% CI & Holm $p$ & Beats\\
 \end{table}
 
 \begin{table}[h]
-\caption{Original RL policy, full-buffer goodput with RTT~0$^\dagger$}\label{tab:m4}
+\caption{Sensitivity analysis: original RL policy, full-buffer goodput with RTT~0$^\dagger$}\label{tab:m4}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lcccc@{}}
@@ -124,6 +124,33 @@ $b$ & $d$ & $u=0$ & $u=1$ & $u=0$ & $u=1$ & $u=0$ & $u=1$\\
 \parbox{\columnwidth}{\scriptsize $b$: slack bin (1: tightest); $d$: delay class; $v$: speed class (1: slowest); $u$: HARQ busy. $^\ast$: sparse cell, composite value.}
 \end{table}
 
+\section{Reproducibility details}\label{app:repro}
+\emph{Features.} All learning controllers see the same \lit{19} features (Table~\ref{tab:feat}). The last three are a scheduler indicator, which is constant under PF, so \lit{16} of them carry information. The RL actor stacks the current and two past frames; the supervised learner uses the current frame only.
+
+\begin{table}[h]
+\caption{The \lit{19} observable features}\label{tab:feat}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.1cm}p{7.2cm}@{}}
+\toprule
+No. & Feature\\
+\midrule
+\lit{1}--\lit{5} & reference CQI after OLLA; its change; reported SINR; its one-TTI change; OLLA offset\\
+\lit{6}--\lit{10} & four-TTI slope of the reported SINR; NACK average; HARQ pending flag; retransmission count; PF rate average over the cell maximum\\
+\lit{11}--\lit{13} & deadline slack; packet present; remaining bits of the head-of-line packet\\
+\lit{14}--\lit{16} & busy HARQ processes; retransmission ready; bits in flight\\
+\lit{17}--\lit{19} & scheduler indicator (PF, round robin, equal), one-hot\\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize Each feature is scaled to a range of about one. No true SINR, speed, burst state or feedback delay is included.}
+\end{table}
+
+\emph{Useful bits.} For a candidate MCS $m$, the supervised learner scores $\hat p(\mathrm{ACK}\mid x,m)\cdot\min\{\mathrm{TBS}(m,N_\mathrm{RB}),\,B\}$, where $N_\mathrm{RB}$ is the whole band, which the scheduler gives to one user per TTI, and $B$ is the number of bits left in the user's head-of-line packet. Candidates that map to the same MCS are merged, and ties go to the lower MCS. The transmitter credits the same $\min\{\mathrm{TBS},B\}$ bits on success.
+
+\emph{Table edges.} Every controller clips its CQI to [\lit{1}, \lit{15}] and the MCS to [\lit{0}, \lit{14}] before a new transmission. A retransmission reuses its stored MCS. Near the edges, several offsets can give the same MCS, which the supervised learner merges.
+
+\emph{Error draws.} Each trace has one uniform random number per TTI and user, shared by all controllers. A transmission fails if this number is below its block-error probability. The draws are thus paired per TTI and user, not per packet. Once two controllers schedule different users or are in different HARQ states, the same number decides different transmissions. The pairing then still removes the channel and traffic noise common to both, but not all of the noise of individual transmissions. Training uses independent draws.
+
 \section{Three simulation pitfalls}\label{app:pitfalls}
 Three errors changed the conclusions of earlier versions of this study. Each can recur in other LA simulators.
 
@@ -131,7 +158,7 @@ Three errors changed the conclusions of earlier versions of this study. Each can
 
 \emph{Slot stealing.} A per-user goodput reward let a shared policy lower one user's rate so that others were scheduled more often. The learned policy became bimodal, and its goodput fell to \NSlotRL{}~Mbps against \NSlotOLLA{}~Mbps for OLLA. An opportunity-cost reward removed the effect.
 
-\emph{PF-average timing under multi-process HARQ.} If the PF average is updated only when the ACK arrives, a user just served still looks starved for one RTT and is scheduled again. In a controlled test at RTT~\NCfgRtt{}, going from one to eight HARQ processes raised Baseline goodput by a factor of \NAsixBaseAckRatio{} under ACK-time averaging and lowered the Jain index from \NAsixJainAckOne{} to \NAsixJainAckEight. Under scheduling-time averaging, the factor was \NAsixBaseSchedRatio{} and fairness was unchanged. The apparent HARQ gain came from the PF definition. We use scheduling-time averaging throughout and recommend stating the definition explicitly.
+\emph{PF-average timing under multi-process HARQ.} If the PF average is updated only when the ACK arrives, a user just served still looks starved for one RTT and is scheduled again. In a controlled test at RTT~\NCfgRtt{}, going from one to eight HARQ processes raised Baseline goodput by a factor of \NAsixBaseAckRatio{} under ACK-time averaging and lowered the Jain index from \NAsixJainAckOne{} to \NAsixJainAckEight. Under scheduling-time averaging, the factor was \NAsixBaseSchedRatio{} and fairness was unchanged. The apparent HARQ gain came from the PF definition. We evaluate with scheduling-time averaging throughout; at RTT~\lit{0} the RL policies were trained with ACK-time averaging (Section~\ref{sec:limits}). We recommend stating the definition explicitly.
 
 \section{Map of the pre-registered checks}\label{app:programme}
 Table~\ref{tab:stages} maps each check in this paper to its code in the released pre-registration files and in the supplementary material.

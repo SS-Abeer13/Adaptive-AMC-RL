@@ -61,6 +61,38 @@ for kind, tag in (('res', 'Res'), ('full', 'Full')):
     v = [float(sch[f'GBT-{kind}-ACK-M1fit{k}']['ft_ontime']) for k in range(1, 5)]
     M[f'NFtOnt{tag}Mean'] = f'{sum(v)/4:.4f}'
     M[f'NFtOnt{tag}Min'], M[f'NFtOnt{tag}Max'] = f'{min(v):.4f}', f'{max(v):.4f}'
+# ---------- B1 (review28): per-draw paired differences on the fresh-trace bank ----------
+WORD = ['One', 'Two', 'Three', 'Four']
+rl = {'res': float(sch['NR2']['ft_ontime']), 'full': float(sch['RL-full']['ft_ontime'])}
+pp_res = []
+for kind, tag, fam in (('res', 'Res', h1), ('full', 'Full', h2)):
+    for k in range(1, 5):
+        cmp_ = float(sch[f'GBT-{kind}-ACK-M1fit{k}']['ft_ontime'])
+        r = [x for x in fam if int(x['fit']) == k][0]
+        mar = 100 * (rl[kind] - cmp_) / cmp_
+        assert abs(mar - float(r['margin_pct'])) < 0.005, (kind, k, mar, r['margin_pct'])
+        pp = 100 * (rl[kind] - cmp_)
+        if kind == 'res':
+            pp_res.append(pp)
+        w = WORD[k - 1]
+        M[f'NFt{tag}Draw{w}Pp'] = num(pp)
+        M[f'NFt{tag}Draw{w}Mar'] = num(r['margin_pct'])
+        M[f'NFt{tag}Draw{w}Lo'], M[f'NFt{tag}Draw{w}Hi'] = num(r['hier95_lo']), num(r['hier95_hi'])
+        M[f'NFt{tag}Draw{w}Seeds'] = r['seeds_ahead']
+gap = -sum(pp_res) / 4
+assert abs(gap - 100 * (float(M['NFtOntResMean']) - float(M['NFtOntNRtwo']))) < 0.01
+M['NFtResGapPp'] = num(gap)
+M['NFtResGapPerK'] = str(int(round(10 * gap)))
+
+# ---------- B4, B8 (review28): affected RL runs, literature coding ----------
+drs_runs = read(P('review28', 'drs_affected_runs.txt'))
+t = re.search(r'Total:\s*(\d+) policy groups,\s*(\d+) trained policies', drs_runs)
+M['NDrsGroups'], M['NDrsPolicies'] = t.group(1), t.group(2)
+lit = rows(P('review28', 'lit_coding.csv'))
+cnt = {d: sum(r['decision'] == d for r in lit) for d in ('yes', 'partial', 'no', 'unclear')}
+assert len(lit) == 24 and (cnt['yes'], cnt['partial'], cnt['no'], cnt['unclear']) == (0, 3, 13, 8), cnt
+M['NLitNoAbs'] = str(sum(r['decision'] == 'no' and not r['read_depth'].startswith('full text') for r in lit))
+
 m = re.search(r'exposed_pct=([\d.]+)%', read(P('ft', 'ft_exposure.txt')))
 M['NFtExposed'] = num(m.group(1))
 

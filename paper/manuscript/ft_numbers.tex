@@ -9,6 +9,8 @@
 % source ft/out_resolved/ft_primary.csv sha256 e16f7b7d9e4e297e638d059a0a4550eeb505375deb81c86e20014ca2b2c60203
 % source ft/ssym_summary.txt sha256 d8e994c2e0c33be5f3b635c95f904108c6e81cdd4b26d7947453a0c09650ab52
 % source ft/tgbt_timing.txt sha256 78b64cb05c646bb59471bf89d3fba25ce03acb41bad52322b3d43cc33e5e56b2
+% source review28/drs_affected_runs.txt sha256 9f5da614980fc2b7246d4fb83018ee4a55a763dcb71aea32f83b666ac39c9264
+% source review28/lit_coding.csv sha256 c76b258b3c6bb15af7188620dbaeed4a3fb3c875003ee416c35dcbfe855de868
 \newcommand{\NDpfMfourAckFixedHi}{+1.22}
 \newcommand{\NDpfMfourAckFixedLo}{+0.40}
 \newcommand{\NDpfMfourAckFixedMar}{+0.81}
@@ -16,6 +18,8 @@
 \newcommand{\NDpfMfourSchedFixedMar}{\ensuremath{-}1.73}
 \newcommand{\NDpfMtwoAckCtxHolm}{0.12}
 \newcommand{\NDpfMtwoAckCtxMar}{+0.31}
+\newcommand{\NDrsGroups}{15}
+\newcommand{\NDrsPolicies}{120}
 \newcommand{\NDrsShare}{0.29}
 \newcommand{\NDrsUserChange}{0.05}
 \newcommand{\NEotExpMax}{2.54}
@@ -28,6 +32,26 @@
 \newcommand{\NFtCtxJMar}{2.53}
 \newcommand{\NFtCtxJSeeds}{9}
 \newcommand{\NFtExposed}{2.24}
+\newcommand{\NFtFullDrawFourHi}{\ensuremath{-}7.34}
+\newcommand{\NFtFullDrawFourLo}{\ensuremath{-}9.05}
+\newcommand{\NFtFullDrawFourMar}{\ensuremath{-}8.16}
+\newcommand{\NFtFullDrawFourPp}{\ensuremath{-}5.51}
+\newcommand{\NFtFullDrawFourSeeds}{0}
+\newcommand{\NFtFullDrawOneHi}{\ensuremath{-}6.31}
+\newcommand{\NFtFullDrawOneLo}{\ensuremath{-}8.01}
+\newcommand{\NFtFullDrawOneMar}{\ensuremath{-}7.13}
+\newcommand{\NFtFullDrawOnePp}{\ensuremath{-}4.76}
+\newcommand{\NFtFullDrawOneSeeds}{0}
+\newcommand{\NFtFullDrawThreeHi}{\ensuremath{-}6.94}
+\newcommand{\NFtFullDrawThreeLo}{\ensuremath{-}8.63}
+\newcommand{\NFtFullDrawThreeMar}{\ensuremath{-}7.75}
+\newcommand{\NFtFullDrawThreePp}{\ensuremath{-}5.21}
+\newcommand{\NFtFullDrawThreeSeeds}{0}
+\newcommand{\NFtFullDrawTwoHi}{\ensuremath{-}8.48}
+\newcommand{\NFtFullDrawTwoLo}{\ensuremath{-}10.16}
+\newcommand{\NFtFullDrawTwoMar}{\ensuremath{-}9.29}
+\newcommand{\NFtFullDrawTwoPp}{\ensuremath{-}6.35}
+\newcommand{\NFtFullDrawTwoSeeds}{0}
 \newcommand{\NFtFullLossMax}{9.29}
 \newcommand{\NFtFullLossMin}{7.13}
 \newcommand{\NFtHierUpperMax}{\ensuremath{-}2.16}
@@ -39,10 +63,33 @@
 \newcommand{\NFtOntResMax}{0.6469}
 \newcommand{\NFtOntResMean}{0.6414}
 \newcommand{\NFtOntResMin}{0.6364}
+\newcommand{\NFtResDrawFourHi}{\ensuremath{-}3.24}
+\newcommand{\NFtResDrawFourLo}{\ensuremath{-}5.19}
+\newcommand{\NFtResDrawFourMar}{\ensuremath{-}4.16}
+\newcommand{\NFtResDrawFourPp}{\ensuremath{-}2.68}
+\newcommand{\NFtResDrawFourSeeds}{0}
+\newcommand{\NFtResDrawOneHi}{\ensuremath{-}2.49}
+\newcommand{\NFtResDrawOneLo}{\ensuremath{-}4.46}
+\newcommand{\NFtResDrawOneMar}{\ensuremath{-}3.43}
+\newcommand{\NFtResDrawOnePp}{\ensuremath{-}2.19}
+\newcommand{\NFtResDrawOneSeeds}{0}
+\newcommand{\NFtResDrawThreeHi}{\ensuremath{-}2.16}
+\newcommand{\NFtResDrawThreeLo}{\ensuremath{-}4.13}
+\newcommand{\NFtResDrawThreeMar}{\ensuremath{-}3.09}
+\newcommand{\NFtResDrawThreePp}{\ensuremath{-}1.97}
+\newcommand{\NFtResDrawThreeSeeds}{0}
+\newcommand{\NFtResDrawTwoHi}{\ensuremath{-}3.76}
+\newcommand{\NFtResDrawTwoLo}{\ensuremath{-}5.68}
+\newcommand{\NFtResDrawTwoMar}{\ensuremath{-}4.67}
+\newcommand{\NFtResDrawTwoPp}{\ensuremath{-}3.02}
+\newcommand{\NFtResDrawTwoSeeds}{0}
+\newcommand{\NFtResGapPerK}{25}
+\newcommand{\NFtResGapPp}{2.46}
 \newcommand{\NFtResLossMax}{4.67}
 \newcommand{\NFtResLossMin}{3.09}
 \newcommand{\NFtResolvedCtxJMar}{2.71}
 \newcommand{\NFtSeedsAheadMax}{0}
+\newcommand{\NLitNoAbs}{9}
 \newcommand{\NSsymChanged}{0}
 \newcommand{\NSsymN}{48}
 \newcommand{\NTgbtOnnxFullMed}{997}
