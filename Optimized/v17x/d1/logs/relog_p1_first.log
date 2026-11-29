@@ -1,0 +1,15 @@
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ACCEPT r1b: rows 56771 vs stored 56771 | X_feat 1 | mcs_taken 1 | ack1 1 | trace_id 1 | 147 s
+ACCEPT m1_2: rows 56728 vs stored 56728 | X_feat 1 | mcs_taken 1 | ack1 1 | trace_id 1 | 130 s
+ACCEPT m1_3: rows 56927 vs stored 56927 | X_feat 1 | mcs_taken 1 | ack1 1 | trace_id 1 | 115 s
+ACCEPT m1_4: rows 57024 vs stored 57024 | X_feat 1 | mcs_taken 1 | ack1 1 | trace_id 1 | 148 s
+ACCEPT g2_1: rows 60135 vs stored 60135 | X_feat 1 | mcs_taken 1 | ack1 1 | trace_id 1 | 125 s
+ACCEPT g2_2: rows 59762 vs stored 59762 | X_feat 1 | mcs_taken 1 | ack1 1 | trace_id 1 | 111 s
+ACCEPT g2_3: rows 59914 vs stored 59914 | X_feat 1 | mcs_taken 1 | ack1 1 | trace_id 1 | 106 s
+ACCEPT g2_4: rows 60179 vs stored 60179 | X_feat 1 | mcs_taken 1 | ack1 1 | trace_id 1 | 84 s
+ACCEPT g3_1: rows 49174 vs stored 49174 | X_feat 1 | mcs_taken 1 | ack1 1 | trace_id 1 | 83 s
+ACCEPT g3_2: rows 49108 vs stored 49108 | X_feat 1 | mcs_taken 1 | ack1 1 | trace_id 1 | 64 s
+ACCEPT g3_3: rows 49641 vs stored 49641 | X_feat 1 | mcs_taken 1 | ack1 1 | trace_id 1 | 83 s
+ACCEPT g3_4: rows 48927 vs stored 48927 | X_feat 1 | mcs_taken 1 | ack1 1 | trace_id 1 | 82 s
