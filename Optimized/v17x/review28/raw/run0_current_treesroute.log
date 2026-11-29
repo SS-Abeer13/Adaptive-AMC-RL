@@ -1,0 +1,8 @@
+Priority: HIGH_PRIORITY_CLASS (128) | ORT 1.32.0 | NumPy 2.3.1
+Equivalence res: max|dp| = 4.311e-07, MCS match = 100.00%
+Equivalence full: max|dp| = 6.251e-07, MCS match = 100.00%
+Noise floor median = 0.100 us
+{'scheme': 'NR2 A2C (A3c NumPy)', 'n_users': 10, 'samples': 100000, 'median_us': 152.9, 'p95_us': 194.20000000000002, 'p99_us': 300.9019999999989, 'p99_9_us': 412.2019000000073, 'share_le_1000us': 0.99956, 'share_le_500us': 0.99935, 'ref_median_us': 180.3, 'median_dev_pct': -15.196894065446479}
+{'scheme': 'GBT-res-ACK (ONNX Runtime)', 'n_users': 10, 'samples': 100000, 'median_us': 439.09999999999997, 'p95_us': 510.7, 'p99_us': 772.8049999999973, 'p99_9_us': 1127.700300000001, 'share_le_1000us': 0.99763, 'share_le_500us': 0.94003, 'ref_median_us': 611.1, 'median_dev_pct': -28.145966290296197}
+{'scheme': 'GBT-full-ACK (ONNX Runtime)', 'n_users': 10, 'samples': 100000, 'median_us': 719.1999999999999, 'p95_us': 807.8, 'p99_us': 1092.103999999998, 'p99_9_us': 1750.7, 'share_le_1000us': 0.98684, 'share_le_500us': 0.0, 'ref_median_us': 996.6, 'median_dev_pct': -27.83463776841261}
+ACCEPTANCE medians within 5%: FAIL

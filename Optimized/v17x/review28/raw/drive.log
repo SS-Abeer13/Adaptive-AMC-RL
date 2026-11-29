@@ -1,0 +1,12 @@
+pinned 1 HIGH_PRIORITY_CLASS {'noise': 0.1, 'nr2_a2c_numpy': 160.7, 'gbt_res_onnx': 503.1, 'gbt_full_onnx': 848.5}
+done pinned 1 started 2026-11-28 22:28:08
+current 1 HIGH_PRIORITY_CLASS {'noise': 0.2, 'nr2_a2c_numpy': 166.7, 'gbt_res_onnx': 524.0, 'gbt_full_onnx': 832.8}
+done current 1 started 2026-11-28 22:29:08
+pinned 2 HIGH_PRIORITY_CLASS {'noise': 0.1, 'nr2_a2c_numpy': 167.9, 'gbt_res_onnx': 507.7, 'gbt_full_onnx': 842.0}
+done pinned 2 started 2026-11-28 22:30:12
+current 2 HIGH_PRIORITY_CLASS {'noise': 0.1, 'nr2_a2c_numpy': 179.9, 'gbt_res_onnx': 499.8, 'gbt_full_onnx': 825.3}
+done current 2 started 2026-11-28 22:31:13
+pinned 3 HIGH_PRIORITY_CLASS {'noise': 0.1, 'nr2_a2c_numpy': 206.2, 'gbt_res_onnx': 580.7, 'gbt_full_onnx': 853.5}
+done pinned 3 started 2026-11-28 22:32:17
+current 3 HIGH_PRIORITY_CLASS {'noise': 0.1, 'nr2_a2c_numpy': 183.0, 'gbt_res_onnx': 584.5, 'gbt_full_onnx': 805.2}
+done current 3 started 2026-11-28 22:33:22

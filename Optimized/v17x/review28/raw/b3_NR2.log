@@ -1,0 +1,6 @@
+[22:42:02] eval_set_eot: starting set=NR2, mode=asrun, n_eval=20
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+[23:14:56] eval_set_eot: completed set=NR2, mode=asrun
+SET NR2 done: 1020 evaluations, max |diff| = 0, 1984 s
+{Undefined function 'run_b3' for input arguments of type 'cell'.
+} 

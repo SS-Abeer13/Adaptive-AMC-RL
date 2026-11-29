@@ -1,0 +1,4 @@
+[23:17:03] eval_set_eot: starting set=NR2, mode=asrun, n_eval=100
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+[01:04:09] eval_set_eot: completed set=NR2, mode=asrun
+SET NR2 done: 5100 evaluations, max |diff| = 0, 6429 s
