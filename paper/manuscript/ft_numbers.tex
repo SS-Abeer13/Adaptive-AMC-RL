@@ -11,6 +11,9 @@
 % source ft/tgbt_timing.txt sha256 78b64cb05c646bb59471bf89d3fba25ce03acb41bad52322b3d43cc33e5e56b2
 % source review28/drs_affected_runs.txt sha256 9f5da614980fc2b7246d4fb83018ee4a55a763dcb71aea32f83b666ac39c9264
 % source review28/lit_coding.csv sha256 c76b258b3c6bb15af7188620dbaeed4a3fb3c875003ee416c35dcbfe855de868
+% source review28/retx_shares.csv sha256 e8ca87f33a98bf6871fd91a5f08df05be932422b178419862f7acb6ffd5a961f
+% source review28/timing_pct.csv sha256 d4f3fa80ea74002bc2bf2e85131d25e9e0a432a0e62270e07f5d3d63ee444c99
+% source review28/timing_rounds.csv sha256 bb7e91ebf9884e9f4c26c2a6c96c4bb1f5e4a6c5c8ed827e9574bc82f8805180
 \newcommand{\NDpfMfourAckFixedHi}{+1.22}
 \newcommand{\NDpfMfourAckFixedLo}{+0.40}
 \newcommand{\NDpfMfourAckFixedMar}{+0.81}
@@ -90,6 +93,18 @@
 \newcommand{\NFtResolvedCtxJMar}{2.71}
 \newcommand{\NFtSeedsAheadMax}{0}
 \newcommand{\NLitNoAbs}{9}
+\newcommand{\NRetxAfterMax}{0.43}
+\newcommand{\NRetxGthreeAfterHi}{9}
+\newcommand{\NRetxGthreeAfterLo}{8}
+\newcommand{\NRetxGthreePackets}{189\,420}
+\newcommand{\NRetxGthreeTwoN}{48}
+\newcommand{\NRetxMissFull}{32.4}
+\newcommand{\NRetxMissNackHi}{71}
+\newcommand{\NRetxMissNackLo}{38}
+\newcommand{\NRetxMissOpen}{47.3}
+\newcommand{\NRetxMissRes}{35.8}
+\newcommand{\NRetxMissRl}{37.7}
+\newcommand{\NRetxPackets}{750\,130}
 \newcommand{\NSsymChanged}{0}
 \newcommand{\NSsymN}{48}
 \newcommand{\NTgbtOnnxFullMed}{997}
@@ -101,3 +116,47 @@
 \newcommand{\NTgbtRlMed}{180}
 \newcommand{\NTgbtRlPnine}{632}
 \newcommand{\NTgbtSkResMed}{4\,971}
+\newcommand{\NTimDecisionsRound}{30\,000}
+\newcommand{\NTimFullRoundHi}{853}
+\newcommand{\NTimFullRoundLo}{805}
+\newcommand{\NTimFullSlotHi}{95.4}
+\newcommand{\NTimFullSlotLo}{51.0}
+\newcommand{\NTimGbtPinDevHi}{14.9}
+\newcommand{\NTimGbtPinDevLo}{14.7}
+\newcommand{\NTimResRoundHi}{584}
+\newcommand{\NTimResRoundLo}{500}
+\newcommand{\NTimResSlotHi}{98.8}
+\newcommand{\NTimResSlotLo}{97.1}
+\newcommand{\NTimRlPinDev}{1.9}
+\newcommand{\NTimRlRoundHi}{206}
+\newcommand{\NTimRlRoundLo}{161}
+\newcommand{\NTimRoundSpreadMax}{28}
+\newcommand{\NTimSoftMax}{2.9}
+\newcommand{\NTimTabFullCur}{826}
+\newcommand{\NTimTabFullPin}{850}
+\newcommand{\NTimTabFullPnnCur}{1\,881}
+\newcommand{\NTimTabFullPnnPin}{1\,977}
+\newcommand{\NTimTabFullSlotCur}{95.38}
+\newcommand{\NTimTabFullSlotPin}{94.93}
+\newcommand{\NTimTabFullSlotStored}{51.00}
+\newcommand{\NTimTabFullStored}{997}
+\newcommand{\NTimTabResCur}{526}
+\newcommand{\NTimTabResPin}{520}
+\newcommand{\NTimTabResPnnCur}{1\,737}
+\newcommand{\NTimTabResPnnPin}{1\,468}
+\newcommand{\NTimTabResSlotCur}{97.07}
+\newcommand{\NTimTabResSlotPin}{98.52}
+\newcommand{\NTimTabResSlotStored}{98.76}
+\newcommand{\NTimTabResStored}{611}
+\newcommand{\NTimTabRlCur}{176}
+\newcommand{\NTimTabRlPin}{177}
+\newcommand{\NTimTabRlPnnCur}{469}
+\newcommand{\NTimTabRlPnnPin}{574}
+\newcommand{\NTimTabRlSlotCur}{99.98}
+\newcommand{\NTimTabRlSlotPin}{99.97}
+\newcommand{\NTimTabRlSlotStored}{99.9}
+\newcommand{\NTimTabRlStored}{180}
+\newcommand{\NTimVerCurNumpy}{2.3.1}
+\newcommand{\NTimVerCurOrt}{1.32.0}
+\newcommand{\NTimVerPinNumpy}{2.3.5}
+\newcommand{\NTimVerPinOrt}{1.27.0}

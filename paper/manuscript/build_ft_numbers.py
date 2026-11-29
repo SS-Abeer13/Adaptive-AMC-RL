@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate ft_numbers.tex from the stored S-EOT, D-PF, D-RS, S-SYM, FT and T-GBT outputs.
+"""Generate ft_numbers.tex from the stored S-EOT, D-PF, D-RS, S-SYM, FT, T-GBT and review28 outputs.
 
 Usage (from paper/manuscript):
     python build_ft_numbers.py ../../Optimized/v17x/Dataset ft_numbers.tex
@@ -155,6 +155,76 @@ r = trow(part_b, 10, 'GBT-full-ACK (ONNX Runtime)')
 M['NTgbtOnnxFullMed'] = intsep(r[1]); M['NTgbtOnnxFullSlot'] = num(r[3].rstrip('%'), 1)
 r = trow(part_b, 50, 'GBT-res-ACK (ONNX Runtime)'); M['NTgbtOnnxResMedFifty'] = intsep(r[1])
 assert 'MCS match = 100.00%' in part_b
+
+# ---------- B2 (review28): timing re-run, pinned and current libraries, three alternating rounds ----------
+tp = {(r['scheme'], r['env']): r for r in rows(P('review28', 'timing_pct.csv'))}
+tr = rows(P('review28', 'timing_rounds.csv'))
+SCH = [('Rl', 'NR2 A2C (A3c NumPy)', 'NR2 A2C (A3c NumPy)', part_a),
+       ('Res', 'GBT-res-ACK (ONNX Runtime)', 'GBT-res-ACK (ONNX Runtime)', part_b),
+       ('Full', 'GBT-full-ACK (ONNX Runtime)', 'GBT-full-ACK (ONNX Runtime)', part_b)]
+soft = []
+for tag, key, label, part in SCH:
+    pin, cur = tp[(key, 'pinned')], tp[(key, 'current')]
+    st = trow(part, 10, label)
+    st_med = float(st[1])
+    assert abs(st_med - float(pin['ref_median_us'])) < 0.01, (tag, st_med, pin['ref_median_us'])
+    M[f'NTimTab{tag}Stored'] = intsep(st_med)
+    M[f'NTimTab{tag}Pin'], M[f'NTimTab{tag}Cur'] = intsep(pin['median_us']), intsep(cur['median_us'])
+    M[f'NTimTab{tag}PnnPin'], M[f'NTimTab{tag}PnnCur'] = intsep(pin['p99_9_us']), intsep(cur['p99_9_us'])
+    M[f'NTimTab{tag}SlotPin'] = num(100 * float(pin['share_le_1000us']), 2)
+    M[f'NTimTab{tag}SlotCur'] = num(100 * float(cur['share_le_1000us']), 2)
+    rmed = [float(r['median_us']) for r in tr if r['scheme'] == key]
+    assert len(rmed) == 6
+    M[f'NTim{tag}RoundLo'], M[f'NTim{tag}RoundHi'] = intsep(min(rmed)), intsep(max(rmed))
+    soft.append(100 * abs(float(cur['median_us']) - float(pin['median_us'])) / float(pin['median_us']))
+    if tag != 'Rl':
+        slot = [float(st[3].rstrip('%')), 100 * float(pin['share_le_1000us']), 100 * float(cur['share_le_1000us'])]
+        M[f'NTim{tag}SlotLo'], M[f'NTim{tag}SlotHi'] = num(min(slot), 1), num(max(slot), 1)
+M['NTimTabRlSlotStored'] = num(re.match(r'([\d.]+)%', trow(part_a, 10, 'NR2 A2C (A3c NumPy)')[3]).group(1), 1)
+M['NTimTabResSlotStored'] = num(trow(part_b, 10, 'GBT-res-ACK (ONNX Runtime)')[3].rstrip('%'), 2)
+M['NTimTabFullSlotStored'] = num(trow(part_b, 10, 'GBT-full-ACK (ONNX Runtime)')[3].rstrip('%'), 2)
+M['NTimRlPinDev'] = num(abs(float(tp[(SCH[0][1], 'pinned')]['median_dev_pct'])), 1)
+gdev = [abs(float(tp[(k, 'pinned')]['median_dev_pct'])) for _, k, _, _ in SCH[1:]]
+M['NTimGbtPinDevLo'], M['NTimGbtPinDevHi'] = num(min(gdev), 1), num(max(gdev), 1)
+assert float(M['NTimRlPinDev']) <= 5.0 and min(gdev) > 5.0   # (a): RL reproduces, the tree learners do not
+M['NTimSoftMax'] = num(max(soft), 1)
+spread = [100 * (max(v) - min(v)) / min(v) for v in
+          ([float(r['median_us']) for r in tr if r['scheme'] == k] for _, k, _, _ in SCH)]
+M['NTimRoundSpreadMax'] = str(int(round(max(spread))))
+for env in ('pinned', 'current'):
+    for rnd in ('1', '2', '3'):
+        med = {r['scheme']: float(r['median_us']) for r in tr if r['env'] == env and r['round'] == rnd}
+        assert med[SCH[0][1]] < min(med[SCH[1][1]], med[SCH[2][1]])   # RL fastest in every round
+M['NTimVerPinNumpy'], M['NTimVerPinOrt'] = tp[(SCH[0][1], 'pinned')]['numpy'], tp[(SCH[0][1], 'pinned')]['onnxruntime']
+M['NTimVerCurNumpy'], M['NTimVerCurOrt'] = tp[(SCH[0][1], 'current')]['numpy'], tp[(SCH[0][1], 'current')]['onnxruntime']
+nper = {int(r['samples']) for r in tr}
+assert len(nper) == 1
+M['NTimDecisionsRound'] = intsep(nper.pop())
+
+# ---------- B3 (review28): per-packet retransmission shares, traces 1-100 of NR2, G2, G3 ----------
+rx = rows(P('review28', 'retx_shares.csv'))
+assert {r['set'] for r in rx} == {'NR2', 'G2', 'G3'}, {r['set'] for r in rx}
+for r in rx:
+    assert abs(float(r['sum_of_shares']) - 1.0) < 1e-6
+def after(r):   # share of delivered packets that needed at least one retransmission
+    d = [float(r[f'share_deliv_retx{k}']) for k in range(4)]
+    return 100 * sum(d[1:]) / sum(d)
+short = [r for r in rx if r['set'] in ('NR2', 'G2')]   # deadline of the main scenario: one retransmission fits
+G3 = [r for r in rx if r['set'] == 'G3']               # longer deadline: two fit
+M['NRetxAfterMax'] = num(max(after(r) for r in short))
+M['NRetxGthreeAfterLo'] = str(int(round(min(after(r) for r in G3))))
+M['NRetxGthreeAfterHi'] = str(int(round(max(after(r) for r in G3))))
+assert all(float(r['share_deliv_retx2']) + float(r['share_deliv_retx3']) == 0 for r in short)
+two = sum(round(int(r['n_packets']) * (float(r['share_deliv_retx2']) + float(r['share_deliv_retx3']))) for r in G3)
+M['NRetxGthreeTwoN'] = intsep(two)
+M['NRetxGthreePackets'] = intsep(sum(int(r['n_packets']) for r in G3))
+M['NRetxPackets'] = intsep(sum(int(r['n_packets']) for r in rx))
+main = {r['scheme']: r for r in rx if r['set'] == 'NR2'}
+for tag, name in (('Open', 'Open-loop CQI'), ('Rl', 'RL (NR2 A2C; 10 seeds)'),
+                  ('Res', 'GBT-res-ACK (4 fits)'), ('Full', 'GBT-full-ACK (4 fits)')):
+    M[f'NRetxMiss{tag}'] = num(100 * float(main[name]['share_missed']), 1)
+nack = [100 * float(r['share_missed_after_nack']) / float(r['share_missed']) for r in main.values()]
+M['NRetxMissNackLo'], M['NRetxMissNackHi'] = str(int(round(min(nack)))), str(int(round(max(nack))))
 
 out = ['% generated by build_ft_numbers.py -- do not edit']
 for k, v in sorted(SRC.items()):

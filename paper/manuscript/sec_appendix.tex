@@ -151,6 +151,28 @@ No. & Feature\\
 
 \emph{Error draws.} Each trace has one uniform random number per TTI and user, shared by all controllers. A transmission fails if this number is below its block-error probability. The draws are thus paired per TTI and user, not per packet. Once two controllers schedule different users or are in different HARQ states, the same number decides different transmissions. The pairing then still removes the channel and traffic noise common to both, but not all of the noise of individual transmissions. Training uses independent draws.
 
+\emph{Retransmissions.} A copy of the evaluator with counters only, which reproduced every stored per-trace value exactly, followed each packet on traces \lit{1}--\lit{100} of NR2, G2 and G3 for every stored controller, seed and calibration draw (\NRetxPackets{} packets). At the deadline of NR2 and G2, at most \NRetxAfterMax\,\% of delivered packets needed a retransmission, and none needed two. With the longer deadline of G3, \NRetxGthreeAfterLo--\NRetxGthreeAfterHi\,\% needed one and \NRetxGthreeTwoN{} of \NRetxGthreePackets{} needed two. The controllers differ in the packets they miss: on NR2, open-loop CQI misses \NRetxMissOpen\,\%, RL \NRetxMissRl\,\%, and the restricted and full learners \NRetxMissRes\,\% and \NRetxMissFull\,\%. Of the missed packets, \NRetxMissNackLo--\NRetxMissNackHi\,\% had a NACKed transport block; the rest expired before all their bits were acknowledged.
+
+\emph{Decision time.} Table~\ref{tab:timing} compares the stored run with re-runs on the same core, alternating three rounds with the stored libraries (NumPy \NTimVerPinNumpy, ONNX Runtime \NTimVerPinOrt) and three with current ones (\NTimVerCurNumpy, \NTimVerCurOrt).
+
+\begin{table}[h]
+\caption{Decision time per TTI for ten users: stored run and re-runs}\label{tab:timing}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Median ($\mu$s)} & \multicolumn{3}{c}{Within \lit{1}~ms (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Controller & stored & pinned & current & stored & pinned & current\\
+\midrule
+RL (NumPy) & \NTimTabRlStored & \NTimTabRlPin & \NTimTabRlCur & \NTimTabRlSlotStored & \NTimTabRlSlotPin & \NTimTabRlSlotCur\\
+Supervised, restricted & \NTimTabResStored & \NTimTabResPin & \NTimTabResCur & \NTimTabResSlotStored & \NTimTabResSlotPin & \NTimTabResSlotCur\\
+Supervised, full & \NTimTabFullStored & \NTimTabFullPin & \NTimTabFullCur & \NTimTabFullSlotStored & \NTimTabFullSlotPin & \NTimTabFullSlotCur\\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize Supervised learners compiled with ONNX Runtime. Re-runs pool three rounds of \NTimDecisionsRound{} decisions; timer floor subtracted.}
+\end{table}
+
 \section{Three simulation pitfalls}\label{app:pitfalls}
 Three errors changed the conclusions of earlier versions of this study. Each can recur in other LA simulators.
 
