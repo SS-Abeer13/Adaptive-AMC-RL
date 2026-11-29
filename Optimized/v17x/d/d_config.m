@@ -25,9 +25,13 @@ function cfg = d_config()
     cfg.offs.full = -4:2;
     cfg.grid.max_leaf_nodes = [15 31];
     cfg.grid.max_iter = [100 300];
-    cfg.grid.learning_rate = 0.1;
+    cfg.grid.learning_rate = 0.05;    % fixed, as L0 (train_r1b_ack.py:50-58) -- r2 section 4
+    cfg.grid.min_samples_leaf = 40;   % fixed, as L0
     cfg.grid.K = [5 10 20];          % L2 only
     cfg.tie_pp = 0.1;                % selection: within 0.1 pp of the best, prefer simpler
+    % L0's own setting (300 trees, 31 leaves, lr 0.05, min_samples_leaf 40) must be a grid point (r2 section 4)
+    assert(any(cfg.grid.max_iter == 300) && any(cfg.grid.max_leaf_nodes == 31) && ...
+           cfg.grid.learning_rate == 0.05 && cfg.grid.min_samples_leaf == 40, 'D:grid', 'L0 setting not in the grid');
     cfg.random_state = 0;
     % ---- validation traces (trainer's checkpoint selection, DeepA2C_Shared_v17.m:1116-1129) ----
     cfg.val.tr = 80000; cfg.val.crn = 81000; cfg.val.n = 10;
@@ -43,4 +47,5 @@ function cfg = d_config()
     cfg.eq_margin_pp = 0.5;
     % ---- Section 8 ----
     cfg.d2.budgets_us = [1000 500];
+    cfg.d2.n_traces = 200;           % r2 section 8: traces 1-200 of the bank
 end

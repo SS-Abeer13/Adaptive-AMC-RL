@@ -1,0 +1,2 @@
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+REPRO gate PASS: 380 values on traces 1-20 reproduced exactly (L0 x8, NR2 x10, Context-joint-500), 1059 s

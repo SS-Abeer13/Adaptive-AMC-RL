@@ -6,6 +6,8 @@ function [tp, bler, cqi_err, act, info] = evalPolicy_d1log(ptype, policy, SINR_t
 %   D1-b  info.d1 records: decisions (packet id, bits before transmission, useful bits),
 %         every scheduled entry (all t), every HARQ feedback event (with the trainer's shaping inputs
 %         rf_pre / rf_post), deadline misses (third output of trafficPre_v17).
+%   D1-c  the features of every user at the last TTI (same feature function, stateFeat_v17) and
+%         the bits not yet sent at that point, for bootstrapping a user's last decision.
 % v9: U (T x N uniforms, optional) = common random numbers for outcome draws;
 %     'bandit' ptype = frozen UCB bandit offset (global or per delay class).
 % evalPolicy_v17  Unified frozen-policy evaluation harness for all 7 comparators:
@@ -192,7 +194,7 @@ function [tp, bler, cqi_err, act, info] = evalPolicy_d1log(ptype, policy, SINR_t
     d1_sch = zeros(T, 4); n_d1_sch = 0;      % [t, u, is_retx, dec_id]
     d1_fb  = zeros(T, 10); n_d1_fb = 0;      % [t, u, dec_id, is_ack, bits, completed, nret, rf_pre, rf_post, pkt_arr]
     d1_miss = zeros(T, 3); n_d1_miss = 0;    % [t, u, pkt_arr]
-    d1_ids = zeros(1, N); d1_bits_pre = zeros(1, N);
+    d1_ids = zeros(1, N); d1_bits_pre = zeros(1, N); d1_Xend = []; d1_Bend = [];
     trace_id_val = 0; if isfield(meta, 'trace_id'), trace_id_val = meta.trace_id; end
     b0 = min(env.burn_in, T - 1);
 
@@ -336,6 +338,9 @@ function [tp, bler, cqi_err, act, info] = evalPolicy_d1log(ptype, policy, SINR_t
             s_now = stateFeat_v17(env.state_tier, ref, dRef, obs_SINR(t, :), dS, off, ...
                                  slope4, nk, H, speeds(t, :), burstObsM(t, :), ...
                                  delays, R_emas, ctx, featExtra_v17(env, X));
+            if t == T   % D1-c (Amendment 15 r2, section 3): every user's state at the end of the trace
+                d1_Xend = double(s_now); d1_Bend = max(0, Q.tx_rem);
+            end
             if isDeep || isEns
                 histS(:, :, 2:L_seq) = histS(:, :, 1:L_seq-1);
                 histS(:, :, 1) = s_now;
@@ -908,7 +913,8 @@ function [tp, bler, cqi_err, act, info] = evalPolicy_d1log(ptype, policy, SINR_t
     if any(strcmpi(ptype, {'log_explore', 'log_explore_r6b'}))
         info.r1b_log = r1b_log_buf(1:n_r1b_log, :);
         info.d1 = struct('dec', d1_dec(1:n_d1_dec, :), 'sch', d1_sch(1:n_d1_sch, :), ...
-                         'fb', d1_fb(1:n_d1_fb, :), 'miss', d1_miss(1:n_d1_miss, :), 'T', T, 'b0', b0);
+                         'fb', d1_fb(1:n_d1_fb, :), 'miss', d1_miss(1:n_d1_miss, :), 'T', T, 'b0', b0, ...
+                         'Xend', d1_Xend, 'Bend', d1_Bend);
     end
     if any(strcmpi(ptype, {'gbt_res_ack', 'gbt_full_ack'}))
         info.r1b_deploy = r1b_deploy_buf(1:n_r1b_deploy, :);

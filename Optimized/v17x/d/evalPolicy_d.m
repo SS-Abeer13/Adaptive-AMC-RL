@@ -1033,6 +1033,8 @@ function chosen_mcs = dq_best_mcs(model, obs19, ref_u, minC, maxC, mode, bits_re
         mc = distinct_mcs(k);
         dl = cand_offsets(cand_mcs == mc) - base_off;
         [~, ix] = min(abs(dl) + 1e-6 * (dl > 0)); d = dl(ix);
+        % merging rule (Amendment 15 r2 section 4): smallest |delta|, ties to the lower offset
+        assert(abs(d) == min(abs(dl)) && d == min(dl(abs(dl) == abs(d))), 'D:merge', 'merging rule violated');
         ub = min(tbsFromMCSandRB_v17(mc, n_rb), bits_rem);
         q = dq_value(model, [obs19, d, mc, ub]);
         if q > max_q + 1e-12

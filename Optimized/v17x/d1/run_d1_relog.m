@@ -189,6 +189,16 @@ function R = per_trace(inf, j, g, bonus, mpen, sc, rpen, base_off)
     Xn = nan(n, 19, 'single'); Xn(nxt > 0, :) = R.X_feat(nxt(nxt > 0), :);
     R.X_next = Xn;
     R.disc_next = single(g .^ (ngap + 1));
+    % last decision of each user (Amendment 15 r2, section 3): bootstrapped, as in the trainer, from
+    % the user's state at the end of the trace; discount gamma^(retransmission entries after it + 1),
+    % per scheduled entry as in the trainer's return chain (same rule as disc_next)
+    assert(~isempty(d1.Xend), 'end-of-trace state not recorded');
+    Xe = nan(n, 19, 'single'); Be = nan(n, 1, 'single'); de = nan(n, 1, 'single');
+    last = find(nxt == 0);
+    for i = last(:)'
+        Xe(i, :) = single(d1.Xend(1:19, u(i))'); Be(i) = single(d1.Bend(u(i))); de(i) = single(g ^ (ngap(i) + 1));
+    end
+    R.X_end = Xe; R.bits_end = Be; R.disc_end = de;
 
     % ---- final packet outcome: completed (as counted by okU) = 1, expired = 0, still open at the end = NaN ----
     on = nan(n, 1);

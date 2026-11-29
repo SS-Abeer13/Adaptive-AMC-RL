@@ -55,13 +55,13 @@ cfa9b60134e1b2790da9a8491b1149b373012e2dbcd62bd417c987decc486e07  Optimized/v17x
 # NR2 environment source (M1 env; Fixed -2 forced in d_env.m)
 dd55d6476be124c34e3d623979e37658b58ae19b5022482bbe774948a82d3dfc  Optimized/v17/Dataset/results_v17_M1_dl_rtt8.mat
 # D1 training log, draw 1
-1e89cdf4572ba7a80224817b2d90395aa9989e203265aa6648026dbaa5035e5e  Optimized/v17x/d1/logs/d1_log_r1b.mat
+f45c0c3332aac4393c0a4697fe97a034e5feafba07884a68c4ff55e35d4023c0  Optimized/v17x/d1/logs/d1_log_r1b.mat
 # D1 training log, draw 2
-ffa22f1792c0b8faa0b9c752856967f9d74e770be714fa380e349be513c436f7  Optimized/v17x/d1/logs/d1_log_m1_2.mat
+c6ac312ecfd6614f35dffd0c4c7fc04f2f8dd35222a9c58cc11fa5f27a27b519  Optimized/v17x/d1/logs/d1_log_m1_2.mat
 # D1 training log, draw 3
-c1fa62f79aa3faf9be2962bab99376145e46075352caea62c1ee827b4ed49122  Optimized/v17x/d1/logs/d1_log_m1_3.mat
+f58700a199bd807ca60f3e624407a66cac98fcabd48f99c75e3fac83ed9acc60  Optimized/v17x/d1/logs/d1_log_m1_3.mat
 # D1 training log, draw 4
-5d8d13bc4db7a4440a39dca11d751365bf10c19324d636884bc5259071513b98  Optimized/v17x/d1/logs/d1_log_m1_4.mat
+4c2bfe66c6a757a61b3b8650d2cfeb961346c20f6e92d1cec006656c9695c77d  Optimized/v17x/d1/logs/d1_log_m1_4.mat
 # REPRO stored values: NR2 seeds, Context-joint
 6640d9f18f1170068ea357dd660df6a91b5fc6b1122ece04cf63aa348b86e072  Optimized/v17x/Dataset/ckpt/nr2/eval.mat
 # REPRO stored values: L0 fit 1

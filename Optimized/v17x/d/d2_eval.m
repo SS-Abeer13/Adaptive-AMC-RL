@@ -18,7 +18,7 @@ function d2_eval(smoke)
     else
         d_require_freeze(cfg); d_assert_seeds(cfg); d_check_objects(cfg);
         assert(exist(fullfile(cfg.out, 'pertrace_d.csv'), 'file') == 2, 'D:order', 'run d_eval first');
-        nT = cfg.bank.n; seeds = 1:10; fits = 1:4;
+        nT = cfg.d2.n_traces; seeds = 1:10; fits = 1:4;    % r2 section 8: traces 1-200 of the bank
         L = load(fullfile(cfg.d, 'd2_samples.mat'));
         trace = @(j) d_bank_trace_wrap(cfg, env, o, j);
         decb = cfg.bank.dec; latb = cfg.bank.lat;

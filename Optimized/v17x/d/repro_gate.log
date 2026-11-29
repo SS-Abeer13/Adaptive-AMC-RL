@@ -1,2 +1,4 @@
   [base-rule-forced] Forced base rule: Fixed (kind=fixed)
-REPRO gate PASS: 380 values on traces 1-20 reproduced exactly (L0 x8, NR2 x10, Context-joint-500), 1059 s
+REPRO gate PASS: 380 values on traces 1-20 reproduced exactly (L0 x8, NR2 x10, Context-joint-500), 1709 s
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+d2_eval smoke: 20 runs completed (fallback share range 0.000-1.000)
