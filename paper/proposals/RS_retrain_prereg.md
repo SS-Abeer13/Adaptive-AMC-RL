@@ -1,11 +1,11 @@
 # Amendment 16: residual A2C retrained with the corrected scheduled rate (RS)
 
-Status: DRAFT, to be frozen (hashed in `FREEZE.sha256` with the code it names) and deposited publicly **together with Amendment 15**, before any training or evaluation of this stage. Amendment 15's frozen files are not changed.
+Status: DRAFT r2 (prep points of 30 Nov settled), to be frozen (hashed in `FREEZE.sha256` with the code it names) and deposited publicly **together with Amendment 15**, before any training or evaluation of this stage. Amendment 15's frozen files are not changed.
 Author: SS-Abeer13. Date: 30 Nov 2026.
 
 ## 1. Purpose
 
-At RTT 8, the RL trainer computed the scheduled rate of a retransmission after the transmission, so it could read another HARQ process; the evaluator computes it before (D-RS, `DeepA2C_Shared_v17.m:429–435`). This touched the training of all 120 RTT 8 RL policies, including the headline residual A2C (NR2). The 0.29 % of affected TTIs measures how often it fired, not how much the trained policies changed. RS retrains the ten NR2 seeds with only that line corrected and tests whether the supervised learner's advantage survives (external review, 30 Nov, point 1).
+At RTT 8, the RL trainer computed the scheduled rate of a retransmission after the transmission, so it could read another HARQ process; the evaluator computes it before, from the retransmitted process (D-RS: trainer `DeepA2C_Shared_v17.m:429–435`; evaluator `evalPolicy_presub.m:601–610`). This touched the training of all 120 RTT 8 RL policies, including the headline residual A2C (NR2). The 0.29 % of affected TTIs measures how often it fired, not how much the trained policies changed. RS retrains the ten NR2 seeds with only that line corrected and tests whether the supervised learner's advantage survives (external review, 30 Nov, point 1).
 
 ## 2. Objects
 
@@ -19,19 +19,19 @@ At RTT 8, the RL trainer computed the scheduled rate of a retransmission after t
 
 ## 3. The corrected trainer
 
-- `Optimized/v17x/rs/DeepA2C_Shared_v17_rsfix.m` is a copy of the frozen trainer in which the retransmission's scheduled rate is computed **before** `harqTransmit_v17`, from the retransmitted process, exactly as the evaluator does (`evalPolicy_presub.m:482–484`). No other line differs; the diff is committed with the freeze and asserted at stage start.
-- **Recipe:** NR2's, unchanged: the stored NR2 environment and hyper-parameters (checked field by field against the NR2 checkpoints), seeds 1–10, the same training-trace and episode seeds, and the same checkpoint selection on validation traces 80001–80010.
+- `Optimized/v17x/rs/DeepA2C_Shared_v17_rsfix.m` is a copy of the frozen trainer in which the retransmission's scheduled rate is computed **before** `harqTransmit_v17`, from the retransmitted process, exactly as the evaluator does (`evalPolicy_presub.m:601–610`). No other line differs; the diff (`rs/rsfix.diff`, +18/−16) is committed with the freeze and asserted at stage start.
+- **Recipe:** NR2's, unchanged: the environment and constants rebuilt exactly as `stage_nr2.m` builds them, seeds 1–10, the same training-trace and episode seeds (3,000 episodes), and the same checkpoint selection on validation traces 80001–80010. The NR2 checkpoints store no settings, so `rs_train.m` checks what they hold (output fields, layers, parameter sizes, learning-curve lengths); the gate of §4 proves the rest.
 - **Fix check:** a replay of the corrected training environment on calibration traces 60001–60100 (the D-RS diagnostic) must find **0** affected TTIs.
 
-## 4. Reproducibility gate (run first, reported either way)
+## 4. Reproducibility gate (run first; hard stop)
 
-Seed 1 is trained once more with the **unchanged** frozen trainer. If its final weights equal the stored NR2 seed 1 bit for bit, the differences between NR2-fix and NR2 come from the fix alone. If not, the run-to-run difference is reported (on-time ratio of the reproduced seed vs the stored one, on the evaluation bank), and the NR2-fix vs NR2 comparison (§6, S1) is read as fix plus training noise. The primary comparison (§6) does not depend on this gate.
+Seed 1 is trained once more, through `rs_train.m`, with the **unchanged** frozen trainer. Training is deterministic by design (one `rng(seed, 'twister')`, serial training, validation that saves and restores the stream), and a 20-episode check gave bit-identical weights. The gate therefore requires the final weights to equal the stored NR2 seed 1 **bit for bit**. This proves that the rebuilt recipe is NR2's, and that any difference between NR2-fix and NR2 comes from the fix alone. If the gate fails, the stage **stops before NR2-fix is trained**, and the mismatch is reported.
 
 ## 5. Evaluation
 
 - **Bank:** Amendment 15's evaluation bank (traces `rng(8000000 + j)`, CRN `rng(8100000 + j)`, decision draws `rng(8200000 + 100 j + s)`, j = 1…500), main scenario, frozen evaluator, RL acting greedily.
-- NR2-fix is evaluated in the same stage as Amendment 15's schemes, by a separate driver (`rs/rs_eval.m`) that calls the frozen evaluator. No Amendment 15 file is edited.
-- **REPRO gate:** as in Amendment 15 §9. In addition, NR2-fix seed 1 evaluated on traces 1–20 of the NR2 set must give identical results through `rs_eval.m` and through the frozen evaluation path.
+- NR2-fix is evaluated in the same stage as Amendment 15's schemes, by a separate driver (`rs/rs_eval.m`) that calls Amendment 15's frozen evaluator `d/evalPolicy_d.m`, the same path NR2 takes on the bank. No Amendment 15 file is edited.
+- **REPRO gate:** as in Amendment 15 §9. In addition, NR2-fix seed 1 evaluated on traces 1–20 of the NR2 set must give identical results through `rs_eval.m` (`evalPolicy_d.m`) and through the frozen `evalPolicy_presub.m`.
 - **No peeking:** as in Amendment 15.
 
 ## 6. Comparisons and decision rules
@@ -68,7 +68,7 @@ If the verdict is not **holds**, the abstract and the conclusion must say so, an
 ## 9. Order, compute and stop rules
 
 - **Order:** freeze 15 and 16 → one public deposit of both → D3 (alone) → tuning (Amendment 15) and the RS reproducibility gate and training (§3–§4), in parallel workers → commit `tuning.csv` and the NR2-fix checkpoints with their hashes → generate the bank → D1, D2 and RS evaluations.
-- **Compute:** training time per seed is taken from the stored NR2 training logs and printed at stage start; evaluation adds 10 RL schemes × 500 traces ≈ 2 h. The 1.5× rule applies.
+- **Compute:** NR2 training took 1,490–2,246 s per seed (about 4.8 h for ten, serial); the gate adds one seed (about 0.5 h); evaluation adds 10 RL schemes × 500 traces ≈ 2 h. The 1.5× rule applies.
 - **Rule R6:** one retry, then halt.
 
 ## 10. Multiplicity

@@ -17,8 +17,8 @@ Total 17 378 s (4.8 h) sequential.
 
 ## (b) Fix
 rs/DeepA2C_Shared_v17_rsfix.m = frozen trainer + pre-transmit scheduled-rate block (rsfix.diff,
-+18/-16). The evaluator rule it copies is evalPolicy_presub.m:601-610 (the draft cites 482-484,
-which are the genie-CQI lines). rs_trainer_patch.py check: "RS TRAINER CHECK PASS".
++18/-16). The evaluator rule it copies is evalPolicy_presub.m:601-610 (r1 cited 482-484, the genie-CQI
+lines; corrected in r2). rs_trainer_patch.py check: "RS TRAINER CHECK PASS".
 
 ## (c) Fix check (rs_fix_check.m, NR2 seed 1 greedy replay, calibration traces 60001-60100)
 - frozen trainer rule: 46/16119 scheduled TTIs differ from the evaluator (0.29 %, = D-RS)
@@ -31,3 +31,10 @@ valc, late_credit_frac). rs_train.m therefore asserts against the checkpoints wh
 env and constants exactly as stage_nr2.m (rs_env.m, rs_config.m).
 
 ## (e) Smoke: `RS smoke seed 1 (seed 25243): 2 episodes in 13.2 s; recipe check PASS`
+
+## r2 alignment (Amendment 16 r2, sha256 25586f19...)
+- Section 4 hard stop enforced in rs_train.m: mode 'fix' refuses to start unless rs_train('repro') saved a
+  bit-identical reproduction of NR2 seed 1, re-checked against the stored checkpoint; mode 'repro' errors
+  on a mismatch. Test (rs_smoke_r2.log, freeze guard stubbed in a scratch copy):
+  `GATE4 TEST: stopped: SECTION 4 HARD STOP: run rs_train('repro') first (... missing)`
+- rs_eval.m: NR2-fix only (no separate reproduced-seed scheme), through d/evalPolicy_d.m.

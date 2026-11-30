@@ -1,0 +1,5 @@
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  Deep A2C v17 ep   2/2 | CellTp =  4.40 Mbps | Policy Entropy = 0.410 | entW = 0.001
+RS smoke seed 1 (seed 25243): 2 episodes in 8.2 s; recipe check PASS
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+GATE4 TEST: stopped: SECTION 4 HARD STOP: run rs_train('repro') first (D:\Adaptive AMC A2C+QL\Optimized\v17x\Dataset\rs\ckpt\train_repro_seed_1.mat missing)
