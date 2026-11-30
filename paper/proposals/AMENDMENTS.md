@@ -342,7 +342,7 @@ The tooling commit `17bf7d1` added `env.eot_mode`. Its default `'asrun'` is bit-
 
 **Freeze v17:** hashes in `paper/proposals/FREEZE.sha256` (v16 kept as `FREEZE_v16.sha256`). Stage D may start once this entry and the v17 freeze file are committed, `sha256sum -c FREEZE.sha256` passes 57/57, and the public deposit URL is recorded below.
 
-**Public deposit:** pending (one deposit with Amendment 16: `paper/release/D_RS_freeze_deposit.zip`).
+**Public deposit:** Zenodo, DOI [10.5281/zenodo.24681577](https://doi.org/10.5281/zenodo.24681577), published 30 Nov 2026 11:14:57 UTC (17:14:57 Asia/Dhaka), one record for Amendments 15 and 16. Deposited file `D_RS_freeze_deposit.zip`, SHA-256 `09eb2642a8f3b349383dfba0c6c528f5e5d75753e51d3674329253373167c83f` (downloaded from the record and verified; identical to `paper/release/D_RS_freeze_deposit.zip`). No stage-D or stage-RS training, tuning or evaluation had run at that time. This deposit line is the only change to `AMENDMENTS.md` after Freeze v18; replacing it with the pending line restores the frozen hash.
 
 ## Amendment 16: 30 Nov 2026 (new stage RS: residual A2C retrained with the corrected scheduled rate; before any of its training or evaluation)
 **Purpose** (`RS_retrain_prereg.md` §1). At RTT 8 the RL trainer computed a retransmission's scheduled rate after the transmission (`DeepA2C_Shared_v17.m:429–435`), the evaluator before it, from the retransmitted process (`evalPolicy_presub.m:601–610`). RS retrains the ten NR2 seeds with only that line corrected and tests whether the supervised learner's advantage survives (external review, 30 Nov, point 1).
@@ -376,4 +376,4 @@ The tooling commit `17bf7d1` added `env.eot_mode`. Its default `'asrun'` is bit-
 
 **Freeze v18:** hashes in `paper/proposals/FREEZE.sha256` (v17 kept as `FREEZE_v17.sha256`). Stage RS may start once this entry and the v18 freeze file are committed, `sha256sum -c FREEZE.sha256` passes 75/75, and the public deposit URL is recorded below.
 
-**Public deposit:** pending (one deposit with Amendment 15: `paper/release/D_RS_freeze_deposit.zip`).
+**Public deposit:** Zenodo, DOI [10.5281/zenodo.24681577](https://doi.org/10.5281/zenodo.24681577), published 30 Nov 2026 11:14:57 UTC (17:14:57 Asia/Dhaka), one record for Amendments 15 and 16. Deposited file `D_RS_freeze_deposit.zip`, SHA-256 `09eb2642a8f3b349383dfba0c6c528f5e5d75753e51d3674329253373167c83f` (downloaded from the record and verified; identical to `paper/release/D_RS_freeze_deposit.zip`). No stage-D or stage-RS training, tuning or evaluation had run at that time. This deposit line is the only change to `AMENDMENTS.md` after Freeze v18; replacing it with the pending line restores the frozen hash.
