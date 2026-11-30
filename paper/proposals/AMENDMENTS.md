@@ -298,3 +298,48 @@ The tooling commit `17bf7d1` added `env.eot_mode`. Its default `'asrun'` is bit-
 **Amendment 13 (24 Nov 2026), Freeze v15.** Fresh-trace confirmation of the frozen policies (FT), symmetric seed check (S-SYM) and supervised-learner timing (T-GBT). Spec: `FT_fresh_trace_prereg.md`; objects: `FT_objects.sha256`; analysis: `paper/analysis/ft_stats.py` (selftest only). Written after the external review and the Round 2 rewrite; no FT trace existed at freeze time. Multiplicity: +1 case, +9 primary and +16 secondary tests.
 
 **Amendment 14 (25 Nov 2026), Freeze v16.** FT seed ranges moved to 7000000+ / 7100000+ / 7200000+ after the pre-registered disjointness assertion found an overlap with R1c G2 (stage_r1c.m L91-92), before any FT trace was generated. Spec: FT_seed_amendment.md. Nothing else in Amendment 13 changes.
+
+## Amendment 15: 30 Nov 2026 (new stage D: same-data planning test D1, cost of late decisions D2, scheduled-user scoring D3; before any of its runs on validation or evaluation traces)
+**Purpose** (`D_experiments_prereg.md` §1). The supervised one-step learner (L0) beat residual A2C. That result alone cannot say whether the gain came from the learning target, from planning, or from the training procedure. D1 isolates planning: L1 (one-step value) and L2 (fitted-Q iteration with RL's discount) are trained on the same exploration logs, with the same inputs, action set and model class; only the target differs. D2 turns the measured decision times into an on-time cost; D3 times an exact way of scoring only the users who can win the PF scheduler.
+
+**Spec and objects.**
+- Spec: `D_experiments_prereg.md` (draft r2, author-approved 30 Nov 2026, sha256 `1a00d217b7c63cfd9d3504f2130affd389bcba5b89afefcdd757f7aaec04254c`).
+- Objects: `D_objects.sha256` (41 objects: L0 fits 1–4, NR2 and RL-full seeds 1–10, Context-joint-500, the four main-scenario re-logs, the REPRO and log-gate references, the B2 timing samples).
+- Code: `Optimized/v17x/d/` and the re-log code in `Optimized/v17x/d1/`.
+- Prep facts: `Optimized/v17x/Dataset/d1_prep/prep_facts.md` (commits `014de69`, `e0e19b6`).
+
+**Gates passed before the freeze** (calibration traces only):
+- the re-logs reproduce the stored R1b/R1c logs exactly (12/12);
+- the REPRO gate through `d/evalPolicy_d.m` passes, 380/380 exact on traces 1–20 of the NR2 set;
+- the seed gate passes (the D bank 8,000,001–8,300,500 is unused);
+- the objects gate passes, 41/41;
+- the exact bounded scoring matches all-users scoring in 100 % of 5,893 TTIs on calibration traces 60001–60020.
+
+**Deviations and disclosures recorded with this amendment** (`D_experiments_prereg.md` §10, plus one clarification):
+- **D15-1, reward attribution.** The re-log reproduces the trainer's attribution. Rewards on retransmission entries enter through `r_retx_disc`; the trainer's deviation penalty on retransmission entries has no counterpart under the logging policy and is 0. Credits after the trace end are excluded, as in the trainer's truncated episodes. L1 and L2 share the same R.
+- **D15-2, R6b withdrawn from interpretation.** The stored logs' useful-bits columns (`ubits_taken`, `c_ubits`) were computed after the transmission had consumed the bits (`evalPolicy_presub.m:630, 639–652`), and R6b's labels used them (`stage_r6_fullaction.m:357`). 62.02 % of R6b's label entries are zero. R6b's inconclusive verdict stays on the record but is withdrawn from interpretation. R1b/R1c (ACK-only labels) and the deployed learners are not affected.
+- **D15-3, G3 logging default.** The exploration logs use base CQI − 2 as the default action in every cell, including G3 (base −3); `pol.base_offset` is not read by the logger. D1 uses the main scenario and is not affected; the G3 fits are disclosed in the supplement.
+- **D15-4, decision-draw seed overlaps** (pre-existing, not used by D).
+  - G10's calibration decision draws (1,061,000–1,081,099) overlap NR2's evaluation decision draws (1,020,000–1,071,099).
+  - The validation seeds 80001 and 81001 were also decision-draw seeds of earlier evaluations (77000 family).
+  - All of these streams sample decisions, not channels.
+- **D15-5, timing machine state.** B2 showed round-to-round median variation of up to 28 % on the same machine; D2's costs hold for the measured distribution only.
+- **D15-6, discount unit (clarification of §3).** §3 words `disc_next` and the end-of-trace discount as "γ to the power of the TTIs" to the next decision or to the end. The frozen code (`d1/run_d1_relog.m`) and the RL trainer's return chain (`DeepA2C_Shared_v17.m:116–125`) discount once per *scheduled entry* of the user: γ^(retransmission entries in between + 1). The code is the specification of record.
+
+**Multiplicity.** +1 case (`D`). D1-P adds 4 tests and D1-S1 to S4 add 16 to the project-wide Bonferroni pool; D2 and D3 add none. The ledger and `multiplicity.md` are updated with the results.
+
+**Compute** (prep (e)).
+- D3 runs alone on an idle machine.
+- Then tuning: about 3 h of evaluation, plus the fits.
+- Then D1 (about 20 h, 500 traces) and D2 (about 10 h, traces 1–200), in parallel.
+- The 1.5× rule applies.
+
+**Order** (§9). Freeze and **public deposit** → D3 → tuning on validation traces 80001–80010 → commit `tuning.csv` → generate the evaluation bank → D1 and D2. No stage-D trace (validation or evaluation) is run before the public deposit URL is recorded in this entry. `d/d_require_freeze.m` refuses tuning, evaluation and D2 unless the amendment, `D_objects.sha256` and every D code file match `FREEZE.sha256`.
+
+**Independence.** No validation or evaluation trace of this stage exists. Prep used only calibration traces: the R1b/R1c calibration sets for the re-logs, 600001–600002 for smoke tests and 60001–60020 for D3 inputs and the bounded-scoring check.
+
+**What is not changed.** All earlier frozen texts, scripts, results and verdicts stand as recorded, except that R6b's verdict is withdrawn from interpretation (D15-2). All earlier hashes are unchanged except `AMENDMENTS.md`, which gains this entry.
+
+**Freeze v17:** hashes in `paper/proposals/FREEZE.sha256` (v16 kept as `FREEZE_v16.sha256`). Stage D may start once this entry and the v17 freeze file are committed, `sha256sum -c FREEZE.sha256` passes 57/57, and the public deposit URL is recorded below.
+
+**Public deposit:** pending.
