@@ -1,0 +1,5 @@
+learner,actions,max_leaf_nodes,max_iter,K,mean_ontime_pct
+L1,res,31,100,1,63.649285
+L1,full,31,100,1,68.213348
+L2,res,15,300,5,64.533050
+L2,full,15,300,5,68.903447

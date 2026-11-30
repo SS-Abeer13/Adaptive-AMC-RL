@@ -1,0 +1,7 @@
+D3 N=10 res: 3038 states, bounded == all-users in 100 % (asserted); mean users scored 1.08
+D3 N=10 full: 2855 states, bounded == all-users in 100 % (asserted); mean users scored 1.20
+D3 N=50 res: 1000 states, bounded == all-users in 100 % (asserted); mean users scored 1.25
+D3 N=50 full: 1000 states, bounded == all-users in 100 % (asserted); mean users scored 1.88
+D3 N=100 res: 1000 states, bounded == all-users in 100 % (asserted); mean users scored 1.28
+D3 N=100 full: 1000 states, bounded == all-users in 100 % (asserted); mean users scored 1.96
+D3: d3_timing.csv and d2_samples.mat written

@@ -1,0 +1,29 @@
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+NOTE validation seed(s) [80001 81001] are also M1/G2/G3/G10 decision draws (77000+100j+x) (a different stream: decision sampling, not channel generation)
+Seed ranges asserted disjoint (Amendment 15, section 5):
+  G6/R1b calibration traces (= R1b log draw 1)     600001 ..    600500   stage_g6a.m:26; stage_r1b_ack.m:80
+  G6/R1b calibration CRN                           610001 ..    610500   stage_g6a.m:27; stage_r1b_ack.m:81
+  R1b exploration stream                          3050001 ..   3050500   stage_r1b_ack.m:82
+  R1c M1 draws 2-4 traces / CRN                    620001 ..    670500   stage_r1c.m:69-73
+  R1c M1 draws 2-4 exploration                    3060001 ..   3080500   stage_r1c.m:69-73
+  R1c G2/G3 traces, CRN, exploration              4100001 ..   4603500   stage_r1c.m:89-103
+  v17 calibration traces / CRN / draws              60001 ..     62500   calibrateCtx_v17.m:14-18
+  G10 calibration traces / CRN                     901001 ..    912500   stage_g10.m:98,103
+  G10 feasibility draws                             61001 ..     61020   stage_g10.m:145 (61000+j, j<=20)
+  G10 calibration decision draws                  1061000 ..   1081099   stage_g10.m:173 (61000+100*(10000+j)+c)
+  validation traces / CRN (trainer)                 80001 ..     81010   DeepA2C_Shared_v17.m:1122,1126
+  M1-M4 evaluation traces / CRN                    500001 ..    580500   stage_r1b_ack.m:88-90
+  M1/G2/G3 decision draws                           77000 ..    127099   eot/eval_set_eot.m (77000+100j+...)
+  NR2 evaluation traces / CRN                     1000001 ..   1010500   eot/eval_set_eot.m:104-105
+  NR2 decision draws / smoke traces               1020000 ..   1071099   eot/eval_set_eot.m:142 (1020000+100j+10c+s)
+  R6a decision draws                              2340000 ..   2390099   eot/eval_set_eot.m:216
+  G2/G3 (NR-)G10 evaluation traces / CRN           720001 ..    750500   stage_nr_g10.m:102,106
+  FT evaluation traces                            7000001 ..   7000500   ft/eval_ft_pass.m:166
+  FT CRN                                          7100001 ..   7100500   ft/eval_ft_pass.m:167
+  FT decision draws                               7200101 ..   7250099   ft/eval_ft_pass.m:177-236
+  OLLA warm-up stream (W = 0 here, unused)         100000 ..    107000   evalPolicy_presub.m:40
+  D bank traces                                   8000001 ..   8000500   D_experiments_prereg.md section 5
+  D bank CRN                                      8100001 ..   8100500   D_experiments_prereg.md section 5
+  D bank decision draws                           8200101 ..   8250099   D_experiments_prereg.md section 5
+  D2 latency stream                               8300001 ..   8300500   D_experiments_prereg.md section 5
+D_objects.sha256: 41 objects verified
