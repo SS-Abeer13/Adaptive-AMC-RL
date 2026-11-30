@@ -1,4 +1,4 @@
-# FREEZE v17 (amendment 15, 30 Nov 2026: same-data planning test D1, cost of late decisions D2, scheduled-user scoring D3; D_experiments_prereg.md r2, D_objects.sha256, Optimized/v17x/d/ and the d1 re-log code). Verify: cd paper/proposals && sha256sum -c FREEZE.sha256
+# FREEZE v18 (amendment 16, 30 Nov 2026: corrected-trainer retrain of NR2, stage RS; RS_retrain_prereg.md r2 and Optimized/v17x/rs/; amendment 15 entries unchanged). Verify: cd paper/proposals && sha256sum -c FREEZE.sha256
 c629332df0eb98086d201a61505758716bfde5dbfc3dd33175d1d24bad5b8bbd  G6_calibration_budget_prereg.md
 3a69b7d023c601f8c221ca03b4ec60b67d2953c2855c23878683ddf8330f1b5d  W1_warmup_prereg.md
 ed4e5e38faadf9ee7ecff10fa0c65367413aaa91526efec9c720d780716f0258  NR1_nonoracle_residual_prereg.md
@@ -10,7 +10,7 @@ d72e7a0f64506fe278ed319bc0bbe74d564de0cf1a27c3543311acd226fade0a  compute_basis.
 1210d5b17aeae883796ad369f17e7ef1ffeed404d7c317c23d7b4d97612c3e0c  NR2_confirmatory_prereg.md
 c73b4157438f3f91397c6ba32159b494dd9e57dade0917052bca3f112656f71f  ../analysis/nr2_stats.py
 bb37226469be55b434fb58600e9fce629bf6ef0d379186512116fe2e99222e08  NR_G10_operating_grid_prereg.md
-7e860096bd94c6d2eaa75ca696c5ba630e1128ce51fb5273a6a86179ca65bc3d  AMENDMENTS.md
+3b2d39e39ec1acbf05b925ddc20d86ac0c1b5d1a4c6d47595cd5fa2f1de7c2f8  AMENDMENTS.md
 ba7978b105408813f3f4dfb92d73f93757c64e43c30a5a40925ea018ee26eed9  HR1_headroom_prereg.md
 83f53ca0d67ec5267936e0f8fbc86b9be1c54a43eb08eb6a7dfec96847ad212b  ../analysis/hr_stats.py
 3e6c079f15bc9226ccf0e4cdd336f1af64c55d7778676246218815f5e022ea3a  R_presub_prereg.md
@@ -56,3 +56,21 @@ ca8afb5ccaad9dd0910a0848d1c54646b9c6693e48a73f038a57cb7bfdce9085  ../../Optimize
 130a63ce4f59f99eada5620a9bd9cd050e2ed7ffb888d2ed33a64c3f261dd786  ../../Optimized/v17x/d/train_d.py
 6400f4d6316da2b29487efe8703431e5f7cfab6b1779a05060acf3e66a7cd9b4  ../../Optimized/v17x/d1/evalPolicy_d1log.m
 137d9bbfc40a662ac4c4fbb3d52dacb539f6e51d5067b19d6ad4bcccc76b22ee  ../../Optimized/v17x/d1/run_d1_relog.m
+25586f196b4c9f9d1fa3324a90c0469810f5ed234d3c0536614a965b32967a97  RS_retrain_prereg.md
+16ee7aa1c0f0192db2ca8f73b9adcfa8a25425456b3e6ff4d6521447636f9d07  ../../Optimized/v17x/rs/DeepA2C_Shared_v17_rsfix.m
+42c32d05e1ac635d9e1045a5f94f0b9fc7b8159261dedc1212753dfbc8c5cc13  ../../Optimized/v17x/rs/rs_check_trainer.m
+88c3adcedec54120a0fe67d8e3a4c430111d4e12df99284aa4a6996375c974fa  ../../Optimized/v17x/rs/rs_code_files.m
+014ba8825deb14a12a8cdef1afbc64d7bb093f953f733fafb332482c97743570  ../../Optimized/v17x/rs/rs_config.m
+62ddd4b44a81864c3cfc19d1141d862ea261bf6155bdff2221333091380fe74d  ../../Optimized/v17x/rs/rs_determinism_check.m
+d7f2d46d49c487da7f2b741896395a994980be812bc1dbb08ce5142dbed3f3af  ../../Optimized/v17x/rs/rs_env.m
+233e7df327a37e15feaecb781d39ddb4ac49741165e98ad382d1cc444c14b6bc  ../../Optimized/v17x/rs/rs_eval.m
+7e333b0e1be5f825644472b47470984a7c0d7b669e6e38b9f344cddcce96e901  ../../Optimized/v17x/rs/rs_fix_check.m
+6c64541e2786179358dfe16b266e188bfd9570385d15a8693aaa3fc30e392586  ../../Optimized/v17x/rs/rs_freeze_candidate.py
+2fb8679893e7252720595efd794777a46d2a88cd53f4882dac240e664d20005d  ../../Optimized/v17x/rs/rs_gates.m
+ae93fa27378e3c4f7e803e05c2cfad638af88111ac43c63834f1cc21914430c4  ../../Optimized/v17x/rs/rs_policies.m
+17a93bd3bb12d4de75eb13445c3a31f7b6d80e7c5c27dedd942ed9893e1ab73e  ../../Optimized/v17x/rs/rs_require_freeze.m
+d23a61946ff6bc836d56342bca35b55548851eaa1c0bb293c7324484eefe4c3e  ../../Optimized/v17x/rs/rs_run1.m
+dc39e303fdf17cd857be1bcb63c4ba306f2e8b5474c53eac44a4a11ff90a402a  ../../Optimized/v17x/rs/rs_stats.py
+a61a7020ab8b1e92d2653aac08cac023b960c359fe2a3e2ce82ad5a1c0474519  ../../Optimized/v17x/rs/rs_train.m
+13d06c64847b82039be616c878a4dd94920894245cecddd17599510044ab3ee1  ../../Optimized/v17x/rs/rs_trainer_patch.py
+4998a28036d5b6e6fb47a0cbc64f79488dd0e014aa93fa20322aef22bf077aa4  ../../Optimized/v17x/rs/rsfix.diff

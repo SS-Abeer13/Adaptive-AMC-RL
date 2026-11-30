@@ -342,4 +342,38 @@ The tooling commit `17bf7d1` added `env.eot_mode`. Its default `'asrun'` is bit-
 
 **Freeze v17:** hashes in `paper/proposals/FREEZE.sha256` (v16 kept as `FREEZE_v16.sha256`). Stage D may start once this entry and the v17 freeze file are committed, `sha256sum -c FREEZE.sha256` passes 57/57, and the public deposit URL is recorded below.
 
-**Public deposit:** pending.
+**Public deposit:** pending (one deposit with Amendment 16: `paper/release/D_RS_freeze_deposit.zip`).
+
+## Amendment 16: 30 Nov 2026 (new stage RS: residual A2C retrained with the corrected scheduled rate; before any of its training or evaluation)
+**Purpose** (`RS_retrain_prereg.md` §1). At RTT 8 the RL trainer computed a retransmission's scheduled rate after the transmission (`DeepA2C_Shared_v17.m:429–435`), the evaluator before it, from the retransmitted process (`evalPolicy_presub.m:601–610`). RS retrains the ten NR2 seeds with only that line corrected and tests whether the supervised learner's advantage survives (external review, 30 Nov, point 1).
+
+**Spec and objects.**
+- Spec: `RS_retrain_prereg.md` (draft r2, author-approved 30 Nov 2026, sha256 `25586f196b4c9f9d1fa3324a90c0469810f5ed234d3c0536614a965b32967a97`).
+- Objects: NR2 seeds 1–10, GBT-res-ACK fits 1–4 and Context-joint-500 as hashed in `D_objects.sha256` (Amendment 15, unchanged); L2 restricted from Amendment 15 once tuned; NR2-fix seeds 1–10 are new and are hashed in `Optimized/v17x/Dataset/rs/ckpt/RS_ckpt.sha256` when trained.
+- Code: `Optimized/v17x/rs/`. The corrected trainer `rs/DeepA2C_Shared_v17_rsfix.m` equals the frozen trainer plus the fix (`rs/rsfix.diff`, +18/−16), asserted by `rs/rs_trainer_patch.py check`.
+- Prep facts: `Optimized/v17x/rs/rs_prep_facts.md` (commits `2075fba`, `d70ae16`).
+
+**Checks passed before the freeze** (calibration traces and smoke runs only):
+- trainer check: the corrected trainer differs from the frozen one in the fix only;
+- fix check on calibration traces 60001–60100: the frozen rule differs from the evaluator in 46 of 16,119 scheduled TTIs (0.29 %, = D-RS), the corrected rule in 0;
+- determinism: seed 1 trained twice for 20 episodes with the unchanged trainer gave bit-identical weights;
+- smoke: 2 episodes of seed 1 with the fix, recipe check passed; the §4 hard stop refuses NR2-fix training without a bit-identical reproduction.
+
+**Gates of record.** §4 (hard stop, run first): `rs_train('repro')` retrains NR2 seed 1 with the unchanged trainer and must reproduce the stored weights bit for bit; this is the recipe proof, and `rs_train('fix')` refuses to start otherwise. §5: Amendment 15's REPRO gate plus NR2-fix seed 1 identical on traces 1–20 through `rs_eval.m` (`d/evalPolicy_d.m`) and the frozen `evalPolicy_presub.m`.
+
+**Disclosures.**
+- **D16-1, recipe proof.** The NR2 checkpoints store no settings; `rs_train.m` checks what they hold (output fields, layers, parameter sizes, curve lengths) and the §4 gate proves the rest.
+- **D16-2, evaluator.** NR2-fix is evaluated through Amendment 15's `d/evalPolicy_d.m` (the path NR2 takes on the bank), decision draws `rng(8200000 + 100 j + 60 + s)`, slots 61–70, disjoint from Amendment 15's slots 1–50.
+- **D16-3, scope.** Only the ten restricted NR2 seeds are retrained; RL-full and the other 100 affected RTT 8 policies are not, and the limitation in Section VII-C stays with the RS result added.
+
+**Multiplicity.** +1 case (`RS`). RS-H adds 4 tests and RS-S1 to S3 add 6 to the project-wide Bonferroni pool.
+
+**Compute** (§9). NR2 training took 1,490–2,246 s per seed (about 4.8 h for ten, serial); the §4 gate adds about 0.5 h; evaluation about 2 h. The 1.5× rule applies; rule R6: one retry, then halt.
+
+**Order** (§9). Freeze 15 and 16 → one public deposit of both → D3 (alone) → Amendment 15 tuning and the RS §4 gate and training, in parallel workers → commit `tuning.csv` and the NR2-fix checkpoints with their hashes → generate the bank → D1, D2 and RS evaluations. `rs/rs_require_freeze.m` refuses RS training and evaluation unless the amendment and every RS code file match `FREEZE.sha256`.
+
+**What is not changed.** Amendment 15's frozen files and every earlier hash are unchanged except `AMENDMENTS.md`, which gains this entry.
+
+**Freeze v18:** hashes in `paper/proposals/FREEZE.sha256` (v17 kept as `FREEZE_v17.sha256`). Stage RS may start once this entry and the v18 freeze file are committed, `sha256sum -c FREEZE.sha256` passes 75/75, and the public deposit URL is recorded below.
+
+**Public deposit:** pending (one deposit with Amendment 15: `paper/release/D_RS_freeze_deposit.zip`).
