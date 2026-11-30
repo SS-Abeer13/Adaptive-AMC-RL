@@ -1,0 +1,5 @@
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+RS TRAINER CHECK PASS: DeepA2C_Shared_v17_rsfix.m = frozen trainer + the scheduled-rate fix, nothing else
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  Deep A2C v17 ep   2/2 | CellTp =  4.40 Mbps | Policy Entropy = 0.410 | entW = 0.001
+RS smoke seed 1 (seed 25243): 2 episodes in 13.2 s; recipe check PASS

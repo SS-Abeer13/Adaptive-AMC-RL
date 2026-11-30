@@ -1,0 +1,57 @@
+diff --git a/../../v17/DeepA2C_Shared_v17.m b/DeepA2C_Shared_v17_rsfix.m
+index 8025535..5926108 100755
+--- a/../../v17/DeepA2C_Shared_v17.m
++++ b/DeepA2C_Shared_v17_rsfix.m
+@@ -1,5 +1,5 @@
+ function [actorNet, criticNet, learning_curve, entropy_curve, bestActorNet, bestCriticNet, bestEp, valCurve, trainInfo] = ...
+-            DeepA2C_Shared_v17(simTime, num_episodes, seed, env)
++            DeepA2C_Shared_v17_rsfix(simTime, num_episodes, seed, env)
+ % DeepA2C_Shared_v17  Shared-network n-step A2C with scheduled credit assignment
+ % and temporal sequence memory (v8 autonomous link adaptation).
+ %
+@@ -413,6 +413,22 @@ function [actorNet, criticNet, learning_curve, entropy_curve, bestActorNet, best
+                     end
+                 end
+ 
++                % RS fix (Amendment 16, RS_retrain_prereg.md section 3): scheduled rate of the served user
++                % computed BEFORE the transmission, from the retransmitted process, as the evaluator does
++                % (evalPolicy_presub.m:601-610). This is the only functional change to the frozen trainer.
++                if useScheduledPF
++                    sch_u_rs = find(schedM);
++                    r_sched_rs = zeros(1, N);
++                    if ~isempty(sch_u_rs)
++                        if retxReady(sch_u_rs)
++                            p_retx_rs = find(H.proc_isRetx(sch_u_rs, :), 1);
++                            r_sched_rs(sch_u_rs) = H.proc_tbs(sch_u_rs, p_retx_rs) * 1e-3;
++                        else
++                            tx_mcs_rs = max(0, min(14, sent(sch_u_rs) - 1));
++                            r_sched_rs(sch_u_rs) = tbsFromMCSandRB_v17(tx_mcs_rs, rb(sch_u_rs)) * 1e-3;
++                        end
++                    end
++                end
+                 [H, Q, bl1, isRetxTx] = harqTransmit_v17(sent, Strue(t,:), rb, H, Q, env, t, [], cur_dec_ids);
+ 
+                 tp_now = tp_ack;
+@@ -423,21 +439,7 @@ function [actorNet, criticNet, learning_curve, entropy_curve, bestActorNet, best
+                 nk(fbUsers)  = 0.7 * nk(fbUsers) + 0.3 * double(nackEv(fbUsers));
+                 nk(~fbUsers) = 0.95 * nk(~fbUsers);
+                 if useScheduledPF
+-                    sch_u = find(schedM);
+-                    r_sched = zeros(1, N);
+-                    if ~isempty(sch_u)
+-                        if isRetxTx(sch_u)
+-                            retx_p = find(H.proc_isRetx(sch_u, :));
+-                            if ~isempty(retx_p)
+-                                r_sched(sch_u) = H.proc_tbs(sch_u, retx_p(1)) * 1e-3;
+-                            else
+-                                r_sched(sch_u) = tbsFromMCSandRB_v17(H.proc_mcs(sch_u, 1), rb(sch_u)) * 1e-3;
+-                            end
+-                        else
+-                            tx_mcs = max(0, min(14, sent(sch_u) - 1));
+-                            r_sched(sch_u) = tbsFromMCSandRB_v17(tx_mcs, rb(sch_u)) * 1e-3;
+-                        end
+-                    end
++                    r_sched = r_sched_rs;   % RS fix: computed before harqTransmit_v17 (see above)
+                     R_emas = (1 - ema) * R_emas + ema * r_sched;
+                 else
+                     if useScheduledPF

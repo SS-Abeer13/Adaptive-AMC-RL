@@ -1,0 +1,32 @@
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+Running D-RS diagnostic on calibration traces 60001-60100...
+
+=== RS fix check (Amendment 16 section 3), calibration traces 60001-60100 ===
+Frozen trainer rule: 46/16119 scheduled TTIs differ from the evaluator (0.29%; D-RS reported 0.29%)
+RS-fixed rule:       0/16119 scheduled TTIs differ from the evaluator
+RS FIX CHECK PASS: 0 affected TTIs
+
+=== D-RS Retransmission Scheduled-Rate Mismatch Diagnostic ===
+Total scheduled TTIs:                      16119
+Scheduled TTIs where r_sched differed:     46 (0.29%)
+Total retransmissions:                     807
+Retransmissions on process p != 1:         51 (6.32%)
+Mean |Delta R_emas|:                       0.0006 Mbps
+99th percentile |Delta R_emas|:            0.0078 Mbps
+Share of TTIs where PF user would change:  8/16119 (0.05%)
+
+ans = 
+
+  struct with fields:
+
+        tot_sched_ttis: 16119
+       tot_diff_rsched: 46
+     share_diff_rsched: 0.0029
+              tot_retx: 807
+      tot_retx_p_not_1: 51
+    share_retx_p_not_1: 0.0632
+           mean_dRemas: 5.9167e-04
+            p99_dRemas: 0.0078
+       share_pf_change: 4.9631e-04
+          tot_diff_fix: 0
+
