@@ -1,0 +1,3 @@
+d: trace_001 recomputed identical = 1 | pertrace_d.csv byte-identical = 1
+rs: trace_001 recomputed identical = 1 | pertrace_rs.csv byte-identical = 1
+EVAL DETERMINISM CHECK PASS

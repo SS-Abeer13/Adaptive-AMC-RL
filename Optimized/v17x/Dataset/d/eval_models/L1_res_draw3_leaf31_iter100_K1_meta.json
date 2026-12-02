@@ -1,0 +1,22 @@
+{
+ "tag": "L1_res_draw3_leaf31_iter100_K1",
+ "learner": "L1",
+ "draw": 3,
+ "log": "m1_3",
+ "actions": "res",
+ "K": 1,
+ "rows": 56927,
+ "params": {
+  "loss": "squared_error",
+  "max_iter": 100,
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 31,
+  "min_samples_leaf": 40,
+  "early_stopping": false,
+  "random_state": 0
+ },
+ "sha256": "4101da68519151342a29434b50a38770f8cb0e65db08c32b1edc0fe75b53d3b1",
+ "sklearn": "1.7.1",
+ "numpy": "2.3.5",
+ "python": "3.13.11"
+}

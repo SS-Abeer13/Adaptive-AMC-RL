@@ -1,0 +1,5 @@
+01-Dec-2026 10:33:57 START d_eval -> rs_eval -> d2_eval (session, D15-8)
+01-Dec-2026 10:33:57 BEGIN d_eval
+01-Dec-2026 12:04:53 RELAUNCH d_eval as file-only worker (D15-9), log Dataset\d\d_eval_run1.log
+02-Dec-2026 04:12:34 d_eval DONE (worker, 56862 s); LAUNCH rs_eval file-only worker, log Dataset\rs\rs_eval_run1.log
+02-Dec-2026 05:31:23 rs_eval DONE; EVAL DETERMINISM CHECK PASS; LAUNCH d2_eval file-only worker, log Dataset\d\d2_eval_run1.log
