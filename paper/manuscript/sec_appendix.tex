@@ -170,7 +170,46 @@ Supervised, restricted & \NTimTabResStored & \NTimTabResPin & \NTimTabResCur & \
 Supervised, full & \NTimTabFullStored & \NTimTabFullPin & \NTimTabFullCur & \NTimTabFullSlotStored & \NTimTabFullSlotPin & \NTimTabFullSlotCur\\
 \bottomrule
 \end{tabular}\\[2pt]
-\parbox{\columnwidth}{\scriptsize Supervised learners compiled with ONNX Runtime. Re-runs pool three rounds of \NTimDecisionsRound{} decisions; timer floor subtracted.}
+\parbox{\columnwidth}{\scriptsize Supervised learners compiled with ONNX Runtime. Re-runs pool three rounds of \NTimDecisionsRound{} decisions; timer floor subtracted. Re-run with the stored libraries, 95th / 99th percentile: RL \NTimTabRlPnfPin{} / \NTimTabRlPnnnPin, restricted \NTimTabResPnfPin{} / \NTimTabResPnnnPin, full \NTimTabFullPnfPin{} / \NTimTabFullPnnnPin~$\mu$s.}
+\end{table}
+
+\emph{Scoring only users who can win.} Under PF, the scheduled user is the one with the largest ratio of the rate of its chosen MCS to its average rate. An upper bound on each user's rate gives an upper bound on its ratio. Scoring users in decreasing order of this bound, and stopping once no unscored user can beat the best scored one, therefore yields the same user and MCS as scoring everyone; we checked this in every timed TTI. Table~\ref{tab:bounded} gives the decision time. With \lit{10} users, the timing replays real scheduler states, in which few users have a new packet; with \lit{50} and \lit{100}, every user is eligible.
+
+\begin{table}[h]
+\caption{Decision time per TTI with all users scored or only those who can win ($\mu$s, median; share within \lit{1}~ms)}\label{tab:bounded}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Users per cell & \lit{10} & \lit{50} & \lit{100}\\
+\midrule
+Restricted, all users & \NDthreeResAllTenMed{} (\NDthreeResAllTenSlot\,\%) & \NDthreeResAllFiftyMed{} (\NDthreeResAllFiftySlot\,\%) & \NDthreeResAllHundredMed{} (\NDthreeResAllHundredSlot\,\%)\\
+Restricted, can win & \NDthreeResBndTenMed{} (\NDthreeResBndTenSlot\,\%) & \NDthreeResBndFiftyMed{} (\NDthreeResBndFiftySlot\,\%) & \NDthreeResBndHundredMed{} (\NDthreeResBndHundredSlot\,\%)\\
+Full, all users & \NDthreeFullAllTenMed{} (\NDthreeFullAllTenSlot\,\%) & \NDthreeFullAllFiftyMed{} (\NDthreeFullAllFiftySlot\,\%) & \NDthreeFullAllHundredMed{} (\NDthreeFullAllHundredSlot\,\%)\\
+Full, can win & \NDthreeFullBndTenMed{} (\NDthreeFullBndTenSlot\,\%) & \NDthreeFullBndFiftyMed{} (\NDthreeFullBndFiftySlot\,\%) & \NDthreeFullBndHundredMed{} (\NDthreeFullBndHundredSlot\,\%)\\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize ONNX Runtime with the stored libraries, one core, three rounds. Users scored per TTI with the bounded rule, restricted / full: \NDthreeResBndTenUsers{} / \NDthreeFullBndTenUsers{} (\lit{10} users), \NDthreeResBndHundredUsers{} / \NDthreeFullBndHundredUsers{} (\lit{100} users). 99th percentile with \lit{100} users and the bounded rule: \NDthreeResBndHundredPnn{} / \NDthreeFullBndHundredPnn~$\mu$s.}
+\end{table}
+
+\emph{Late decisions.} The replay of Table~\ref{tab:late} draws a decision time for every TTI from the measured times of each controller (ten users), on traces \lit{1}--\lit{200} of the second fresh bank. If the time exceeds the budget, every new transmission in that TTI uses the Fixed offset; retransmissions are unaffected.
+
+\begin{table}[h]
+\caption{On-time ratio when late decisions fall back to the Fixed offset}\label{tab:late}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Controller & No limit & \lit{1}~ms & \lit{500}~$\mu$s & Fallback at \lit{500}~$\mu$s\\
+\midrule
+RL & \NDtwoRlNo & \NDtwoRlMs & \NDtwoRlHalf & \NDtwoRlFbHalf\,\%\\
+Restricted, all users & \NDtwoResAllNo & \NDtwoResAllMs & \NDtwoResAllHalf & \NDtwoResAllFbHalf\,\%\\
+Restricted, can win & \NDtwoResBndNo & \NDtwoResBndMs & \NDtwoResBndHalf & \NDtwoResBndFbHalf\,\%\\
+Full, all users & \NDtwoFullAllNo & \NDtwoFullAllMs & \NDtwoFullAllHalf & \NDtwoFullAllFbHalf\,\%\\
+Full, can win & \NDtwoFullBndNo & \NDtwoFullBndMs & \NDtwoFullBndHalf & \NDtwoFullBndFbHalf\,\%\\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize RL: mean of \NCfgSeeds{} seeds; learners: mean of four training draws. Decision times from one laptop core; a base station's hardware and scheduler load would change them.}
 \end{table}
 
 \section{Three simulation pitfalls}\label{app:pitfalls}
@@ -212,6 +251,10 @@ End-of-trace accounting & S-EOT & \ref{sec:protocol}\\
 Scheduler definition at RTT~0 & D-PF, D-RS & \ref{sec:limits}\\
 Symmetric seed-level rule & S-SYM & \ref{sec:protocol}\\
 Fresh-trace confirmation & FT & \ref{sec:rung2}, \ref{sec:rung3}\\
+RL retrained, corrected scheduled rate & RS & \ref{sec:rung3}\\
+Same-data planning test & D1 & \ref{sec:rung3}, \ref{sec:myopic}\\
+Cost of late decisions & D2 & \ref{sec:calfirst}\\
+Scoring only users who can win & D3 & \ref{sec:calfirst}\\
 \bottomrule
 \end{tabular}
 \end{table}

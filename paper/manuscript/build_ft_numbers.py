@@ -14,7 +14,7 @@ SRC = {}
 
 def read(path, enc='utf-8'):
     raw = open(path, 'rb').read()
-    SRC[os.path.relpath(path, root)] = hashlib.sha256(raw).hexdigest()
+    SRC[os.path.relpath(path, root).replace(os.sep, '/')] = hashlib.sha256(raw).hexdigest()   # '/' on every platform
     if raw[:2] in (b'\xff\xfe', b'\xfe\xff'):
         return raw.decode('utf-16')
     return raw.decode(enc)
@@ -92,6 +92,84 @@ lit = rows(P('review28', 'lit_coding.csv'))
 cnt = {d: sum(r['decision'] == d for r in lit) for d in ('yes', 'partial', 'no', 'unclear')}
 assert len(lit) == 24 and (cnt['yes'], cnt['partial'], cnt['no'], cnt['unclear']) == (0, 3, 13, 8), cnt
 M['NLitNoAbs'] = str(sum(r['decision'] == 'no' and not r['read_depth'].startswith('full text') for r in lit))
+
+# ---------- Amendments 15-16 (stages D and RS): second fresh bank, 500 traces ----------
+import statistics as _st
+from collections import defaultdict as _dd
+_pt = _dd(lambda: _dd(dict))
+for _f in (P('d', 'pertrace_d.csv'), P('rs', 'pertrace_rs.csv')):
+    for r in rows(_f):
+        _pt[r['scheme']][int(r['seed'])][int(r['trace'])] = float(r['value'])
+def _ont(s):
+    sd = _pt[s]; T = sorted(next(iter(sd.values())))
+    assert len(T) == 500, (s, len(T))
+    return _st.mean(_st.mean(sd[k][t] for k in sd) for t in T)
+def _ontfam(stem):
+    return _st.mean(_ont(f'{stem}-M1fit{k}') for k in range(1, 5))
+ONT = {'NRtwo': _ont('NR2'), 'Fix': _ont('NR2-fix'), 'RLfull': _ont('RL-full'), 'CtxJ': _ont('Context-joint-500'),
+       'Lzero': _ontfam('L0-res'), 'Lone': _ontfam('L1-res'), 'Ltwo': _ontfam('L2-res'),
+       'LzeroFull': _ontfam('L0-full'), 'LoneFull': _ontfam('L1-full'), 'LtwoFull': _ontfam('L2-full')}
+for k, v in ONT.items():
+    M[f'NDOnt{k}'] = num(v, 4)
+for k in ('NRtwo', 'Fix'):
+    M[f'NDGap{k}Lzero'] = num(100 * (ONT['Lzero'] - ONT[k]))
+M['NDGapNRtwoLtwo'] = num(100 * (ONT['Ltwo'] - ONT['NRtwo']))
+M['NDGapRLfullLtwoFull'] = num(100 * (ONT['LtwoFull'] - ONT['RLfull']))
+rsum = read(P('rs', 'rs_summary.txt'))
+g = re.search(r'NR2-fix ([\d.]+) \| NR2 ([\d.]+)', rsum)
+assert (M['NDGapFixLzero'], M['NDGapNRtwoLzero']) == (g.group(1), g.group(2)), (M['NDGapFixLzero'], g.groups())
+M['NDGapPerKFix'] = str(int(round(1000 * (ONT['Lzero'] - ONT['Fix']))))
+
+d1 = rows(P('d', 'd1_results.csv'))
+fam = lambda f: [r for r in d1 if r['family'] == f]
+P1 = sorted(fam('D1-P'), key=lambda r: int(r['draw']))
+assert [r['comparison'] for r in P1] == ['L2-res vs L1-res'] * 4
+for r, w in zip(P1, WORD):
+    M[f'NDonePDraw{w}'] = num(r['mean_diff_pp'], 2, sign=True)
+    M[f'NDonePDraw{w}Lo'], M[f'NDonePDraw{w}Hi'] = num(r['ci90_lo_pp'], 2, sign=True), num(r['ci90_hi_pp'], 2, sign=True)
+pv = [float(r['mean_diff_pp']) for r in P1]
+M['NDonePMin'], M['NDonePMax'] = num(min(pv), 2, sign=True), num(max(pv), 2, sign=True)
+M['NDonePHelps'] = str(sum(r['verdict'] == 'HELPS' for r in P1))
+M['NDonePEquiv'] = str(sum(r['verdict'] == 'EQUIVALENT' for r in P1))
+assert 'D1-P: draw-dependent' in read(P('d', 'd1_summary.txt'))
+for f, tag in (('D1-S2', 'STwo'), ('D1-S3', 'SThree')):
+    v = [float(r['mean_diff_pp']) for r in fam(f)]
+    M[f'NDone{tag}Min'], M[f'NDone{tag}Max'] = num(min(v)), num(max(v))
+for f, tag in (('D1-S1', 'SOne'), ('D1-S4', 'SFour')):
+    v = [abs(float(r['margin_pct'])) for r in fam(f)]
+    assert all(r['verdict'] == 'SUP-BEATS' and r['seeds_ahead'] == '0' for r in fam(f))
+    M[f'NDone{tag}MarMin'], M[f'NDone{tag}MarMax'] = num(min(v)), num(max(v))
+
+rsr = rows(P('rs', 'rs_results.csv'))
+H = [r for r in rsr if r['family'] == 'RS-H']
+assert len(H) == 4 and all(r['verdict'] == 'SUP-BEATS' and r['seeds_ahead'] == '0' for r in H)
+v = [abs(float(r['margin_pct'])) for r in H]
+M['NRsHMarMin'], M['NRsHMarMax'] = num(min(v)), num(max(v))
+M['NRsHUpperMax'] = num(max(float(r['hier95_hi']) for r in H))
+s1 = [r for r in rsr if r['family'] == 'RS-S1'][0]
+M['NRsSOneMar'], M['NRsSOneSeeds'] = num(s1['margin_pct']), s1['seeds_ahead']
+M['NRsSOneHierLo'], M['NRsSOneHierHi'] = num(s1['hier95_lo']), num(s1['hier95_hi'], 2, sign=True)
+s2 = [r for r in rsr if r['family'] == 'RS-S2'][0]
+M['NRsSTwoMar'], M['NRsSTwoSeeds'] = num(s2['margin_pct']), s2['seeds_ahead']
+
+D2N = {'NR2 (10 seeds)': 'Rl', 'L0 res, all-users (4 draws)': 'ResAll', 'L0 res, bounded (4 draws)': 'ResBnd',
+       'L0 full, all-users (4 draws)': 'FullAll', 'L0 full, bounded (4 draws)': 'FullBnd'}
+for r in rows(P('d', 'd2_table.csv')):
+    t = D2N[r['scheme']]
+    M[f'NDtwo{t}No'] = num(r['ontime_no_latency'], 4)
+    M[f'NDtwo{t}Ms'] = num(r['ontime_1000us'], 4)
+    M[f'NDtwo{t}Half'] = num(r['ontime_500us'], 4)
+    M[f'NDtwo{t}FbMs'] = num(100 * float(r['fallback_1000us']), 2)
+    M[f'NDtwo{t}FbHalf'] = num(100 * float(r['fallback_500us']), 1)
+M['NDtwoResBndCostHalf'] = num(100 * (float(M['NDtwoResBndNo']) - float(M['NDtwoResBndHalf'])))
+
+NW = {'10': 'Ten', '50': 'Fifty', '100': 'Hundred'}
+for r in rows(P('d', 'd3_timing.csv')):
+    t = f"NDthree{'Res' if r['actions'] == 'res' else 'Full'}{'All' if r['version'] == 'all' else 'Bnd'}{NW[r['N']]}"
+    M[t + 'Med'] = intsep(r['median_us']); M[t + 'Pnn'] = intsep(r['p99_us'])
+    M[t + 'Slot'] = num(100 * float(r['share_le_1000us']), 1)
+    M[t + 'Users'] = num(r['mean_users_scored'], 2)
+M['NDthreeResBndSlotMin'] = num(min(float(M[f'NDthreeResBnd{w}Slot']) for w in NW.values()), 1)
 
 m = re.search(r'exposed_pct=([\d.]+)%', read(P('ft', 'ft_exposure.txt')))
 M['NFtExposed'] = num(m.group(1))
@@ -200,6 +278,9 @@ M['NTimVerCurNumpy'], M['NTimVerCurOrt'] = tp[(SCH[0][1], 'current')]['numpy'], 
 nper = {int(r['samples']) for r in tr}
 assert len(nper) == 1
 M['NTimDecisionsRound'] = intsep(nper.pop())
+for tag, key, _, _ in SCH:   # pinned re-run percentiles, for the timing table
+    M[f'NTimTab{tag}PnfPin'] = intsep(tp[(key, 'pinned')]['p95_us'])
+    M[f'NTimTab{tag}PnnnPin'] = intsep(tp[(key, 'pinned')]['p99_us'])
 
 # ---------- B3 (review28): per-packet retransmission shares, traces 1-100 of NR2, G2, G3 ----------
 rx = rows(P('review28', 'retx_shares.csv'))

@@ -18,7 +18,7 @@ The RL policy, which starts from the calibrated Fixed offset instead of the orac
 What the policy learned is a deadline-aware gamble. It raises the MCS one step in \NPSDAllPlus\,\% of decisions, and in \NPSDSlackLoPlus\,\% when the deadline is close. This is consistent with a simple rule: a larger transport block is worth a higher risk of failure when there is no time for a second attempt. This is a per-decision trade-off, which raises the question of whether a simpler learner could estimate it directly.
 
 \subsection{Rung~\lit{3}: RL against a supervised one-step learner}\label{sec:rung3}\label{sec:learners}
-The supervised one-step learner, trained only on ACK/NACK, beats RL. This is the main result of the paper, and the cleanest evidence for it comes from the fresh-trace bank, evaluated once after every policy was frozen. With the same actions, RL delivered \NFtResGapPp{} percentage points fewer packets on time than the mean of the learner's four training draws, about \NFtResGapPerK{} packets per \lit{1000}. Every draw beat RL, and none of the \NCfgSeeds{} RL seeds was ahead of any draw (Table~\ref{tab:ftdraw}). On the confirmation traces the picture is the same: against the first training draw, RL delivers \NPSGbtResAckAdv\,\% fewer packets on time, again with no seed ahead (Table~\ref{tab:attrib}). Four questions test the result.
+The supervised one-step learner, trained only on ACK/NACK, beats RL. This is the main result of the paper, and the cleanest evidence for it comes from the fresh-trace bank, evaluated once after every policy was frozen. With the same actions, RL delivered \NFtResGapPp{} percentage points fewer packets on time than the mean of the learner's four training draws, about \NFtResGapPerK{} packets per \lit{1000}. Every draw beat RL, and none of the \NCfgSeeds{} RL seeds was ahead of any draw (Table~\ref{tab:ftdraw}). On the confirmation traces the picture is the same: against the first training draw, RL delivers \NPSGbtResAckAdv\,\% fewer packets on time, again with no seed ahead (Table~\ref{tab:attrib}). Six questions test the result.
 
 \begin{table}[t]
 \caption{Residual A2C against rules and supervised learners on the confirmation traces}\label{tab:attrib}
@@ -96,6 +96,28 @@ Longer deadline & \Ronec{rl_gthree} & \Ronec{mean_gthree_res} [\Ronec{min_gthree
 \bottomrule
 \end{tabular}\\[2pt]
 \parbox{\columnwidth}{\scriptsize On-time ratio on the confirmation traces of each setting; supervised learner: mean over four training draws, with [lowest, highest] of the four, which is a range, not a confidence interval. Fresh-trace bank: Table~\ref{tab:ftdraw}. Per-draw tests are in the supplement.}
+\end{table}
+
+\emph{Is it a training fault in RL? No.} At RTT~\NCfgRtt, the RL trainer computed the scheduled rate of a retransmission after the transmission, unlike the evaluator (Section~\ref{sec:limits}). We retrained the \NCfgSeeds{} RL seeds with only that line corrected, after checking that the unchanged trainer reproduced the stored policy bit for bit, and evaluated old and new policies on a second fresh bank of \NCfgEval{} traces. Retrained with the scheduled rate computed as in evaluation, residual A2C still lost to every training draw of the supervised learner; the gap was \NDGapFixLzero{} percentage points, against \NDGapNRtwoLzero{} for the original policies on the same traces. The corrected policies delivered \NRsHMarMin--\NRsHMarMax\,\% fewer packets on time than the four draws, with no seed ahead (Table~\ref{tab:samedata}). The correction did not help RL: the corrected policies differed from the original ones by \NRsSOneMar\,\%, a difference not robust across seeds (\NRsSOneSeeds{} of \NCfgSeeds{} seeds ahead), and they still beat the combined table by \NRsSTwoMar\,\% (\NRsSTwoSeeds{} of \NCfgSeeds{} seeds ahead).
+
+\emph{Is it planning? Not settled, and small.} The supervised learner looks one step ahead; RL plans with a discounted return. To separate planning from everything else, we trained two more learners on the same exploration logs, with the same features, actions and gradient-boosted trees: a one-step learner that predicts RL's own reward for a decision, and a fitted-Q learner~\cite{ernst2005treebatch} that adds RL's discounted future. Only the learning target differs. Against its one-step twin, the planning learner changed the on-time ratio by \NDonePMin{} to \NDonePMax{} percentage points across the four training draws: equivalent within $\pm\lit{0.5}$ points for \NDonePEquiv{} draws and better for \NDonePHelps{} (Table~\ref{tab:samedata}). Whether planning helped depended on the training draw; these data do not settle it. Both learners trained on the logs, however, were far ahead of online RL. The planning learner delivered \NDGapNRtwoLtwo{} points more packets on time than RL (RL behind by \NDoneSOneMarMin--\NDoneSOneMarMax\,\% across draws, no seed ahead), and the one-step learner beat the original supervised learner by \NDoneSTwoMin--\NDoneSTwoMax{} points.
+
+\begin{table}[t]
+\caption{Second fresh bank: corrected RL and learners trained on the same logs}\label{tab:samedata}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Controller & Restricted actions & Full actions\\
+\midrule
+RL, original & \NDOntNRtwo & \NDOntRLfull\\
+RL, corrected training & \NDOntFix & --\\
+Supervised learner (success model) & \NDOntLzero & \NDOntLzeroFull\\
+One-step value learner & \NDOntLone & \NDOntLoneFull\\
+Fitted-Q learner (plans) & \NDOntLtwo & \NDOntLtwoFull\\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize On-time ratio on \NCfgEval{} traces generated after the last freeze. RL: mean of \NCfgSeeds{} seeds; learners: mean of four training draws, each on its own exploration log. Fitted-Q minus one-step, restricted actions, per draw (pp, \NLevTrace\,\% interval): \NDonePDrawOne{} [\NDonePDrawOneLo, \NDonePDrawOneHi], \NDonePDrawTwo{} [\NDonePDrawTwoLo, \NDonePDrawTwoHi], \NDonePDrawThree{} [\NDonePDrawThreeLo, \NDonePDrawThreeHi], \NDonePDrawFour{} [\NDonePDrawFourLo, \NDonePDrawFourHi].}
 \end{table}
 
 \emph{What does it cost?} The supervised learner wins by being more selective, not by taking more risk. Its first-transmission block-error rate is \NPSBlerGbtResAck\,\%, below the \NPSBlerNRtwo\,\% of RL; both sit above the OLLA target, as expected under deadline pressure. Its probability estimates are well calibrated (expected calibration error at most \NPSEceMax), and its fairness across users is at least that of RL. Its price is the $\varepsilon$-greedy exploration used to log its training data, a throughput cost in a live network, and more computation per decision (Section~\ref{sec:calfirst}).
