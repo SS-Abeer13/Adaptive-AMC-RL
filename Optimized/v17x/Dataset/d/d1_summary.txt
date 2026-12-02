@@ -1,0 +1,8 @@
+D1-P: draw-dependent
+D1-S1: holds on fresh traces
+D1-S2: HELPS
+D1-S3: draw-dependent
+D1-S4: holds on fresh traces
+
+Wording (section 7, selected by D1-P): Whether planning helped depended on the training draw; these data do not settle it.
+Title rule: keep "How Much Does Deep RL Add to Deadline-Aware Link Adaptation? A Comparator-Ladder Study"

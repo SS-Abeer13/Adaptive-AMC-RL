@@ -125,6 +125,10 @@ The table in Section 7 stops at NR-G10. The stages below were added later; cumul
 | R1c | +19 | +38 | 0 | 104 | 179 | 1,790 |
 | R6 | +2 | +3 | 0 | 106 | 182 | 1,820 |
 | FT | +1 | +0 | +25 | 107 | 182 | 1,845 |
+| D | +1 | +0 | +20 | 108 | 182 | 1,865 |
+| RS | +1 | +0 | +10 | 109 | 182 | 1,875 |
 
 - **FT (Amendment 13 §8; seeds per Amendment 14):** one case (`FT`), no scheme evaluation; FT-H1 to H3 add 9 tests and the secondary families 16, entered directly in the `tests` column. S-SYM and T-GBT add none.
-- **Totals now:** 107 cases, 182 scheme evaluations, Bonferroni pool ≤ 182 × 10 + 25 = 1,845 tests (`NProjCases`, `NProjRows`, `NProjTests` in `paper/manuscript/numbers.tex`).
+- **D (Amendment 15, D_experiments_prereg.md §11):** one case (`D`), no scheme evaluation; D1-P adds 4 tests and D1-S1 to S4 add 16, entered directly in the `tests` column. D2 and D3 add none.
+- **RS (Amendment 16, RS_retrain_prereg.md §10):** one case (`RS`), no scheme evaluation; RS-H adds 4 tests and RS-S1 to S3 add 6, entered directly in the `tests` column.
+- **Totals now:** 109 cases, 182 scheme evaluations, Bonferroni pool ≤ 182 × 10 + 25 + 20 + 10 = 1,875 tests (`NProjCases`, `NProjRows`, `NProjTests` in `paper/manuscript/numbers.tex`).

@@ -1,0 +1,8 @@
+RS-H (primary, NR2-fix vs GBT-res-ACK fits 1-4): holds
+RS-S1 (NR2-fix vs NR2): INCONCLUSIVE
+RS-S2 (NR2-fix vs Context-joint-500, NR2 rule): CONFIRM
+RS-S3 (L2 restricted vs NR2-fix, draws 1-4): holds on fresh traces
+Gap (GBT-res-ACK minus RL, mean of 4 fits, pp): NR2-fix 2.80 | NR2 2.50 | fresh-trace bank 2.46
+
+Wording (section 7): Retrained with the scheduled rate computed as in evaluation, residual A2C still lost to every training draw of the supervised learner; the gap was 2.80 percentage points, against 2.50 for the original policies on the same traces.
+
