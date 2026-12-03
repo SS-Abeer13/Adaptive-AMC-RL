@@ -15,7 +15,7 @@ The answer depends on the rung, and on the top rung RL loses. Against OLLA, a re
 Our contributions are:
 \begin{itemize}
 \item \textbf{A comparator ladder for learned LA} (Sections~\ref{sec:controllers}--\ref{sec:protocol}): RL is compared with OLLA, with rules calibrated on the same kinds of inputs and with a supervised learner, on paired traces and across seeds.
-\item \textbf{Evidence on when deep RL pays off} (Section~\ref{sec:results}): with delayed HARQ feedback and deadlines, a supervised one-step learner beats RL across training draws, action sets, two other operating points and a fresh-trace bank, and after RL is retrained with a training fault corrected. Learners trained on the same logs beat RL whether or not they plan.
+\item \textbf{Evidence on what deep RL adds} (Section~\ref{sec:results}): with delayed HARQ feedback and deadlines, a supervised one-step learner beats RL across training draws, action sets, operating points and two fresh trace banks, also after RL is retrained with a training fault corrected. Learners trained on the same logs beat RL whether or not they plan.
 \item \textbf{Practical guidance} (Section~\ref{sec:discussion}): calibrate the rules first, then try a one-step learner before deep RL, and budget for its costs. Appendix~\ref{app:pitfalls} adds three simulation pitfalls that changed our conclusions during the study.
 \end{itemize}
 Section~\ref{sec:related} reviews related work. Sections~\ref{sec:system}--\ref{sec:protocol} define the problem, the controllers and the protocol, Section~\ref{sec:results} reports the results, and Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss and conclude.

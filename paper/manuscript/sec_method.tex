@@ -1,5 +1,5 @@
 \section{Controllers Compared}\label{sec:controllers}\label{sec:method}
-The controllers below are the RL policy and the three rungs it is measured against. Table~\ref{tab:info} shows exactly what each one observes and how it is trained.
+The controllers below are the RL policy and the three rungs it is measured against. Table~\ref{tab:info} lists what each one observes and how it is trained.
 
 \subsection{Rung 1: OLLA}
 OLLA is the industrial reference, and it starts cold. We use the standard target of \NCfgOllaTarget{} and the step sizes of Table~\ref{tab:params}, plus two variants: a tuned target and a fast/slow blend (Multi-OLLA). Because OLLA needs time to converge, we also report it after a warm-up of \NWoneTTI{} TTIs.
