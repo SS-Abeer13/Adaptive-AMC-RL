@@ -45,7 +45,13 @@ STAGES = [  # label, pre-registration file(s), evaluation outputs, runner tags
  ('FT (Amendments 13, 14)', ['FT_fresh_trace_prereg.md', 'FT_objects.sha256', '../analysis/ft_stats.py', 'FT_seed_amendment.md'], [D+'ft/ft_primary.csv'], ['ft']),
  ('S-SYM (Amendment 13)', ['FT_fresh_trace_prereg.md'], [D+'ft/ssym_summary.txt'], []),
  ('T-GBT (Amendment 13)', ['FT_fresh_trace_prereg.md'], [D+'ft/tgbt_timing.txt'], []),
+ ('D1-D3 (Amendment 15)', ['D_experiments_prereg.md', 'D_objects.sha256', '../../Optimized/v17x/d/d_stats.py'], [D+'d/d3_timing.csv', D+'d/tuning.csv', D+'d/pertrace_d.csv', D+'d/d2_pertrace.csv'], []),
+ ('RS (Amendment 16)', ['RS_retrain_prereg.md', '../../Optimized/v17x/rs/rs_stats.py'], [D+'rs/ckpt/RS_ckpt.sha256', D+'rs/pertrace_rs.csv'], []),
 ]
+# stages D and RS were not run by the v17x runner; their first run is the earliest timed evidence of a run (UTC+6)
+MANUAL = {'D1-D3 (Amendment 15)': (dt.datetime(2026, 11, 30, 17, 18, 50, tzinfo=TZ6), 'D3: file time of d3_raw_N10_res.npz'),
+          'RS (Amendment 16)': (dt.datetime(2026, 11, 30, 17, 57, 0, tzinfo=TZ6), 'seed-1 training launch, Amendment 16 D16-4')}
+
 covered = {f for _, fs, _, _ in STAGES for f in fs}
 out = ['# Chronology of the pre-registered stages (B7)', '',
        f'Generated {dt.datetime.now(TZ6).strftime("%Y-%m-%d %H:%M")} (UTC+6) from git history (`{FZ}`, first commit adding each output file) and the runner heartbeat '
@@ -68,6 +74,8 @@ for label, files, outs, tags in STAGES:
     fc = inforce[-1] if inforce else (ch[0][0] if ch else None)
     fa, fcd = when(fc) if fc else (None, None)
     st = min([starts[t] for t in tags if t in starts], default=None)
+    man = MANUAL.get(label)
+    if man and not st: st = man[0]
     fl = []
     for f in files:
         for c, h in hist.get(f, []):
@@ -82,7 +90,7 @@ for label, files, outs, tags in STAGES:
     gap = (ot - fcd) if (ot and fcd) else None
     gs = f'{gap.days} d {gap.seconds // 3600} h {(gap.seconds % 3600) // 60} min' if gap else '-'
     flags += bool(fl)
-    out.append(f'| {label} | `{prim}` | `{fc}` | {fmt(fa) if fa else "-"} | {fmt(fcd) if fcd else "-"} | {st.strftime("%Y-%m-%d %H:%M") if st else "- (not run by the runner)"} | '
+    out.append(f'| {label} | `{prim}` | `{fc}` | {fmt(fa) if fa else "-"} | {fmt(fcd) if fcd else "-"} | {(st.strftime("%Y-%m-%d %H:%M") + (" (" + man[1] + ")" if man else "")) if st else "- (not run by the runner)"} | '
                f'`{ocom}` | {fmt(ot) if ot else "-"} | {gs} | {"**FLAG**: " + "; ".join(fl) if fl else "none"} |')
     if len(ch) > 1 or len(files) > 1:
         for f in files:
@@ -96,6 +104,8 @@ for f in others:
 out += ['', '## Notes', '',
         '- Commit dates record when results were committed, not when they were computed. The first runner start is the earlier, stronger bound on when a stage began.',
         '- S-SYM and T-GBT were run outside the runner (analysis and timing scripts), so they have no heartbeat start; S-SYM uses only stored per-trace results.',
+        '- Stages D and RS were not run by the v17x runner. Their first run is the earliest timed evidence of a run: the file time of the first D3 output and the launch time recorded in Amendment 16 (D16-4); file times come from the original run PC and survive the copy to the second machine. Both are after the public deposit (Zenodo, 30 Nov 2026 17:14:57 UTC+6). `Optimized/v17x/Dataset/rs/rs_fix_check.txt` (15:41 on 30 Nov) is the pre-freeze fix check of Amendment 16 section 3 on calibration traces 60001-60100: it contains no evaluation trace and no outcome of the stage, and is not counted as a stage output.',
+        '- For D and RS the first output commit is later than the computation (D1 and RS evaluation outputs were committed on 2 Dec after the runs of 1-2 Dec); the first run time above is the stronger bound.',
         '- The main round (v9-v17) predates `FREEZE.sha256`; its pre-registrations are in the per-version READMEs and are not covered here.',
         '- `AMENDMENTS.md` is re-hashed at every amendment by design (it is the amendment log); its later changes are listed but not flagged.']
 open(os.path.join(ROOT, 'Optimized', 'v17x', 'Dataset', 'review28', 'chronology.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')

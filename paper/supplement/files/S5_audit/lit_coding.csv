@@ -1,0 +1,25 @@
+citation_key,year,venue,decision,reason,information_parity,read_depth,verification
+wiesmayr2025salad,2025,arXiv:2510.05784,partial,"baselines: OLLA with 3 fixed NACK steps, target 0.1; tuned: partially (3 step sizes)",yes,full text,VERIFIED
+bruno2014rlamc,2014,2014 IEEE 80th Vehicular Technology Conference (VTC2014-Fall),no,baselines: fixed mapping; tuned: no,unclear,abstract,VERIFIED
+pulliyakode2017rlolla,2017,arXiv:1708.00994,no,baselines: OLLA; tuned: no,yes,full text (key passages),VERIFIED
+mota2019qlamc,2019,arXiv:1912.04030,no,"baselines: fixed LUT, OLLA; tuned: no",yes,full text (key passages),VERIFIED
+saxena2019cmab,2019,Proceedings of the 2019 Workshop on Network Meets AI &amp; ML  - NetAI'19,no,baselines: OLLA; tuned: no,unclear,abstract,VERIFIED
+saxena2021lts,2021,"2021 IEEE 32nd Annual International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)",no,"baselines: OLLA, TS; tuned: no",unclear,title/abstract,VERIFIED
+saxena2022tuningfree,2022,IEEE Transactions on Wireless Communications,no,"baselines: OLLA, MTS, UTS; tuned: no",partial,full text (arXiv 2010.08651),VERIFIED
+park2021twostagets,2021,IEEE Wireless Communications Letters,no,baselines: TS-based LA; tuned: no,yes,abstract,VERIFIED
+gupta2019cts,2019,IEEE INFOCOM 2019 - IEEE Conference on Computer Communications,no,"baselines: TS, others; tuned: no",yes,title/abstract,VERIFIED
+geiser2022drlla,2022,Telecom,unclear,baselines: traditional LA; tuned: no,unclear,abstract,VERIFIED
+ye2023drlla,2023,IEEE Transactions on Vehicular Technology,no,"baselines: OLLA, LTSLA, other DRLLA; tuned: no (as described)",unclear,abstract,VERIFIED
+pang2024td3olla,2024,2024 IEEE Wireless Communications and Networking Conference (WCNC),no,baselines: SOTA LA; tuned: no,unclear,abstract,VERIFIED
+you2026sim2real,2026,arXiv:2603.00689,partial,"baselines: OLLA (srsRAN default; step studied, fixed 0.001), BayesLA; tuned: step size chosen on testbed",no,full text (key passages),VERIFIED
+wang2026lolla,2026,IEEE Transactions on Mobile Computing,no,"baselines: OLLA (0.1/1.0 dB default), ILLA, direct-MCS RL, fixed MCS; tuned: no (default OLLA only)",no,"full text (arXiv 2606.23110v1, the only version as of 2026-11-04)",VERIFIED
+demirel2025genrl,2025,arXiv:2507.06602,partial,baselines: state-of-the-art LA (OLLA-based); tuned: industry baseline,unclear,full text (key passages),VERIFIED
+ku2024cmaburllc,2024,IEEE Transactions on Vehicular Technology,no,"baselines: OLLA, MAB variants; tuned: no",unclear,abstract,VERIFIED
+lin2026metadrl,2026,IEEE Transactions on Vehicular Technology,unclear,baselines: n/a; tuned: n/a,unclear,title only (no abstract available),VERIFIED
+an2024dragon,2024,Proceedings of the 30th Annual International Conference on Mobile Computing and Networking,unclear,baselines: default adapters; tuned: no,unclear,title/abstract,VERIFIED
+parsa2022jointpower,2022,Computer Networks,unclear,baselines: n/a; tuned: n/a,unclear,title,VERIFIED
+kela2022delayolla,2022,2022 Joint European Conference on Networks and Communications &amp; 6G Summit (EuCNC/6G Summit),no,baselines: traditional OLLA; tuned: no,no,abstract,VERIFIED
+parsa2025qdrlla,2025,IEEE Open Journal of the Communications Society,unclear,baselines: conventional heuristic LA; tuned: not stated,unclear,abstract,VERIFIED
+liang2024idetla,2024,IEEE Transactions on Communications,unclear,baselines: DRL variants; tuned: n/a,unclear,abstract,VERIFIED
+giwa2026qppg,2026,IEEE Wireless Communications Letters,unclear,baselines: classical baselines; tuned: not stated,unclear,abstract,VERIFIED
+huang2022deluxe,2022,IEEE Journal on Selected Areas in Communications 40(1):143-162,unclear,baselines: EESM-based link adaptation; tuned: unclear,unclear,"abstract, dblp and survey summary (arXiv 2408.02943, Sec. on DL for LA)",VERIFIED

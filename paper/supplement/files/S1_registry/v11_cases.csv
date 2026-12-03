@@ -1,0 +1,18 @@
+case_id,version,tag,role,rl_scheme,primary_metric,rl_value,best_rule,margin_vs_best_rule_pct,win,status
+34,v11,T1_gp,primary,A2C,goodput,2.9040,Baseline,-2.79,0,valid
+35,v11,T2_stale,ablation,A2C,goodput,2.7068,Baseline,-5.28,0,valid
+36,v11,T4_deadline,ablation,A2C,ontime,0.8298,Fixed,-2.19,0,valid
+37,v11,T1_gp_ppo,primary,Deep A2C v11,goodput,2.9040,Baseline,-2.79,0,valid
+37,v11,T1_gp_ppo,primary,Deep PPO v11,goodput,2.9191,Baseline,-2.29,0,valid
+38,v11,T2_stale_ppo,ablation,Deep A2C v11,goodput,2.7068,Baseline,-5.28,0,valid
+38,v11,T2_stale_ppo,ablation,Deep PPO v11,goodput,2.6838,Baseline,-6.09,0,valid
+39,v11,T4_deadline_ppo,ablation,Deep A2C v11,ontime,0.8298,Fixed,-2.19,0,valid
+39,v11,T4_deadline_ppo,ablation,Deep PPO v11,ontime,0.8005,Fixed,-5.65,0,valid
+40,v11,R2_stale,ablation,Deep A2C v11,goodput,1.4870,Baseline,-47.97,0,valid
+40,v11,R2_stale,ablation,Deep GRU v11,goodput,2.7236,Baseline,-4.69,0,valid
+41,v11,R3_cellcue,ablation,Deep A2C v11,goodput,1.4918,Baseline,-48.99,0,valid
+41,v11,R3_cellcue,ablation,Deep GRU v11,goodput,2.7552,Baseline,-5.79,0,valid
+42,v11,R2_stale_opp,ablation,Deep A2C v11,goodput,2.6595,Baseline,-6.94,0,valid
+42,v11,R2_stale_opp,ablation,Deep GRU v11,goodput,2.5102,Baseline,-12.16,0,valid
+43,v11,R3_cellcue_opp,ablation,Deep A2C v11,goodput,2.7807,Baseline,-4.92,0,valid
+43,v11,R3_cellcue_opp,ablation,Deep GRU v11,goodput,2.7440,Baseline,-6.17,0,valid

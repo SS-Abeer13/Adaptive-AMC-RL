@@ -2,14 +2,15 @@
 \usepackage[a4paper,margin=14mm]{geometry}
 \usepackage{longtable,booktabs,pdflscape,array,calc,fvextra}
 \usepackage[hidelinks]{hyperref}
+\newcounter{none}
 \setcounter{secnumdepth}{0}
 \setcounter{tocdepth}{2}
 \usepackage{fontspec}
 \setmainfont{DejaVu Serif}
 \setmonofont{DejaVu Sans Mono}[Scale=0.85]
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\title{Supplementary material for ``Is Reinforcement Learning Necessary for Link Adaptation? A Pre-Registered Comparison with Calibrated Rules and Supervised Learning}
-\date{Generated from repository commit 2dd5e1a}
+\title{Supplementary material for ``How Much Does Reinforcement Learning Add to Link Adaptation? A Pre-Registered Comparison with Calibrated Rules and Supervised Learning}
+\date{Generated from repository commit 0570601}
 \sloppy
 \setlength{\emergencystretch}{3em}
 \begin{document}
@@ -17,7 +18,7 @@
 \tableofcontents
 \clearpage
 \section*{How to read this supplement}\addcontentsline{toc}{section}{How to read this supplement}
-All files are also provided as CSV or Markdown in the accompanying archive, with SHA-256 hashes in \texttt{MANIFEST.sha256}. S1 is the case registry: 67 cases and 108 scheme evaluations of the main round (v9--v17), plus the ledger of the 40 cases and 74 scheme evaluations of the pre-registered robustness checks (107 cases, 182 scheme evaluations in total). S2 gives the per-case comparator tables that exist as result tables (v16, v17 and every robustness stage, including the one-step learner controls R1, R1b, their replication R1c and the full-action RL run R6); for v9--v15 the registry row carries the margin over the best rule, and the per-trace results are in the code and data release. S4 lists the screened learning-based link-adaptation papers with the codes behind the counts of Sections I and II. S3 lists every frozen pre-registration with its SHA-256 hash, the commit in which that hash entered \texttt{FREEZE.sha256}, the first runner start of the stage (runner heartbeat); all times are UTC+6, the time zone of the run PC and the commit that added its results; the full texts follow. S5 holds the configuration audit and the Deviation~D1 verification note. Deviation~D1: a symmetric configuration audit of all 13 stages (\texttt{Optimized/v17x/AUDIT\_config\_all\_stages.md}) found no other mismatch; a diagnostic cross-check that used 500 instead of 300 G2 traces explains an apparent discrepancy (\texttt{G2\_D1\_verification\_note.md}). S6 reproduces the diagnostic and sensitivity reports (end-of-trace accounting, PF-averaging definition, fresh-trace summary, symmetric seed check, decision time, headroom) verbatim. Evidence eligibility: a valid status alone does not make a case evidence. Of the 67 main-round cases, 58 are eligible as evidence; cases with a win: 9 with a valid status and corrected verdict, 8 eligible (S1, \texttt{case\_eligibility.csv}). Margins are relative differences in percent, paired per trace; ``beats'' follows the definition in Section V of the paper (Holm-adjusted Wilcoxon $p<0.05$ and 90\,\% CI lower bound above zero).
+All files are also provided as CSV or Markdown in the accompanying archive, with SHA-256 hashes in \texttt{MANIFEST.sha256}. S1 is the case registry: 67 cases and 108 scheme evaluations of the main round (v9--v17), plus the ledger of the 42 cases and 74 scheme evaluations of the pre-registered robustness checks (109 cases, 182 scheme evaluations in total). S2 gives the per-case comparator tables that exist as result tables (v16, v17 and every robustness stage, including the one-step learner controls R1, R1b, their replication R1c, the full-action RL run R6, and the stages D and RS of Amendments 15 and 16 with the D2 and D3 tables, the decision-time percentiles and the retransmission shares); for v9--v15 the registry row carries the margin over the best rule, and the per-trace results are in the code and data release. S4 lists the screened learning-based link-adaptation papers with the codes behind the counts of Sections I and II. S3 lists every frozen pre-registration with its SHA-256 hash, the commit in which that hash entered \texttt{FREEZE.sha256}, the first runner start of the stage (runner heartbeat); all times are UTC+6, the time zone of the run PC and the commit that added its results; the full texts follow. S5 holds the configuration audit, the Deviation~D1 verification note, the reproducibility facts, the list of training runs affected by the retransmission scheduled-rate fault, and the literature coding sheet. Deviation~D1: a symmetric configuration audit of all 13 stages (\texttt{Optimized/v17x/AUDIT\_config\_all\_stages.md}) found no other mismatch; a diagnostic cross-check that used 500 instead of 300 G2 traces explains an apparent discrepancy (\texttt{G2\_D1\_verification\_note.md}). S6 reproduces the diagnostic and sensitivity reports (end-of-trace accounting, PF-averaging definition, fresh-trace summary, symmetric seed check, decision time, headroom) verbatim, with the D1 and RS summaries, the RS reproducibility gate, both determinism checks, and every deviation entry of Amendments 15 and 16. Evidence eligibility: a valid status alone does not make a case evidence. Of the 67 main-round cases, 58 are eligible as evidence; cases with a win: 9 with a valid status and corrected verdict, 8 eligible (S1, \texttt{case\_eligibility.csv}). Margins are relative differences in percent, paired per trace; ``beats'' follows the definition in Section V of the paper (Holm-adjusted Wilcoxon $p<0.05$ and 90\,\% CI lower bound above zero).
 \clearpage
 \begin{landscape}
 \section{S1. Case registry}
@@ -229,7 +230,7 @@ All files are also provided as CSV or Markdown in the accompanying archive, with
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}llllll@{}}
-\caption{Ledger of the pre-registered robustness checks: 40 cases, 74 scheme evaluations, 25 tests registered directly.}\\
+\caption{Ledger of the pre-registered robustness checks: 42 cases, 74 scheme evaluations, 55 tests registered directly.}\\
 \toprule
 \textbf{stage} & \textbf{description} & \textbf{cases} & \textbf{rows} & \textbf{tests} & \textbf{prereg} \\
 \midrule
@@ -251,6 +252,40 @@ R1b & One-step learner trained on observed ACK/NACK, NR2 and M1 traces (Amendmen
 R1c & Calibration-draw replication and per-cell test of the ACK-trained learner (Amendment 10a) & 19 & 38 &  & paper/proposals/R1c\_ack\_prereg.md section 7 \\
 R6 & Full-action residual RL (offsets -4..+2) vs the ACK-trained one-step learner, NR2 traces; optional true-SINR model on the R1b exploration logs (Amendment 11) & 2 & 3 &  & paper/proposals/R6\_fullaction\_prereg.md section 7 \\
 FT & Fresh-trace confirmation of the frozen policies (FT-H1 to H3; Amendment 13, seeds per Amendment 14); adds one case and no scheme evaluation; tests: 9 primary (FT-H1 to H3) + 16 secondary & 1 & 0 & 25 & paper/proposals/FT\_fresh\_trace\_prereg.md section 8 \\
+D & Same-data planning test (D1), cost of late decisions (D2), scheduled-user scoring (D3); Amendment 15 (D1-P 4 primary tests + D1-S1 to S4 16 secondary tests; D2 and D3 add none); adds one case and no scheme evaluation & 1 & 0 & 20 & paper/proposals/D\_experiments\_prereg.md section 11 \\
+RS & Residual A2C retrained with the corrected scheduled rate; Amendment 16 (RS-H 4 primary tests + RS-S1 to S3 6 secondary tests); adds one case and no scheme evaluation & 1 & 0 & 10 & paper/proposals/RS\_retrain\_prereg.md section 10 \\
+\bottomrule
+\end{longtable}
+\normalsize
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llllllllll@{}}
+\caption{The v11 cases: the other RL designs tried in an earlier round (PPO, a recurrent policy, a target-BLER action and variants), 10 cases, 0 wins (rows of the registry above).}\\
+\toprule
+\textbf{case\_id} & \textbf{tag} & \textbf{role} & \textbf{rl\_scheme} & \textbf{primary\_metric} & \textbf{rl\_value} & \textbf{best\_rule} & \textbf{margin\_vs\_best\_rule\_pct} & \textbf{win} & \textbf{status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{case\_id} & \textbf{tag} & \textbf{role} & \textbf{rl\_scheme} & \textbf{primary\_metric} & \textbf{rl\_value} & \textbf{best\_rule} & \textbf{margin\_vs\_best\_rule\_pct} & \textbf{win} & \textbf{status} \\
+\midrule
+\endhead
+34 & T1\_gp & primary & A2C & goodput & 2.9040 & Baseline & -2.79 & 0 & valid \\
+35 & T2\_stale & ablation & A2C & goodput & 2.7068 & Baseline & -5.28 & 0 & valid \\
+36 & T4\_deadline & ablation & A2C & ontime & 0.8298 & Fixed & -2.19 & 0 & valid \\
+37 & T1\_gp\_ppo & primary & Deep A2C v11 & goodput & 2.9040 & Baseline & -2.79 & 0 & valid \\
+37 & T1\_gp\_ppo & primary & Deep PPO v11 & goodput & 2.9191 & Baseline & -2.29 & 0 & valid \\
+38 & T2\_stale\_ppo & ablation & Deep A2C v11 & goodput & 2.7068 & Baseline & -5.28 & 0 & valid \\
+38 & T2\_stale\_ppo & ablation & Deep PPO v11 & goodput & 2.6838 & Baseline & -6.09 & 0 & valid \\
+39 & T4\_deadline\_ppo & ablation & Deep A2C v11 & ontime & 0.8298 & Fixed & -2.19 & 0 & valid \\
+39 & T4\_deadline\_ppo & ablation & Deep PPO v11 & ontime & 0.8005 & Fixed & -5.65 & 0 & valid \\
+40 & R2\_stale & ablation & Deep A2C v11 & goodput & 1.4870 & Baseline & -47.97 & 0 & valid \\
+40 & R2\_stale & ablation & Deep GRU v11 & goodput & 2.7236 & Baseline & -4.69 & 0 & valid \\
+41 & R3\_cellcue & ablation & Deep A2C v11 & goodput & 1.4918 & Baseline & -48.99 & 0 & valid \\
+41 & R3\_cellcue & ablation & Deep GRU v11 & goodput & 2.7552 & Baseline & -5.79 & 0 & valid \\
+42 & R2\_stale\_opp & ablation & Deep A2C v11 & goodput & 2.6595 & Baseline & -6.94 & 0 & valid \\
+42 & R2\_stale\_opp & ablation & Deep GRU v11 & goodput & 2.5102 & Baseline & -12.16 & 0 & valid \\
+43 & R3\_cellcue\_opp & ablation & Deep A2C v11 & goodput & 2.7807 & Baseline & -4.92 & 0 & valid \\
+43 & R3\_cellcue\_opp & ablation & Deep GRU v11 & goodput & 2.7440 & Baseline & -6.17 & 0 & valid \\
 \bottomrule
 \end{longtable}
 \normalsize
@@ -258,7 +293,7 @@ FT & Fresh-trace confirmation of the frozen policies (FT-H1 to H3; Amendment 13,
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllllll@{}}
-\caption{v16 cases: residual A2C vs each comparator (trace level) Source: \texttt{Optimized/v16/paper/table\_core.csv}.}\\
+\caption{v16 cases: residual A2C vs each comparator (trace level) Source: \texttt{Optimized\textbackslash\{\}v16\textbackslash\{\}paper\textbackslash\{\}table\_core.csv}.}\\
 \toprule
 \textbf{case\_tag} & \textbf{scheme} & \textbf{comparator} & \textbf{pct\_margin} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{wilcoxon\_p} & \textbf{holm\_p} & \textbf{beats} \\
 \midrule
@@ -399,7 +434,7 @@ L3\_gp\_rtt8\_long & Deep A2C v16 & Bandit (delay class) & -0.16 & -0.39 & 0.07 
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllllllllll@{}}
-\caption{v17 main round (M1--M4): every scheme vs each comparator (trace level) Source: \texttt{Optimized/v17/paper/table\_core.csv}.}\\
+\caption{v17 main round (M1--M4): every scheme vs each comparator (trace level) Source: \texttt{Optimized\textbackslash\{\}v17\textbackslash\{\}paper\textbackslash\{\}table\_core.csv}.}\\
 \toprule
 \textbf{case\_tag} & \textbf{scheme} & \textbf{comparator} & \textbf{pct\_margin} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{wilcoxon\_p} & \textbf{holm\_p} & \textbf{beats} & \textbf{jain\_rl} & \textbf{jain\_cmp} & \textbf{edge\_rl} & \textbf{edge\_cmp} \\
 \midrule
@@ -486,7 +521,7 @@ M4\_gp\_rtt0 & Deep A2C v17 & Bandit (delay class) & +0.51 & -0.03 & 1.04 & 0.19
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllllllll@{}}
-\caption{W1: M1 against comparators with cold and warmed-up OLLA Source: \texttt{Optimized/v17x/Dataset/table\_warmup.csv}.}\\
+\caption{W1: M1 against comparators with cold and warmed-up OLLA Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}table\_warmup.csv}.}\\
 \toprule
 \textbf{comparator} & \textbf{cold\_margin\_pct} & \textbf{cold\_ci90\_lo} & \textbf{cold\_ci90\_hi} & \textbf{cold\_holm\_p} & \textbf{cold\_beats} & \textbf{warm\_margin\_pct} & \textbf{warm\_ci90\_lo} & \textbf{warm\_ci90\_hi} & \textbf{warm\_holm\_p} & \textbf{warm\_beats} \\
 \midrule
@@ -510,7 +545,7 @@ Bandit (delay class) & +46.55 & 45.22 & 47.88 & 1.31e-82 & 1 & +25.33 & 24.27 & 
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllll@{}}
-\caption{G6: M1 against comparators re-calibrated on 500 traces Source: \texttt{Optimized/v17x/Dataset/table\_cal500.csv}.}\\
+\caption{G6: M1 against comparators re-calibrated on 500 traces Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}table\_cal500.csv}.}\\
 \toprule
 \textbf{comparator} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{wilcoxon\_p} & \textbf{holm\_p} & \textbf{beats} \\
 \midrule
@@ -535,7 +570,7 @@ Context-joint-500 & +0.66 & 0.29 & 1.03 & 1.05e-03 & 1.05e-03 & 1 \\
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllll@{}}
-\caption{NR1: residual on the non-oracle base, M1 traces Source: \texttt{Optimized/v17x/Dataset/table\_nr1.csv}.}\\
+\caption{NR1: residual on the non-oracle base, M1 traces Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}table\_nr1.csv}.}\\
 \toprule
 \textbf{comparator} & \textbf{nr1\_margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{wilcoxon\_p} & \textbf{holm\_p} & \textbf{beats} \\
 \midrule
@@ -560,7 +595,7 @@ M1 (Oracle-base primary) & +1.77 & 1.55 & 2.00 & 2.03e-31 & 2.03e-31 & 1 \\
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllll@{}}
-\caption{NR2: confirmatory replication on fresh traces and seeds Source: \texttt{Optimized/v17x/Dataset/table\_nr2.csv}.}\\
+\caption{NR2: confirmatory replication on fresh traces and seeds Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}table\_nr2.csv}.}\\
 \toprule
 \textbf{comparator} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{wilcoxon\_p} & \textbf{holm\_p} & \textbf{beats} \\
 \midrule
@@ -584,7 +619,7 @@ M1 (Oracle-base primary) & +2.58 & 2.32 & 2.84 & 5.191e-42 & 5.191e-42 & 1 \\
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}llllllll@{}}
-\caption{G10: M1 recipe at two neighbouring operating points Source: \texttt{Optimized/v17x/Dataset/table\_cells.csv}.}\\
+\caption{G10: M1 recipe at two neighbouring operating points Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}table\_cells.csv}.}\\
 \toprule
 \textbf{cell} & \textbf{comparator} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{wilcoxon\_p} & \textbf{holm\_p} & \textbf{beats} \\
 \midrule
@@ -619,7 +654,7 @@ G3\_lo\_d18 & Context-joint & +0.58 & 0.29 & 0.86 & 7.26e-04 & 2.90e-03 & 1 \\
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}llllllll@{}}
-\caption{NR-G10: non-oracle recipe at the two neighbouring operating points Source: \texttt{Optimized/v17x/Dataset/table\_cells\_nr.csv}.}\\
+\caption{NR-G10: non-oracle recipe at the two neighbouring operating points Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}table\_cells\_nr.csv}.}\\
 \toprule
 \textbf{cell} & \textbf{comparator} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{wilcoxon\_p} & \textbf{holm\_p} & \textbf{beats} \\
 \midrule
@@ -652,7 +687,7 @@ G3\_lo\_d18 & Bandit (delay class) & +35.35 & 34.34 & 36.36 & 6.08e-51 & 5.47e-5
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}llllllllllll@{}}
-\caption{NR-G10 vs the G10 per-cell combined table (descriptive, not pre-registered) Source: \texttt{paper/analysis/out/nr\_g10\_ctxj\_descriptive.csv}. Columns omitted here are in the CSV.}\\
+\caption{NR-G10 vs the G10 per-cell combined table (descriptive, not pre-registered) Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}nr\_g10\_ctxj\_descriptive.csv}. Columns omitted here are in the CSV.}\\
 \toprule
 \textbf{cell} & \textbf{n\_traces} & \textbf{n\_seeds} & \textbf{ctxj\_mean} & \textbf{primary\_mean} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{wilcoxon\_p} & \textbf{hier\_ci95\_lo} & \textbf{hier\_ci95\_hi} & \textbf{seeds\_above} \\
 \midrule
@@ -669,7 +704,7 @@ G3\_lo\_d18 & 300 & 5 & 0.8993 & 0.9098 & 1.17 & 0.87 & 1.47 & 2.82e-10 & 0.75 &
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}llllllllll@{}}
-\caption{A6: PF-averaging definition and multi-process HARQ (rules only) Source: \texttt{Optimized/v17x/Dataset/a6\_pf\_timing.csv}. Columns omitted here are in the CSV.}\\
+\caption{A6: PF-averaging definition and multi-process HARQ (rules only) Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}a6\_pf\_timing.csv}. Columns omitted here are in the CSV.}\\
 \toprule
 \textbf{cell} & \textbf{pf\_mode} & \textbf{rtt} & \textbf{nproc} & \textbf{scheme} & \textbf{goodput\_mean} & \textbf{goodput\_ci\_lo} & \textbf{goodput\_ci\_hi} & \textbf{jain\_mean} & \textbf{edge5\_mean} \\
 \midrule
@@ -702,7 +737,7 @@ scheduled\_rtt8\_np8 & scheduled & 8 & 8 & Fixed & 3.4360 & 3.1406 & 3.7314 & 0.
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllll@{}}
-\caption{A3c: per-TTI decision time (one laptop core; descriptive) Source: \texttt{Optimized/v17x/Dataset/table\_a3c.csv}.}\\
+\caption{A3c: per-TTI decision time (one laptop core; descriptive) Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}table\_a3c.csv}.}\\
 \toprule
 \textbf{users} & \textbf{scheme} & \textbf{runtime} & \textbf{median\_us} & \textbf{p99\_us} & \textbf{p99\_9\_us} & \textbf{max\_us} \\
 \midrule
@@ -744,7 +779,7 @@ scheduled\_rtt8\_np8 & scheduled & 8 & 8 & Fixed & 3.4360 & 3.1406 & 3.7314 & 0.
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}llllllllllll@{}}
-\caption{R1/R2: NR2 relative to the true-SINR one-step learners and the designed rules, NR2 and M1 traces (margin: NR2 relative to the control; negative: the control is better) Source: \texttt{paper/analysis/out/presub\_R1R2.csv}.}\\
+\caption{R1/R2: NR2 relative to the true-SINR one-step learners and the designed rules, NR2 and M1 traces (margin: NR2 relative to the control; negative: the control is better) Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}presub\_R1R2.csv}.}\\
 \toprule
 \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{p} & \textbf{scheme} & \textbf{holm\_p} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{seeds\_above} & \textbf{n\_seeds} & \textbf{outcome} & \textbf{trace\_set} \\
 \midrule
@@ -763,7 +798,7 @@ scheduled\_rtt8\_np8 & scheduled & 8 & 8 & Fixed & 3.4360 & 3.1406 & 3.7314 & 0.
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}llllllllllllll@{}}
-\caption{R1/R2 secondary comparisons (controls against the combined table and against each other) Source: \texttt{paper/analysis/out/presub\_R1R2\_secondary.csv}.}\\
+\caption{R1/R2 secondary comparisons (controls against the combined table and against each other) Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}presub\_R1R2\_secondary.csv}.}\\
 \toprule
 \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{p} & \textbf{scheme} & \textbf{comparator} & \textbf{trace\_set} & \textbf{holm\_p} & \textbf{beats} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{seeds\_above} & \textbf{n\_seeds} & \textbf{outcome} \\
 \midrule
@@ -794,7 +829,7 @@ scheduled\_rtt8\_np8 & scheduled & 8 & 8 & Fixed & 3.4360 & 3.1406 & 3.7314 & 0.
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllllllllllll@{}}
-\caption{R4: other seed-level intervals (t, BCa, exact sign-flip) and power; sensitivity only Source: \texttt{paper/analysis/out/presub\_R4.csv}.}\\
+\caption{R4: other seed-level intervals (t, BCa, exact sign-flip) and power; sensitivity only Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}presub\_R4.csv}.}\\
 \toprule
 \textbf{comparison} & \textbf{n\_seeds} & \textbf{mean\_seed\_margin} & \textbf{sd} & \textbf{t95\_lo} & \textbf{t95\_hi} & \textbf{bca95\_lo} & \textbf{bca95\_hi} & \textbf{signflip\_p} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{power\_at\_observed} & \textbf{mde80\_n10} & \textbf{mde80\_n5} & \textbf{category} \\
 \midrule
@@ -813,7 +848,7 @@ NR-G10 G3 vs Context table & 5 & 1.016 & 0.2587 & 0.6945 & 1.337 & 0.8265 & 1.21
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllllllllll@{}}
-\caption{R5: more seeds, frozen analysis (G2 affected by Deviation D1) Source: \texttt{paper/analysis/out/presub\_R5.csv}.}\\
+\caption{R5: more seeds, frozen analysis (G2 affected by Deviation D1) Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}presub\_R5.csv}.}\\
 \toprule
 \textbf{analysis} & \textbf{verdict} & \textbf{holds} & \textbf{margin} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{holm\_p} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{seeds\_above} & \textbf{n\_seeds} & \textbf{win} & \textbf{best\_rule} \\
 \midrule
@@ -831,7 +866,7 @@ NRG10-10 G3 & PASS & yes & 0.6568 & 0.4251 & 0.8885 & 0.0001013 & 0.2437 & 1.087
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllllllllll@{}}
-\caption{R5: more seeds, G2 seeds 6-10 re-evaluated at the cell packet size (Deviation D1); reported next to the frozen record Source: \texttt{paper/analysis/out/presub\_G2corrected/presub\_R5.csv}.}\\
+\caption{R5: more seeds, G2 seeds 6-10 re-evaluated at the cell packet size (Deviation D1); reported next to the frozen record Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}presub\_G2corrected\textbackslash\{\}presub\_R5.csv}.}\\
 \toprule
 \textbf{analysis} & \textbf{verdict} & \textbf{holds} & \textbf{margin} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{holm\_p} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{seeds\_above} & \textbf{n\_seeds} & \textbf{win} & \textbf{best\_rule} \\
 \midrule
@@ -849,7 +884,7 @@ NRG10-10 G3 & PASS & yes & 0.6568 & 0.4251 & 0.8885 & 0.0001013 & 0.2437 & 1.087
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}llllllllllll@{}}
-\caption{R1b: NR2 relative to the ACK-trained one-step learners (exploration logging), NR2 traces Source: \texttt{paper/analysis/out/r1b\_R1.csv}.}\\
+\caption{R1b: NR2 relative to the ACK-trained one-step learners (exploration logging), NR2 traces Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}r1b\_R1.csv}.}\\
 \toprule
 \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{p} & \textbf{scheme} & \textbf{trace\_set} & \textbf{holm\_p} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{seeds\_above} & \textbf{n\_seeds} & \textbf{outcome} \\
 \midrule
@@ -866,7 +901,7 @@ NRG10-10 G3 & PASS & yes & 0.6568 & 0.4251 & 0.8885 & 0.0001013 & 0.2437 & 1.087
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}llllllllllllll@{}}
-\caption{R1c: replication of the ACK-trained learners, state per trace set over four calibration draws Source: \texttt{paper/analysis/out/r1c\_summary.csv}.}\\
+\caption{R1c: replication of the ACK-trained learners, state per trace set over four calibration draws Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}r1c\_summary.csv}.}\\
 \toprule
 \textbf{role} & \textbf{trace\_set} & \textbf{kind} & \textbf{scheme} & \textbf{n\_fits} & \textbf{state} & \textbf{mean\_ontime} & \textbf{min\_ontime} & \textbf{max\_ontime} & \textbf{rl\_ontime} & \textbf{worst\_fit} & \textbf{worst\_margin} & \textbf{worst\_outcome} & \textbf{outcomes} \\
 \midrule
@@ -891,7 +926,7 @@ secondary: transfer & G3 & M1fit & GBT-full-ACK & 4 & holds & 0.9406 & 0.9384 & 
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllllllllllllllll@{}}
-\caption{R1c: each fit against the ten-seed RL policy of its trace set (margin: RL relative to the learner) Source: \texttt{paper/analysis/out/r1c\_fits.csv}.}\\
+\caption{R1c: each fit against the ten-seed RL policy of its trace set (margin: RL relative to the learner) Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}r1c\_fits.csv}.}\\
 \toprule
 \textbf{trace\_set} & \textbf{kind} & \textbf{scheme} & \textbf{fit} & \textbf{ontime} & \textbf{rl\_ontime} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{p} & \textbf{holm\_p} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{seeds\_above} & \textbf{n\_seeds} & \textbf{outcome\_vs\_rl} & \textbf{role} & \textbf{beats\_rules} & \textbf{favourable} \\
 \midrule
@@ -946,7 +981,7 @@ G3 & M1fit & GBT-full-ACK & 4 & 0.94 & 0.9066 & -3.561 & -3.941 & -3.181 & 2.992
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}llllllllll@{}}
-\caption{R1c: each cell fit against the nine calibrated comparators of its cell (margin: learner relative to the comparator; Holm over nine) Source: \texttt{paper/analysis/out/r1c\_rules.csv}.}\\
+\caption{R1c: each cell fit against the nine calibrated comparators of its cell (margin: learner relative to the comparator; Holm over nine) Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}r1c\_rules.csv}.}\\
 \toprule
 \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{p} & \textbf{trace\_set} & \textbf{scheme} & \textbf{comparator} & \textbf{holm\_p} & \textbf{beats} & \textbf{role} \\
 \midrule
@@ -1249,7 +1284,7 @@ G3 & M1fit & GBT-full-ACK & 4 & 0.94 & 0.9066 & -3.561 & -3.941 & -3.181 & 2.992
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}llllllllllllll@{}}
-\caption{R6: RL with the full action set (-4..+2) against each GBT-full-ACK draw on the NR2 traces (margin: RL-full relative to the draw; Holm over four) Source: \texttt{paper/analysis/out/r6\_fits.csv}.}\\
+\caption{R6: RL with the full action set (-4..+2) against each GBT-full-ACK draw on the NR2 traces (margin: RL-full relative to the draw; Holm over four) Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}r6\_fits.csv}.}\\
 \toprule
 \textbf{comparison} & \textbf{fit} & \textbf{rl\_ontime} & \textbf{learner\_ontime} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{p} & \textbf{holm\_p} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{seeds\_above} & \textbf{n\_seeds} & \textbf{outcome} \\
 \midrule
@@ -1268,7 +1303,7 @@ RL-full vs GBT-full-ACK & 4 & 0.6222 & 0.6779 & -8.224 & -8.678 & -7.771 & 1.88e
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}llllllllllllll@{}}
-\caption{R6 secondary, descriptive: RL-full against NR2, the combined table and the GBT-res-ACK draws; gap closure Source: \texttt{paper/analysis/out/r6\_secondary.csv}.}\\
+\caption{R6 secondary, descriptive: RL-full against NR2, the combined table and the GBT-res-ACK draws; gap closure Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}r6\_secondary.csv}.}\\
 \toprule
 \textbf{comparison} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{p} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{seeds\_above} & \textbf{n\_seeds} & \textbf{fit} & \textbf{rl\_ontime} & \textbf{learner\_ontime} & \textbf{holm\_p} & \textbf{outcome} \\
 \midrule
@@ -1290,7 +1325,7 @@ RL-full vs GBT-res-ACK fit 4 & -3.935 & -4.317 & -3.553 & 1.996e-43 & -4.825 & -
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}llllllll@{}}
-\caption{Learners and rules on the NR2 traces: on-time ratio, goodput, first-transmission BLER and fairness indices (Jain, edge5, edge10, bottom decile), from the exact evaluation path; includes the learners trained on simulator labels (GBT-res, GBT-full) Source: \texttt{paper/analysis/out/presub\_side\_metrics.csv}.}\\
+\caption{Learners and rules on the NR2 traces: on-time ratio, goodput, first-transmission BLER and fairness indices (Jain, edge5, edge10, bottom decile), from the exact evaluation path; includes the learners trained on simulator labels (GBT-res, GBT-full) Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}presub\_side\_metrics.csv}.}\\
 \toprule
 \textbf{scheme} & \textbf{ontime} & \textbf{goodput\_mbps} & \textbf{bler1} & \textbf{jain} & \textbf{edge5} & \textbf{edge10} & \textbf{bottom\_decile\_mean} \\
 \midrule
@@ -1315,7 +1350,7 @@ ctx500 & 0.594355 &  &  &  &  &  &  \\
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllllll@{}}
-\caption{HR1: one-step headroom over each calibrated table, by estimator (descriptive) Source: \texttt{paper/analysis/out/hr\_values.csv}.}\\
+\caption{HR1: one-step headroom over each calibrated table, by estimator (descriptive) Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}hr\_values.csv}.}\\
 \toprule
 \textbf{case} & \textbf{run} & \textbf{table} & \textbf{action\_set} & \textbf{estimator} & \textbf{headroom\_pct} & \textbf{ci95\_lo} & \textbf{ci95\_hi} & \textbf{n\_decisions} \\
 \midrule
@@ -1510,7 +1545,7 @@ M3\_gp\_rtt8 & A2C\_case & Combined table & residual & gbt\_b & 0.391 & -0.149 &
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllllllllllll@{}}
-\caption{FT: fresh-trace confirmation, primary families FT-H1 to H3 (as-run accounting), per draw; evaluated once on 500 fresh traces after all policies were frozen Source: \texttt{Optimized/v17x/Dataset/ft/ft\_primary.csv}.}\\
+\caption{FT: fresh-trace confirmation, primary families FT-H1 to H3 (as-run accounting), per draw; evaluated once on 500 fresh traces after all policies were frozen Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}ft\textbackslash\{\}ft\_primary.csv}.}\\
 \toprule
 \textbf{family} & \textbf{comparison} & \textbf{fit} & \textbf{rl\_ontime} & \textbf{cmp\_ontime} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{p} & \textbf{holm\_p} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{seeds\_ahead} & \textbf{n\_seeds} & \textbf{verdict} \\
 \midrule
@@ -1534,7 +1569,7 @@ FT-H3 & NR2 vs Context-joint-500 & 0 & 0.6168 & 0.6015 & 2.531 & 2.116 & 2.946 &
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllllllllllll@{}}
-\caption{FT primary families under the resolved end-of-trace accounting (secondary) Source: \texttt{Optimized/v17x/Dataset/ft/out\_resolved/ft\_primary.csv}.}\\
+\caption{FT primary families under the resolved end-of-trace accounting (secondary) Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}ft\textbackslash\{\}out\_resolved\textbackslash\{\}ft\_primary.csv}.}\\
 \toprule
 \textbf{family} & \textbf{comparison} & \textbf{fit} & \textbf{rl\_ontime} & \textbf{cmp\_ontime} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{p} & \textbf{holm\_p} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{seeds\_ahead} & \textbf{n\_seeds} & \textbf{verdict} \\
 \midrule
@@ -1558,7 +1593,7 @@ FT-H3 & NR2 vs Context-joint-500 & 0 & 0.6022 & 0.5863 & 2.712 & 2.271 & 3.153 &
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllllllllllllll@{}}
-\caption{FT secondary families, per draw Source: \texttt{Optimized/v17x/Dataset/ft/ft\_secondary.csv}.}\\
+\caption{FT secondary families, per draw Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}ft\textbackslash\{\}ft\_secondary.csv}.}\\
 \toprule
 \textbf{family} & \textbf{comparison} & \textbf{fit} & \textbf{rl\_ontime} & \textbf{cmp\_ontime} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{p} & \textbf{holm\_p} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{seeds\_ahead} & \textbf{n\_seeds} & \textbf{verdict} \\
 \midrule
@@ -1589,7 +1624,7 @@ FT-S2 & NR2 vs Rule-cal & 0 & 0.6168 & 0.6015 & 2.537 & 2.165 & 2.909 & 1.138e-2
 \tiny
 \setlength{\tabcolsep}{2pt}
 \begin{longtable}{@{}lllll@{}}
-\caption{FT: on-time ratio of every frozen scheme on the fresh traces, next to its value on the NR2 traces Source: \texttt{Optimized/v17x/Dataset/ft/ft\_schemes.csv}.}\\
+\caption{FT: on-time ratio of every frozen scheme on the fresh traces, next to its value on the NR2 traces Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}ft\textbackslash\{\}ft\_schemes.csv}.}\\
 \toprule
 \textbf{scheme} & \textbf{n\_seeds} & \textbf{n\_traces} & \textbf{ft\_ontime} & \textbf{nr2\_ontime} \\
 \midrule
@@ -1620,11 +1655,215 @@ olla\_tuned500 & 1 & 500 & 0.557303 & 0.560990 \\
 \bottomrule
 \end{longtable}
 \normalsize
+\tiny
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}llllllllllllllllllllll@{}}
+\caption{D1 (Amendment 15): same-data planning test, every family (D1-P, D1-S1 to S4) per training draw, with intervals; differences in percentage points (D1-P, S2, S3) or relative margins in percent (D1-S1, S4); numbers rounded to four significant digits (the CSV has full precision) Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}d\textbackslash\{\}d1\_results.csv}. Columns omitted here are in the CSV.}\\
+\toprule
+\textbf{family} & \textbf{comparison} & \textbf{draw} & \textbf{fit} & \textbf{n\_traces} & \textbf{n\_seeds} & \textbf{mean\_diff\_pp} & \textbf{ci90\_lo\_pp} & \textbf{ci90\_hi\_pp} & \textbf{boot95\_lo\_pp} & \textbf{boot95\_hi\_pp} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{p} & \textbf{holm\_p} & \textbf{seeds\_ahead} & \textbf{rl\_ontime} & \textbf{cmp\_ontime} & \textbf{verdict} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{family} & \textbf{comparison} & \textbf{draw} & \textbf{fit} & \textbf{n\_traces} & \textbf{n\_seeds} & \textbf{mean\_diff\_pp} & \textbf{ci90\_lo\_pp} & \textbf{ci90\_hi\_pp} & \textbf{boot95\_lo\_pp} & \textbf{boot95\_hi\_pp} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{p} & \textbf{holm\_p} & \textbf{seeds\_ahead} & \textbf{rl\_ontime} & \textbf{cmp\_ontime} & \textbf{verdict} \\
+\midrule
+\endhead
+D1-P & L2-res vs L1-res & 1 &  & 500 &  & 0.2775 & 0.1224 & 0.4325 & 0.09625 & 0.46 &  &  &  &  &  & 0.00457 & 0.01371 &  &  &  & EQUIVALENT \\
+D1-P & L2-res vs L1-res & 2 &  & 500 &  & 0.04687 & -0.1019 & 0.1956 & -0.1307 & 0.2257 &  &  &  &  &  & 0.4658 & 0.4658 &  &  &  & EQUIVALENT \\
+D1-P & L2-res vs L1-res & 3 &  & 500 &  & 0.5125 & 0.3507 & 0.6743 & 0.3191 & 0.7088 &  &  &  &  &  & 9.879e-07 & 3.952e-06 &  &  &  & HELPS \\
+D1-P & L2-res vs L1-res & 4 &  & 500 &  & -0.1146 & -0.2583 & 0.02906 & -0.287 & 0.05813 &  &  &  &  &  & 0.1705 & 0.3409 &  &  &  & EQUIVALENT \\
+D1-S1 & NR2 vs L2-res &  & 1 &  & 10 &  &  &  &  &  & -7.062 & -7.385 & -6.74 & -7.972 & -6.218 & 3.654e-81 & 1.096e-80 & 0 & 0.6173 & 0.6642 & SUP-BEATS \\
+D1-S1 & NR2 vs L2-res &  & 2 &  & 10 &  &  &  &  &  & -6.564 & -6.845 & -6.284 & -7.46 & -5.725 & 1.269e-81 & 5.077e-81 & 0 & 0.6173 & 0.6606 & SUP-BEATS \\
+D1-S1 & NR2 vs L2-res &  & 3 &  & 10 &  &  &  &  &  & -6.886 & -7.203 & -6.569 & -7.804 & -6.043 & 2.656e-80 & 5.312e-80 & 0 & 0.6173 & 0.6629 & SUP-BEATS \\
+D1-S1 & NR2 vs L2-res &  & 4 &  & 10 &  &  &  &  &  & -6.03 & -6.338 & -5.721 & -6.932 & -5.194 & 2.119e-77 & 2.119e-77 & 0 & 0.6173 & 0.6569 & SUP-BEATS \\
+D1-S2 & L1-res vs L0-res & 1 &  & 500 &  & 2.141 & 1.957 & 2.325 & 1.922 & 2.363 &  &  &  &  &  & 8.163e-52 & 3.265e-51 &  &  &  & HELPS \\
+D1-S2 & L1-res vs L0-res & 2 &  & 500 &  & 1.24 & 1.081 & 1.399 & 1.052 & 1.428 &  &  &  &  &  & 2.065e-31 & 4.131e-31 &  &  &  & HELPS \\
+D1-S2 & L1-res vs L0-res & 3 &  & 500 &  & 2.095 & 1.911 & 2.279 & 1.879 & 2.31 &  &  &  &  &  & 9.218e-49 & 2.765e-48 &  &  &  & HELPS \\
+D1-S2 & L1-res vs L0-res & 4 &  & 500 &  & 1.336 & 1.17 & 1.503 & 1.138 & 1.535 &  &  &  &  &  & 8.425e-31 & 8.425e-31 &  &  &  & HELPS \\
+D1-S3 & L2-full vs L1-full & 1 &  & 500 &  & 0.9287 & 0.7181 & 1.139 & 0.678 & 1.176 &  &  &  &  &  & 5.286e-13 & 1.586e-12 &  &  &  & HELPS \\
+D1-S3 & L2-full vs L1-full & 2 &  & 500 &  & 0.1302 & -0.08533 & 0.3457 & -0.1222 & 0.383 &  &  &  &  &  & 0.2569 & 0.2569 &  &  &  & EQUIVALENT \\
+D1-S3 & L2-full vs L1-full & 3 &  & 500 &  & 0.4368 & 0.2488 & 0.6248 & 0.2167 & 0.6627 &  &  &  &  &  & 0.0004472 & 0.0008944 &  &  &  & HELPS \\
+D1-S3 & L2-full vs L1-full & 4 &  & 500 &  & 1.295 & 1.111 & 1.479 & 1.079 & 1.513 &  &  &  &  &  & 3.124e-25 & 1.25e-24 &  &  &  & HELPS \\
+D1-S4 & RL-full vs L2-full &  & 1 &  & 10 &  &  &  &  &  & -12.7 & -13.17 & -12.24 & -13.63 & -11.87 & 2.592e-83 & 5.95e-83 & 0 & 0.621 & 0.7113 & SUP-BEATS \\
+D1-S4 & RL-full vs L2-full &  & 2 &  & 10 &  &  &  &  &  & -12.8 & -13.26 & -12.34 & -13.72 & -11.96 & 1.903e-83 & 5.95e-83 & 0 & 0.621 & 0.7121 & SUP-BEATS \\
+D1-S4 & RL-full vs L2-full &  & 3 &  & 10 &  &  &  &  &  & -12.64 & -13.09 & -12.18 & -13.54 & -11.81 & 1.77e-83 & 5.95e-83 & 0 & 0.621 & 0.7108 & SUP-BEATS \\
+D1-S4 & RL-full vs L2-full &  & 4 &  & 10 &  &  &  &  &  & -13.36 & -13.81 & -12.91 & -14.27 & -12.54 & 1.487e-83 & 5.95e-83 & 0 & 0.621 & 0.7167 & SUP-BEATS \\
+\bottomrule
+\end{longtable}
+\normalsize
+\tiny
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}lllllllllllllll@{}}
+\caption{RS (Amendment 16): residual A2C retrained with the corrected scheduled rate, families RS-H and RS-S1 to S3, relative margins in percent, with intervals; rounded to four significant digits Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}rs\textbackslash\{\}rs\_results.csv}. Columns omitted here are in the CSV.}\\
+\toprule
+\textbf{family} & \textbf{comparison} & \textbf{fit} & \textbf{n\_seeds} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{p} & \textbf{holm\_p} & \textbf{seeds\_ahead} & \textbf{rl\_ontime} & \textbf{cmp\_ontime} & \textbf{verdict} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{family} & \textbf{comparison} & \textbf{fit} & \textbf{n\_seeds} & \textbf{margin\_pct} & \textbf{ci90\_lo} & \textbf{ci90\_hi} & \textbf{hier95\_lo} & \textbf{hier95\_hi} & \textbf{p} & \textbf{holm\_p} & \textbf{seeds\_ahead} & \textbf{rl\_ontime} & \textbf{cmp\_ontime} & \textbf{verdict} \\
+\midrule
+\endhead
+RS-H & NR2-fix vs L0-res & 1 & 10 & -4.018 & -4.364 & -3.671 & -5.153 & -2.926 & 5.354e-50 & 1.071e-49 & 0 & 0.6143 & 0.64 & SUP-BEATS \\
+RS-H & NR2-fix vs L0-res & 2 & 10 & -5.169 & -5.509 & -4.83 & -6.279 & -4.097 & 1.907e-64 & 7.629e-64 & 0 & 0.6143 & 0.6478 & SUP-BEATS \\
+RS-H & NR2-fix vs L0-res & 3 & 10 & -3.543 & -3.891 & -3.195 & -4.687 & -2.444 & 2.64e-42 & 2.64e-42 & 0 & 0.6143 & 0.6368 & SUP-BEATS \\
+RS-H & NR2-fix vs L0-res & 4 & 10 & -4.712 & -5.049 & -4.376 & -5.844 & -3.625 & 8.295e-61 & 2.488e-60 & 0 & 0.6143 & 0.6447 & SUP-BEATS \\
+RS-S1 & NR2-fix vs NR2 (paired by seed and trace) & 0 & 10 & -0.4844 & -0.6074 & -0.3614 & -2.102 & 1.011 & 2.351e-10 & 2.351e-10 & 5 & 0.6143 & 0.6173 & INCONCLUSIVE \\
+RS-S2 & NR2-fix vs Context-joint-500 & 0 & 10 & 2.435 & 2.064 & 2.805 & 1.201 & 3.613 & 1.537e-23 & 1.537e-23 & 9 & 0.6143 & 0.5997 & CONFIRM \\
+RS-S3 & NR2-fix vs L2-res & 1 & 10 & -7.513 & -7.835 & -7.19 & -8.627 & -6.458 & 1.037e-81 & 3.112e-81 & 0 & 0.6143 & 0.6642 & SUP-BEATS \\
+RS-S3 & NR2-fix vs L2-res & 2 & 10 & -7.017 & -7.304 & -6.729 & -8.116 & -5.965 & 3.48e-82 & 1.392e-81 & 0 & 0.6143 & 0.6606 & SUP-BEATS \\
+RS-S3 & NR2-fix vs L2-res & 3 & 10 & -7.337 & -7.657 & -7.017 & -8.448 & -6.271 & 2.858e-81 & 5.716e-81 & 0 & 0.6143 & 0.6629 & SUP-BEATS \\
+RS-S3 & NR2-fix vs L2-res & 4 & 10 & -6.485 & -6.793 & -6.177 & -7.589 & -5.43 & 3.348e-79 & 3.348e-79 & 0 & 0.6143 & 0.6569 & SUP-BEATS \\
+\bottomrule
+\end{longtable}
+\normalsize
+\tiny
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}llllll@{}}
+\caption{D2 (Amendment 15, descriptive): on-time ratio without and with the latency model at 1000 and 500 microseconds, and fallback share, traces 1-200; rounded to four significant digits; made by Optimized/v17x/d/d2\_table.py from d2\_pertrace.csv Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}d\textbackslash\{\}d2\_table.csv}.}\\
+\toprule
+\textbf{scheme} & \textbf{ontime\_no\_latency} & \textbf{ontime\_1000us} & \textbf{fallback\_1000us} & \textbf{ontime\_500us} & \textbf{fallback\_500us} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{scheme} & \textbf{ontime\_no\_latency} & \textbf{ontime\_1000us} & \textbf{fallback\_1000us} & \textbf{ontime\_500us} & \textbf{fallback\_500us} \\
+\midrule
+\endhead
+NR2 (10 seeds) & 0.6109 & 0.6109 & 0.000375 & 0.6108 & 0.0027 \\
+L0 res, all-users (4 draws) & 0.6353 & 0.6345 & 0.01475 & 0.604 & 0.7068 \\
+L0 res, bounded (4 draws) & 0.6353 & 0.6353 & 0.00035 & 0.6348 & 0.0084 \\
+L0 full, all-users (4 draws) & 0.6691 & 0.6651 & 0.05088 & 0.588 & 1 \\
+L0 full, bounded (4 draws) & 0.6691 & 0.6679 & 0.0123 & 0.6537 & 0.192 \\
+\bottomrule
+\end{longtable}
+\normalsize
+\tiny
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}lllllllllllll@{}}
+\caption{D3 (Amendment 15, descriptive): decision time of the restricted and full supervised learner, all-users scoring and the exact bounded variant, at N = 10, 50 and 100; rounded to four significant digits Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}d\textbackslash\{\}d3\_timing.csv}.}\\
+\toprule
+\textbf{N} & \textbf{actions} & \textbf{version} & \textbf{samples} & \textbf{median\_us} & \textbf{p99\_us} & \textbf{share\_le\_1000us} & \textbf{share\_le\_500us} & \textbf{mean\_users\_scored} & \textbf{priority} & \textbf{numpy} & \textbf{onnxruntime} & \textbf{sklearn} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{N} & \textbf{actions} & \textbf{version} & \textbf{samples} & \textbf{median\_us} & \textbf{p99\_us} & \textbf{share\_le\_1000us} & \textbf{share\_le\_500us} & \textbf{mean\_users\_scored} & \textbf{priority} & \textbf{numpy} & \textbf{onnxruntime} & \textbf{sklearn} \\
+\midrule
+\endhead
+10 & res & all & 90000 & 228.4 & 527.4 & 0.9995 & 0.9873 & 1.771 & HIGH\_PRIORITY\_CLASS & 2.3.5 & 1.27.0 & 1.7.1 \\
+10 & res & bnd & 90000 & 240.1 & 476.9 & 0.9997 & 0.9914 & 1.076 & HIGH\_PRIORITY\_CLASS & 2.3.5 & 1.27.0 & 1.7.1 \\
+10 & full & all & 90000 & 362.9 & 1062 & 0.9877 & 0.8004 & 1.636 & HIGH\_PRIORITY\_CLASS & 2.3.5 & 1.27.0 & 1.7.1 \\
+10 & full & bnd & 90000 & 363.2 & 1054 & 0.9872 & 0.8085 & 1.201 & HIGH\_PRIORITY\_CLASS & 2.3.5 & 1.27.0 & 1.7.1 \\
+50 & res & all & 90000 & 2248 & 3924 & 0 & 0 & 50 & HIGH\_PRIORITY\_CLASS & 2.3.5 & 1.27.0 & 1.7.1 \\
+50 & res & bnd & 90000 & 246.3 & 709.9 & 0.9994 & 0.963 & 1.248 & HIGH\_PRIORITY\_CLASS & 2.3.5 & 1.27.0 & 1.7.1 \\
+50 & full & all & 90000 & 4748 & 7635 & 0 & 0 & 50 & HIGH\_PRIORITY\_CLASS & 2.3.5 & 1.27.0 & 1.7.1 \\
+50 & full & bnd & 90000 & 349.8 & 1683 & 0.9387 & 0.5372 & 1.877 & HIGH\_PRIORITY\_CLASS & 2.3.5 & 1.27.0 & 1.7.1 \\
+100 & res & all & 90000 & 4468 & 6573 & 0 & 0 & 100 & HIGH\_PRIORITY\_CLASS & 2.3.5 & 1.27.0 & 1.7.1 \\
+100 & res & bnd & 90000 & 265.4 & 738.4 & 0.9994 & 0.9447 & 1.28 & HIGH\_PRIORITY\_CLASS & 2.3.5 & 1.27.0 & 1.7.1 \\
+100 & full & all & 90000 & 9664 & 1.396e+04 & 0 & 0 & 100 & HIGH\_PRIORITY\_CLASS & 2.3.5 & 1.27.0 & 1.7.1 \\
+100 & full & bnd & 90000 & 515.1 & 1711 & 0.8943 & 0.4935 & 1.962 & HIGH\_PRIORITY\_CLASS & 2.3.5 & 1.27.0 & 1.7.1 \\
+\bottomrule
+\end{longtable}
+\normalsize
+\tiny
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}lllllllllllllllll@{}}
+\caption{Decision time with the pinned and the current library versions: percentiles and deviation of the median from the original timing (review round 28) Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}review28\textbackslash\{\}timing\_pct.csv}.}\\
+\toprule
+\textbf{scheme} & \textbf{env} & \textbf{n\_users} & \textbf{samples} & \textbf{median\_us} & \textbf{p95\_us} & \textbf{p99\_us} & \textbf{p99\_9\_us} & \textbf{share\_le\_1000us} & \textbf{share\_le\_500us} & \textbf{python} & \textbf{numpy} & \textbf{scikit\_learn} & \textbf{onnxruntime} & \textbf{onnx} & \textbf{ref\_median\_us} & \textbf{median\_dev\_pct} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{scheme} & \textbf{env} & \textbf{n\_users} & \textbf{samples} & \textbf{median\_us} & \textbf{p95\_us} & \textbf{p99\_us} & \textbf{p99\_9\_us} & \textbf{share\_le\_1000us} & \textbf{share\_le\_500us} & \textbf{python} & \textbf{numpy} & \textbf{scikit\_learn} & \textbf{onnxruntime} & \textbf{onnx} & \textbf{ref\_median\_us} & \textbf{median\_dev\_pct} \\
+\midrule
+\endhead
+NR2 A2C (A3c NumPy) & pinned & 10 & 90000 & 176.9 & 288.8 & 420.4 & 573.7 & 0.9997 & 0.9973 & 3.13.5 & 2.3.5 & 1.7.1 & 1.27.0 & 1.23.2 & 180.3 & -1.886 \\
+NR2 A2C (A3c NumPy) & current & 10 & 90000 & 176.5 & 257.9 & 353.9 & 469 & 0.9998 & 0.9995 & 3.13.5 & 2.3.1 & 1.9.0 & 1.32.0 & 1.23.2 & 180.3 & -2.108 \\
+GBT-res-ACK (ONNX Runtime) & pinned & 10 & 90000 & 519.8 & 678.6 & 1088 & 1468 & 0.9852 & 0.2962 & 3.13.5 & 2.3.5 & 1.7.1 & 1.27.0 & 1.23.2 & 611.1 & -14.94 \\
+GBT-res-ACK (ONNX Runtime) & current & 10 & 90000 & 526.5 & 858.9 & 1266 & 1737 & 0.9707 & 0.2235 & 3.13.5 & 2.3.1 & 1.9.0 & 1.32.0 & 1.23.2 & 611.1 & -13.84 \\
+GBT-full-ACK (ONNX Runtime) & pinned & 10 & 90000 & 850.2 & 1001 & 1475 & 1977 & 0.9493 & 0 & 3.13.5 & 2.3.5 & 1.7.1 & 1.27.0 & 1.23.2 & 996.6 & -14.69 \\
+GBT-full-ACK (ONNX Runtime) & current & 10 & 90000 & 825.5 & 988.3 & 1527 & 1881 & 0.9538 & 0 & 3.13.5 & 2.3.1 & 1.9.0 & 1.32.0 & 1.23.2 & 996.6 & -17.17 \\
+\bottomrule
+\end{longtable}
+\normalsize
+\tiny
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}llllllll@{}}
+\caption{Decision time per timing round (pinned and current libraries) against the reference median (review round 28) Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}review28\textbackslash\{\}timing\_rounds.csv}.}\\
+\toprule
+\textbf{env} & \textbf{round} & \textbf{scheme} & \textbf{samples} & \textbf{noise\_median\_us} & \textbf{median\_us} & \textbf{ref\_median\_us} & \textbf{median\_dev\_pct} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{env} & \textbf{round} & \textbf{scheme} & \textbf{samples} & \textbf{noise\_median\_us} & \textbf{median\_us} & \textbf{ref\_median\_us} & \textbf{median\_dev\_pct} \\
+\midrule
+\endhead
+pinned & 1 & NR2 A2C (A3c NumPy) & 30000 & 0.1 & 160.6 & 180.3 & -10.93 \\
+pinned & 1 & GBT-res-ACK (ONNX Runtime) & 30000 & 0.1 & 503 & 611.1 & -17.69 \\
+pinned & 1 & GBT-full-ACK (ONNX Runtime) & 30000 & 0.1 & 848.4 & 996.6 & -14.87 \\
+pinned & 2 & NR2 A2C (A3c NumPy) & 30000 & 0.1 & 167.8 & 180.3 & -6.933 \\
+pinned & 2 & GBT-res-ACK (ONNX Runtime) & 30000 & 0.1 & 507.6 & 611.1 & -16.94 \\
+pinned & 2 & GBT-full-ACK (ONNX Runtime) & 30000 & 0.1 & 841.9 & 996.6 & -15.52 \\
+pinned & 3 & NR2 A2C (A3c NumPy) & 30000 & 0.1 & 206.1 & 180.3 & 14.31 \\
+pinned & 3 & GBT-res-ACK (ONNX Runtime) & 30000 & 0.1 & 580.6 & 611.1 & -4.991 \\
+pinned & 3 & GBT-full-ACK (ONNX Runtime) & 30000 & 0.1 & 853.4 & 996.6 & -14.37 \\
+current & 1 & NR2 A2C (A3c NumPy) & 30000 & 0.2 & 166.5 & 180.3 & -7.654 \\
+current & 1 & GBT-res-ACK (ONNX Runtime) & 30000 & 0.2 & 523.8 & 611.1 & -14.29 \\
+current & 1 & GBT-full-ACK (ONNX Runtime) & 30000 & 0.2 & 832.6 & 996.6 & -16.46 \\
+current & 2 & NR2 A2C (A3c NumPy) & 30000 & 0.1 & 179.8 & 180.3 & -0.2773 \\
+current & 2 & GBT-res-ACK (ONNX Runtime) & 30000 & 0.1 & 499.7 & 611.1 & -18.23 \\
+current & 2 & GBT-full-ACK (ONNX Runtime) & 30000 & 0.1 & 825.2 & 996.6 & -17.2 \\
+current & 3 & NR2 A2C (A3c NumPy) & 30000 & 0.1 & 182.9 & 180.3 & 1.442 \\
+current & 3 & GBT-res-ACK (ONNX Runtime) & 30000 & 0.1 & 584.4 & 611.1 & -4.369 \\
+current & 3 & GBT-full-ACK (ONNX Runtime) & 30000 & 0.1 & 805.1 & 996.6 & -19.22 \\
+\bottomrule
+\end{longtable}
+\normalsize
+\tiny
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}lllllllllllllll@{}}
+\caption{Share of packets delivered at each transmission attempt and missed, per scheme and trace set (review round 28) Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}review28\textbackslash\{\}retx\_shares.csv}.}\\
+\toprule
+\textbf{set} & \textbf{set\_role} & \textbf{scheme} & \textbf{n\_policies} & \textbf{n\_traces} & \textbf{n\_packets} & \textbf{share\_deliv\_retx0} & \textbf{share\_deliv\_retx1} & \textbf{share\_deliv\_retx2} & \textbf{share\_deliv\_retx3} & \textbf{share\_missed} & \textbf{share\_missed\_after\_nack} & \textbf{sum\_of\_shares} & \textbf{delivered\_share} & \textbf{mean\_trace\_ontime} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{set} & \textbf{set\_role} & \textbf{scheme} & \textbf{n\_policies} & \textbf{n\_traces} & \textbf{n\_packets} & \textbf{share\_deliv\_retx0} & \textbf{share\_deliv\_retx1} & \textbf{share\_deliv\_retx2} & \textbf{share\_deliv\_retx3} & \textbf{share\_missed} & \textbf{share\_missed\_after\_nack} & \textbf{sum\_of\_shares} & \textbf{delivered\_share} & \textbf{mean\_trace\_ontime} \\
+\midrule
+\endhead
+NR2 & main & RL (NR2 A2C; 10 seeds) & 10 & 100 & 72856 & 0.6211 & 0.0014 & 0 & 0 & 0.3775 & 0.1661 & 1 & 0.6225 & 0.6219 \\
+NR2 & main & RL ensemble (NR2) & 1 & 100 & 7287 & 0.6321 & 0.001372 & 0 & 0 & 0.3665 & 0.1645 & 1 & 0.6335 & 0.6328 \\
+NR2 & main & RL (M1 A2C; 10 seeds) & 10 & 100 & 72848 & 0.6053 & 0.001263 & 0 & 0 & 0.3934 & 0.1505 & 1 & 0.6066 & 0.6059 \\
+NR2 & main & Open-loop CQI & 1 & 100 & 7254 & 0.5251 & 0.002206 & 0 & 0 & 0.4727 & 0.3346 & 1 & 0.5273 & 0.5267 \\
+NR2 & main & OLLA & 1 & 100 & 7262 & 0.5383 & 0.002341 & 0 & 0 & 0.4594 & 0.295 & 1 & 0.5406 & 0.5402 \\
+NR2 & main & OLLA tuned & 1 & 100 & 7277 & 0.5644 & 0.001786 & 0 & 0 & 0.4338 & 0.2453 & 1 & 0.5662 & 0.5657 \\
+NR2 & main & Multi-OLLA & 1 & 100 & 7267 & 0.5394 & 0.002202 & 0 & 0 & 0.4584 & 0.2938 & 1 & 0.5416 & 0.5412 \\
+NR2 & main & Fixed & 1 & 100 & 7277 & 0.5949 & 0.001649 & 0 & 0 & 0.4035 & 0.1545 & 1 & 0.5965 & 0.5957 \\
+NR2 & main & FixedPU & 1 & 100 & 7283 & 0.5919 & 0.001648 & 0 & 0 & 0.4064 & 0.1645 & 1 & 0.5936 & 0.593 \\
+NR2 & main & Context table & 1 & 100 & 7280 & 0.5968 & 0.001648 & 0 & 0 & 0.4015 & 0.1558 & 1 & 0.5985 & 0.5979 \\
+NR2 & main & Context-joint table & 1 & 100 & 7284 & 0.6019 & 0.00151 & 0 & 0 & 0.3966 & 0.1658 & 1 & 0.6034 & 0.6029 \\
+NR2 & main & RL-full (R6a; 10 seeds) & 10 & 100 & 72783 & 0.6241 & 0.001704 & 0 & 0 & 0.3742 & 0.2151 & 1 & 0.6258 & 0.6252 \\
+NR2 & main & GBT-res-ACK (4 fits) & 4 & 100 & 29176 & 0.6406 & 0.001679 & 0 & 0 & 0.3577 & 0.1489 & 1 & 0.6423 & 0.6416 \\
+NR2 & main & GBT-full-ACK (4 fits) & 4 & 100 & 29196 & 0.6744 & 0.001644 & 0 & 0 & 0.3239 & 0.1697 & 1 & 0.6761 & 0.6751 \\
+NR2 & main & GBT-res true-SINR (R1) & 1 & 100 & 7290 & 0.6324 & 0.001783 & 0 & 0 & 0.3658 & 0.1469 & 1 & 0.6342 & 0.6333 \\
+NR2 & main & GBT-full true-SINR (R1) & 1 & 100 & 7290 & 0.6564 & 0.001372 & 0 & 0 & 0.3422 & 0.1669 & 1 & 0.6577 & 0.6565 \\
+NR2 & main & Rule (R2) & 1 & 100 & 7289 & 0.6049 & 0.001646 & 0 & 0 & 0.3935 & 0.1678 & 1 & 0.6065 & 0.606 \\
+NR2 & main & Rule calibrated (R2) & 1 & 100 & 7286 & 0.6051 & 0.001647 & 0 & 0 & 0.3932 & 0.1694 & 1 & 0.6068 & 0.6061 \\
+G2 & higher load & RL (NR-G10 A2C; 10 seeds) & 10 & 100 & 72679 & 0.5551 & 0.001156 & 0 & 0 & 0.4438 & 0.1866 & 1 & 0.5562 & 0.5553 \\
+G2 & higher load & GBT-res-ACK cell fit (4 fits) & 4 & 100 & 29119 & 0.5825 & 0.00103 & 0 & 0 & 0.4165 & 0.1624 & 1 & 0.5835 & 0.5825 \\
+G2 & higher load & GBT-full-ACK cell fit (4 fits) & 4 & 100 & 29156 & 0.5998 & 0.001269 & 0 & 0 & 0.3989 & 0.1903 & 1 & 0.6011 & 0.6001 \\
+G2 & higher load & GBT-res-ACK transfer (4 fits) & 4 & 100 & 29121 & 0.5813 & 0.000824 & 0 & 0 & 0.4179 & 0.1603 & 1 & 0.5821 & 0.5811 \\
+G2 & higher load & GBT-full-ACK transfer (4 fits) & 4 & 100 & 29150 & 0.5931 & 0.000961 & 0 & 0 & 0.4059 & 0.1894 & 1 & 0.5941 & 0.5931 \\
+G3 & longer deadline & RL (NR-G10 A2C; 10 seeds) & 10 & 100 & 72699 & 0.8217 & 0.07413 & 0.00022 & 0 & 0.1039 & 0.08173 & 1 & 0.8961 & 0.895 \\
+G3 & longer deadline & GBT-res-ACK cell fit (4 fits) & 4 & 100 & 29142 & 0.8348 & 0.07975 & 0.000275 & 0 & 0.0852 & 0.07333 & 1 & 0.9148 & 0.9141 \\
+G3 & longer deadline & GBT-full-ACK cell fit (4 fits) & 4 & 100 & 29215 & 0.8502 & 0.08379 & 0.00024 & 0 & 0.06572 & 0.06278 & 1 & 0.9343 & 0.9336 \\
+G3 & longer deadline & GBT-res-ACK transfer (4 fits) & 4 & 100 & 29152 & 0.8356 & 0.07917 & 0.000309 & 0 & 0.08493 & 0.07252 & 1 & 0.9151 & 0.9144 \\
+G3 & longer deadline & GBT-full-ACK transfer (4 fits) & 4 & 100 & 29212 & 0.8524 & 0.08305 & 0.000274 & 0 & 0.06429 & 0.06175 & 1 & 0.9357 & 0.9351 \\
+\bottomrule
+\end{longtable}
+\normalsize
 \section{S3. Pre-registrations, hashes and freeze timeline}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}llllllll@{}}
-\caption{Every frozen file verifies against \texttt{FREEZE.sha256}. For each stage the hash entered the freeze file before the first runner start and before the results commit. Full hashes are in \texttt{freeze\_timeline.csv}.}\\
+\caption{Every frozen file verifies against \texttt{FREEZE.sha256}, except the amendment log \texttt{AMENDMENTS.md}, which gains the deposit and deviation entries after each freeze. For each stage the hash entered the freeze file before the first runner start (stages D and RS: before the first run) and before the results commit. Full hashes are in \texttt{freeze\_timeline.csv}. The chronology below (generated by \texttt{Optimized/v17x/review28/chronology.py}) lists the freeze commit, the first run, the first output commit and the gap of every stage, stages D and RS included; it flags no stage.}\\
 \toprule
 \textbf{file} & \textbf{stage} & \textbf{verifies} & \textbf{freeze\_commit} & \textbf{freeze\_time\_utc6} & \textbf{first\_runner\_start\_utc6} & \textbf{results\_commit} & \textbf{results\_time\_utc6} \\
 \midrule
@@ -1633,36 +1872,86 @@ olla\_tuned500 & 1 & 500 & 0.557303 & 0.560990 \\
 \textbf{file} & \textbf{stage} & \textbf{verifies} & \textbf{freeze\_commit} & \textbf{freeze\_time\_utc6} & \textbf{first\_runner\_start\_utc6} & \textbf{results\_commit} & \textbf{results\_time\_utc6} \\
 \midrule
 \endhead
-G6\_calibration\_budget\_prereg.md & G6 & yes & 8ab7be1 & 2026-11-04 22:42 & 2026-11-05 16:48:42 & 0386055 & 2026-11-08 05:39 \\
-W1\_warmup\_prereg.md & W1 & yes & ebce975 & 2026-11-04 21:44 & 2026-11-05 16:48:42 & 0386055 & 2026-11-08 05:39 \\
-NR1\_nonoracle\_residual\_prereg.md & NR1 & yes & ebce975 & 2026-11-04 21:44 & 2026-11-05 16:48:42 & 0386055 & 2026-11-08 05:39 \\
-G10\_operating\_grid\_prereg.md & G10 & yes & d08807f & 2026-11-05 16:45 & 2026-11-08 09:44:26 & fd6d7fb & 2026-11-10 15:35 \\
-A6\_pf\_timing\_prereg.md & A6 & yes & 8ab7be1 & 2026-11-04 22:42 & 2026-11-05 16:48:42 & 0386055 & 2026-11-08 05:39 \\
-common\_rules.md &  & yes & 8ab7be1 & 2026-11-04 22:42 &  &  &  \\
-checkpoint5\_list.md &  & yes & d08807f & 2026-11-05 16:45 &  &  &  \\
-compute\_basis.md &  & yes & ebce975 & 2026-11-04 21:44 &  &  &  \\
-NR2\_confirmatory\_prereg.md & NR2 & yes & a12d322 & 2026-11-08 09:09 & 2026-11-10 03:52:44 & fd6d7fb & 2026-11-10 15:35 \\
-nr2\_stats.py &  & yes & a12d322 & 2026-11-08 09:09 &  &  &  \\
-NR\_G10\_operating\_grid\_prereg.md & NR-G10 & yes & d7fd804 & 2026-11-10 15:37 & 2026-11-10 15:53:31 & 97fc571 & 2026-11-11 06:18 \\
-AMENDMENTS.md &  & yes & effea24 & 2026-11-25 11:52 &  &  &  \\
-HR1\_headroom\_prereg.md &  & yes & 25b7279 & 2026-11-11 11:44 &  &  &  \\
-hr\_stats.py &  & yes & 25b7279 & 2026-11-11 11:44 &  &  &  \\
-R\_presub\_prereg.md & R1-R5 & yes & f631efe & 2026-11-13 15:39 & 2026-11-13 16:57:53 & 618eb47 & 2026-11-14 10:57 \\
-presub\_stats.py &  & yes & f631efe & 2026-11-13 15:39 &  &  &  \\
-R1b\_ack\_prereg.md & R1b & yes & 172f69c & 2026-11-15 00:20 & 2026-11-15 10:18:15 & 5183a89 & 2026-11-15 13:44 \\
-r1b\_stats.py &  & yes & 172f69c & 2026-11-15 00:20 &  &  &  \\
-R1c\_ack\_prereg.md & R1c & yes & 27b6c37 & 2026-11-15 16:14 & 2026-11-15 21:46:07 & e59b477 & 2026-11-17 00:12 \\
-r1c\_stats.py &  & yes & 27b6c37 & 2026-11-15 16:14 &  &  &  \\
-R6\_fullaction\_prereg.md & R6 & yes & 8a3f5b0 & 2026-11-17 17:31 & 2026-11-18 09:24:30 & 5fc0f11 & 2026-11-18 15:39 \\
-r6\_stats.py &  & yes & 8a3f5b0 & 2026-11-17 17:31 &  &  &  \\
-S\_EOT\_PF\_prereg.md & S-EOT, D-PF & yes & 12a672c & 2026-11-19 13:04 & 2026-11-19 15:26:20 & 097b6a4 & 2026-11-25 09:40 \\
-FT\_fresh\_trace\_prereg.md & FT, S-SYM, T-GBT & yes & 4ec1d23 & 2026-11-25 01:19 & 2026-11-25 11:58:24 & 355f92b & 2026-11-26 03:36 \\
-FT\_objects.sha256 &  & yes & 4ec1d23 & 2026-11-25 01:19 &  &  &  \\
-ft\_stats.py &  & yes & 4ec1d23 & 2026-11-25 01:19 &  &  &  \\
-FT\_seed\_amendment.md & FT seeds & yes & effea24 & 2026-11-25 11:52 & 2026-11-25 11:58:24 & 355f92b & 2026-11-26 03:36 \\
+G6\_calibration\_budget\_prereg.md & G6 & yes & 8ab7be1 & 2026-11-04 16:42 & 2026-11-05 16:48:42 & 0386055 & 2026-11-07 23:39 \\
+W1\_warmup\_prereg.md & W1 & yes & ebce975 & 2026-11-04 15:44 & 2026-11-05 16:48:42 & 0386055 & 2026-11-07 23:39 \\
+NR1\_nonoracle\_residual\_prereg.md & NR1 & yes & ebce975 & 2026-11-04 15:44 & 2026-11-05 16:48:42 & 0386055 & 2026-11-07 23:39 \\
+G10\_operating\_grid\_prereg.md & G10 & yes & d08807f & 2026-11-05 10:45 & 2026-11-08 09:44:26 & fd6d7fb & 2026-11-10 09:35 \\
+A6\_pf\_timing\_prereg.md & A6 & yes & 8ab7be1 & 2026-11-04 16:42 & 2026-11-05 16:48:42 & 0386055 & 2026-11-07 23:39 \\
+common\_rules.md &  & yes & 8ab7be1 & 2026-11-04 16:42 &  &  &  \\
+checkpoint5\_list.md &  & yes & d08807f & 2026-11-05 10:45 &  &  &  \\
+compute\_basis.md &  & yes & ebce975 & 2026-11-04 15:44 &  &  &  \\
+NR2\_confirmatory\_prereg.md & NR2 & yes & a12d322 & 2026-11-08 03:09 & 2026-11-10 03:52:44 & fd6d7fb & 2026-11-10 09:35 \\
+nr2\_stats.py &  & yes & a12d322 & 2026-11-08 03:09 &  &  &  \\
+NR\_G10\_operating\_grid\_prereg.md & NR-G10 & yes & d7fd804 & 2026-11-10 09:37 & 2026-11-10 15:53:31 & 97fc571 & 2026-11-11 00:18 \\
+AMENDMENTS.md &  & amendment log (extended after the freeze) & 42df383 & 2026-11-30 10:03 &  &  &  \\
+HR1\_headroom\_prereg.md &  & yes & 25b7279 & 2026-11-11 05:44 &  &  &  \\
+hr\_stats.py &  & yes & 25b7279 & 2026-11-11 05:44 &  &  &  \\
+R\_presub\_prereg.md & R1-R5 & yes & f631efe & 2026-11-13 09:39 & 2026-11-13 16:57:53 & 618eb47 & 2026-11-14 04:57 \\
+presub\_stats.py &  & yes & f631efe & 2026-11-13 09:39 &  &  &  \\
+R1b\_ack\_prereg.md & R1b & yes & 172f69c & 2026-11-14 18:20 & 2026-11-15 10:18:15 & 5183a89 & 2026-11-15 07:44 \\
+r1b\_stats.py &  & yes & 172f69c & 2026-11-14 18:20 &  &  &  \\
+R1c\_ack\_prereg.md & R1c & yes & 27b6c37 & 2026-11-15 10:14 & 2026-11-15 21:46:07 & e59b477 & 2026-11-16 18:12 \\
+r1c\_stats.py &  & yes & 27b6c37 & 2026-11-15 10:14 &  &  &  \\
+R6\_fullaction\_prereg.md & R6 & yes & 8a3f5b0 & 2026-11-17 11:31 & 2026-11-18 09:24:30 & 5fc0f11 & 2026-11-18 09:39 \\
+r6\_stats.py &  & yes & 8a3f5b0 & 2026-11-17 11:31 &  &  &  \\
+S\_EOT\_PF\_prereg.md & S-EOT, D-PF & yes & 12a672c & 2026-11-19 07:04 & 2026-11-19 15:26:20 & 097b6a4 & 2026-11-25 03:40 \\
+FT\_fresh\_trace\_prereg.md & FT, S-SYM, T-GBT & yes & 4ec1d23 & 2026-11-24 19:19 & 2026-11-25 11:58:24 & 355f92b & 2026-11-25 21:36 \\
+FT\_objects.sha256 &  & yes & 4ec1d23 & 2026-11-24 19:19 &  &  &  \\
+ft\_stats.py &  & yes & 4ec1d23 & 2026-11-24 19:19 &  &  &  \\
+FT\_seed\_amendment.md & FT seeds & yes & effea24 & 2026-11-25 05:52 & 2026-11-25 11:58:24 & 355f92b & 2026-11-25 21:36 \\
+D\_experiments\_prereg.md & D1-D3 & yes & 6b7e06f & 2026-11-30 05:16 &  & db60f6d & 2026-11-30 22:51 \\
+D\_objects.sha256 &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d2\_eval.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d3\_dump.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d3\_states\_N10.mat &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d3\_timing.py &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_assert\_seeds.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_bank\_trace.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_check\_objects.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_code\_files.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_config.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_env.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_eval.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_freeze\_candidate.py &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_gates.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_load\_model.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_make\_lut.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_models\_selected.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_objects.py &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_policies.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_require\_freeze.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_sha256.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_stats.py &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+d\_tune.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+evalPolicy\_d.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+evalPolicy\_d3dump.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+tbs\_lut.csv &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+train\_d.py &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+evalPolicy\_d1log.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+run\_d1\_relog.m &  & yes & 6b7e06f & 2026-11-30 05:16 &  &  &  \\
+RS\_retrain\_prereg.md & RS & yes & 42df383 & 2026-11-30 10:03 &  & 0ea627b & 2026-12-01 04:33 \\
+DeepA2C\_Shared\_v17\_rsfix.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_check\_trainer.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_code\_files.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_config.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_determinism\_check.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_env.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_eval.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_fix\_check.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_freeze\_candidate.py &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_gates.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_policies.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_require\_freeze.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_run1.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_stats.py &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_train.m &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rs\_trainer\_patch.py &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
+rsfix.diff &  & yes & 42df383 & 2026-11-30 10:03 &  &  &  \\
 \bottomrule
 \end{longtable}
 \normalsize
+\subsection*{Chronology of the pre-registered stages}\addcontentsline{toc}{subsection}{Chronology of the pre-registered stages}
+\VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S3_preregistration/chronology.md}
 \section{S4. Literature screening list}
 \tiny
 \setlength{\tabcolsep}{2pt}
@@ -1703,38 +1992,106 @@ huang2022deluxe & 2022 & IEEE Journal on Selected Areas in Communications 40(1):
 \bottomrule
 \end{longtable}
 \normalsize
+\section{S5. Audit, reproducibility facts and literature coding}
+\subsection*{Reproducibility facts (review round 28)}\addcontentsline{toc}{subsection}{Reproducibility facts (review round 28)}
+\VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S5_audit/repro_facts.md}
+\subsection*{Training runs affected by the retransmission scheduled-rate fault (D-RS)}\addcontentsline{toc}{subsection}{Training runs affected by the retransmission scheduled-rate fault (D-RS)}
+\VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S5_audit/drs_affected_runs.txt}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llllllll@{}}
+\caption{Literature coding sheet: the code assigned to each screened paper, the reason, and its verification status (\texttt{lit\_coding.csv}). The configuration audit and the Deviation~D1 note are in the archive (S5).}\\
+\toprule
+\textbf{citation\_key} & \textbf{year} & \textbf{venue} & \textbf{decision} & \textbf{reason} & \textbf{information\_parity} & \textbf{read\_depth} & \textbf{verification} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{citation\_key} & \textbf{year} & \textbf{venue} & \textbf{decision} & \textbf{reason} & \textbf{information\_parity} & \textbf{read\_depth} & \textbf{verification} \\
+\midrule
+\endhead
+wiesmayr2025salad & 2025 & arXiv:2510.05784 & partial & baselines: OLLA with 3 fixed NACK steps, target 0.1; tuned: partially (3 step sizes) & yes & full text & VERIFIED \\
+bruno2014rlamc & 2014 & 2014 IEEE 80th Vehicular Technology Conference (VTC2014-Fall) & no & baselines: fixed mapping; tuned: no & unclear & abstract & VERIFIED \\
+pulliyakode2017rlolla & 2017 & arXiv:1708.00994 & no & baselines: OLLA; tuned: no & yes & full text (key passages) & VERIFIED \\
+mota2019qlamc & 2019 & arXiv:1912.04030 & no & baselines: fixed LUT, OLLA; tuned: no & yes & full text (key passages) & VERIFIED \\
+saxena2019cmab & 2019 & Proceedings of the 2019 Workshop on Network Meets AI \&amp; ML  - NetAI'19 & no & baselines: OLLA; tuned: no & unclear & abstract & VERIFIED \\
+saxena2021lts & 2021 & 2021 IEEE 32nd Annual International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC) & no & baselines: OLLA, TS; tuned: no & unclear & title/abstract & VERIFIED \\
+saxena2022tuningfree & 2022 & IEEE Transactions on Wireless Communications & no & baselines: OLLA, MTS, UTS; tuned: no & partial & full text (arXiv 2010.08651) & VERIFIED \\
+park2021twostagets & 2021 & IEEE Wireless Communications Letters & no & baselines: TS-based LA; tuned: no & yes & abstract & VERIFIED \\
+gupta2019cts & 2019 & IEEE INFOCOM 2019 - IEEE Conference on Computer Communications & no & baselines: TS, others; tuned: no & yes & title/abstract & VERIFIED \\
+geiser2022drlla & 2022 & Telecom & unclear & baselines: traditional LA; tuned: no & unclear & abstract & VERIFIED \\
+ye2023drlla & 2023 & IEEE Transactions on Vehicular Technology & no & baselines: OLLA, LTSLA, other DRLLA; tuned: no (as described) & unclear & abstract & VERIFIED \\
+pang2024td3olla & 2024 & 2024 IEEE Wireless Communications and Networking Conference (WCNC) & no & baselines: SOTA LA; tuned: no & unclear & abstract & VERIFIED \\
+you2026sim2real & 2026 & arXiv:2603.00689 & partial & baselines: OLLA (srsRAN default; step studied, fixed 0.001), BayesLA; tuned: step size chosen on testbed & no & full text (key passages) & VERIFIED \\
+wang2026lolla & 2026 & IEEE Transactions on Mobile Computing & no & baselines: OLLA (0.1/1.0 dB default), ILLA, direct-MCS RL, fixed MCS; tuned: no (default OLLA only) & no & full text (arXiv 2606.23110v1, the only version as of 2026-11-04) & VERIFIED \\
+demirel2025genrl & 2025 & arXiv:2507.06602 & partial & baselines: state-of-the-art LA (OLLA-based); tuned: industry baseline & unclear & full text (key passages) & VERIFIED \\
+ku2024cmaburllc & 2024 & IEEE Transactions on Vehicular Technology & no & baselines: OLLA, MAB variants; tuned: no & unclear & abstract & VERIFIED \\
+lin2026metadrl & 2026 & IEEE Transactions on Vehicular Technology & unclear & baselines: n/a; tuned: n/a & unclear & title only (no abstract available) & VERIFIED \\
+an2024dragon & 2024 & Proceedings of the 30th Annual International Conference on Mobile Computing and Networking & unclear & baselines: default adapters; tuned: no & unclear & title/abstract & VERIFIED \\
+parsa2022jointpower & 2022 & Computer Networks & unclear & baselines: n/a; tuned: n/a & unclear & title & VERIFIED \\
+kela2022delayolla & 2022 & 2022 Joint European Conference on Networks and Communications \&amp; 6G Summit (EuCNC/6G Summit) & no & baselines: traditional OLLA; tuned: no & no & abstract & VERIFIED \\
+parsa2025qdrlla & 2025 & IEEE Open Journal of the Communications Society & unclear & baselines: conventional heuristic LA; tuned: not stated & unclear & abstract & VERIFIED \\
+liang2024idetla & 2024 & IEEE Transactions on Communications & unclear & baselines: DRL variants; tuned: n/a & unclear & abstract & VERIFIED \\
+giwa2026qppg & 2026 & IEEE Wireless Communications Letters & unclear & baselines: classical baselines; tuned: not stated & unclear & abstract & VERIFIED \\
+huang2022deluxe & 2022 & IEEE Journal on Selected Areas in Communications 40(1):143-162 & unclear & baselines: EESM-based link adaptation; tuned: unclear & unclear & abstract, dblp and survey summary (arXiv 2408.02943, Sec. on DL for LA) & VERIFIED \\
+\bottomrule
+\end{longtable}
+\normalsize
 \section{S6. Diagnostic and sensitivity reports}
 \subsection*{S-EOT: end-of-trace accounting sensitivity}\addcontentsline{toc}{subsection}{S-EOT: end-of-trace accounting sensitivity}
-\noindent Source: \texttt{Optimized/v17x/Dataset/eot/eot\_summary.txt}\par
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}eot\textbackslash\{\}eot\_summary.txt}\par
 \VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/eot_summary.txt}
 \subsection*{S-EOT: share of packets affected}\addcontentsline{toc}{subsection}{S-EOT: share of packets affected}
-\noindent Source: \texttt{Optimized/v17x/Dataset/eot/exposure\_table.txt}\par
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}eot\textbackslash\{\}exposure\_table.txt}\par
 \VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/exposure_table.txt}
 \subsection*{D-PF: PF-averaging definition, M2 and M4}\addcontentsline{toc}{subsection}{D-PF: PF-averaging definition, M2 and M4}
-\noindent Source: \texttt{Optimized/v17x/Dataset/eot/pf\_diag\_M2\_M4.txt}\par
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}eot\textbackslash\{\}pf\_diag\_M2\_M4.txt}\par
 \noindent\textbf{Note: the suggested paper wording at the end of this report (``their verdicts are unchanged'') is superseded. Under ACK-time PF averaging the RTT-0 goodput policy (M4) beats Fixed but loses to OLLA (per-comparator detail below), so the paper uses pre-registered row (b) and restricts the full-buffer claim to RTT 8.}\par\smallskip
 \VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/pf_diag_M2_M4.txt}
 \subsection*{D-PF: per-comparator detail}\addcontentsline{toc}{subsection}{D-PF: per-comparator detail}
-\noindent Source: \texttt{Optimized/v17x/Dataset/eot/pf\_diag\_M4\_detail.txt}\par
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}eot\textbackslash\{\}pf\_diag\_M4\_detail.txt}\par
 \VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/pf_diag_M4_detail.txt}
 \subsection*{D-RS: retransmission scheduled-rate diagnostic}\addcontentsline{toc}{subsection}{D-RS: retransmission scheduled-rate diagnostic}
-\noindent Source: \texttt{Optimized/v17x/Dataset/eot/diag\_rsched\_retx.txt}\par
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}eot\textbackslash\{\}diag\_rsched\_retx.txt}\par
 \VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/diag_rsched_retx.txt}
 \subsection*{FT: summary}\addcontentsline{toc}{subsection}{FT: summary}
-\noindent Source: \texttt{Optimized/v17x/Dataset/ft/ft\_summary.txt}\par
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}ft\textbackslash\{\}ft\_summary.txt}\par
 \VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/ft_summary.txt}
 \subsection*{FT: end-of-trace exposure}\addcontentsline{toc}{subsection}{FT: end-of-trace exposure}
-\noindent Source: \texttt{Optimized/v17x/Dataset/ft/ft\_exposure.txt}\par
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}ft\textbackslash\{\}ft\_exposure.txt}\par
 \VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/ft_exposure.txt}
 \subsection*{S-SYM: symmetric seed-level check of frozen verdicts}\addcontentsline{toc}{subsection}{S-SYM: symmetric seed-level check of frozen verdicts}
-\noindent Source: \texttt{Optimized/v17x/Dataset/ft/ssym\_summary.txt}\par
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}ft\textbackslash\{\}ssym\_summary.txt}\par
 \VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/ssym_summary.txt}
 \subsection*{T-GBT: decision time of the supervised learner}\addcontentsline{toc}{subsection}{T-GBT: decision time of the supervised learner}
-\noindent Source: \texttt{Optimized/v17x/Dataset/ft/tgbt\_timing.txt}\par
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}ft\textbackslash\{\}tgbt\_timing.txt}\par
 \VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/tgbt_timing.txt}
 \subsection*{HR1: headroom report}\addcontentsline{toc}{subsection}{HR1: headroom report}
-\noindent Source: \texttt{paper/analysis/out/hr\_report.txt}\par
+\noindent Source: \texttt{paper\textbackslash\{\}analysis\textbackslash\{\}out\textbackslash\{\}hr\_report.txt}\par
 \VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/hr_report.txt}
+\subsection*{D1: verdicts and wording row (Amendment 15)}\addcontentsline{toc}{subsection}{D1: verdicts and wording row (Amendment 15)}
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}d\textbackslash\{\}d1\_summary.txt}\par
+\VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/d1_summary.txt}
+\subsection*{RS: verdicts, gap line and wording row (Amendment 16)}\addcontentsline{toc}{subsection}{RS: verdicts, gap line and wording row (Amendment 16)}
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}rs\textbackslash\{\}rs\_summary.txt}\par
+\VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/rs_summary.txt}
+\subsection*{RS section 4 reproducibility gate (frozen trainer, seed 1; log of the completed run)}\addcontentsline{toc}{subsection}{RS section 4 reproducibility gate (frozen trainer, seed 1; log of the completed run)}
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}rs\textbackslash\{\}rs\_gate4\_run4.log}\par
+\VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/rs_gate4_run4.log}
+\subsection*{RS fix check (Amendment 16 section 3, calibration traces 60001-60100)}\addcontentsline{toc}{subsection}{RS fix check (Amendment 16 section 3, calibration traces 60001-60100)}
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}rs\textbackslash\{\}rs\_fix\_check.txt}\par
+\VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/rs_fix_check.txt}
+\subsection*{Evaluation determinism check, D1 and RS (one trace recomputed, outputs byte-identical)}\addcontentsline{toc}{subsection}{Evaluation determinism check, D1 and RS (one trace recomputed, outputs byte-identical)}
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}eval\_determinism\_check.txt}\par
+\VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/eval_determinism_check.txt}
+\subsection*{Evaluation determinism check: log}\addcontentsline{toc}{subsection}{Evaluation determinism check: log}
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}eval\_determinism\_check.log}\par
+\VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/eval_determinism_check.log}
+\subsection*{Tuning determinism check (one fit re-fitted to a scratch folder)}\addcontentsline{toc}{subsection}{Tuning determinism check (one fit re-fitted to a scratch folder)}
+\noindent Source: \texttt{Optimized\textbackslash\{\}v17x\textbackslash\{\}Dataset\textbackslash\{\}d\textbackslash\{\}determinism\_check\textbackslash\{\}refit.log}\par
+\VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/refit.log}
+\subsection*{Amendments 15 and 16: every deviation entry, verbatim (D15-1 to D15-12, D16-1 to D16-7; D15-2 is the withdrawal of R6b)}\addcontentsline{toc}{subsection}{Amendments 15 and 16: every deviation entry, verbatim (D15-1 to D15-12, D16-1 to D16-7; D15-2 is the withdrawal of R6b)}
+\noindent Source: \texttt{paper/proposals/AMENDMENTS.md}\par
+\VerbatimInput[fontsize=\tiny,breaklines=true,breakanywhere=true]{files/S6_reports/AMENDMENTS_D15_D16_entries.md}
 \end{landscape}
 \clearpage
 \subsection*{G6\_calibration\_budget\_prereg.md}\addcontentsline{toc}{subsection}{G6\_calibration\_budget\_prereg.md}
@@ -1778,7 +2135,7 @@ huang2022deluxe & 2022 & IEEE Journal on Selected Areas in Communications 40(1):
 \input{md_NR_G10_operating_grid_prereg_md.tex}
 \clearpage
 \subsection*{AMENDMENTS.md}\addcontentsline{toc}{subsection}{AMENDMENTS.md}
-\noindent SHA-256: \texttt{\footnotesize 68efa5602f2df2da6f503d7815327c720944753a3b96d98d12f8fc71ff53e054}\par\medskip
+\noindent SHA-256: \texttt{\footnotesize 3b2d39e39ec1acbf05b925ddc20d86ac0c1b5d1a4c6d47595cd5fa2f1de7c2f8}\par\medskip
 \input{md_AMENDMENTS_md.tex}
 \clearpage
 \subsection*{HR1\_headroom\_prereg.md}\addcontentsline{toc}{subsection}{HR1\_headroom\_prereg.md}
@@ -1812,4 +2169,12 @@ huang2022deluxe & 2022 & IEEE Journal on Selected Areas in Communications 40(1):
 \subsection*{FT\_seed\_amendment.md}\addcontentsline{toc}{subsection}{FT\_seed\_amendment.md}
 \noindent SHA-256: \texttt{\footnotesize b47c300e6b81e49872ed53a113e084e42aeaf208491d3acd648e009af02ac623}\par\medskip
 \input{md_FT_seed_amendment_md.tex}
+\clearpage
+\subsection*{D\_experiments\_prereg.md}\addcontentsline{toc}{subsection}{D\_experiments\_prereg.md}
+\noindent SHA-256: \texttt{\footnotesize 1a00d217b7c63cfd9d3504f2130affd389bcba5b89afefcdd757f7aaec04254c}\par\medskip
+\input{md_D_experiments_prereg_md.tex}
+\clearpage
+\subsection*{RS\_retrain\_prereg.md}\addcontentsline{toc}{subsection}{RS\_retrain\_prereg.md}
+\noindent SHA-256: \texttt{\footnotesize 25586f196b4c9f9d1fa3324a90c0469810f5ed234d3c0536614a965b32967a97}\par\medskip
+\input{md_RS_retrain_prereg_md.tex}
 \end{document}
