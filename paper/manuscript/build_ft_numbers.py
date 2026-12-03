@@ -171,6 +171,19 @@ for r in rows(P('d', 'd3_timing.csv')):
     M[t + 'Users'] = num(r['mean_users_scored'], 2)
 M['NDthreeResBndSlotMin'] = num(min(float(M[f'NDthreeResBnd{w}Slot']) for w in NW.values()), 1)
 
+# ---------- review of 3 Dec: earlier RL designs, failed pre-registered predictions, the NR2 ensemble ----------
+M['NEnsNRtwo'] = re.search(r'ENS_NR2\|ontime=([\d.]+)', read(P('REPORT_nr2.txt'))).group(1)
+reg = rows(P('..', '..', 'case_registry.csv'))
+v11 = [r for r in reg if r['version'] == 'v11']
+M['NVelevenCases'] = str(len({r['case_id'] for r in v11}))
+M['NVelevenWins'] = str(sum(r['win'] == '1' for r in v11))
+assert M['NVelevenWins'] == '0'
+r12 = [r for r in reg if r['version'] == 'v12' and r['tag'] == 'R1_pf'][0]
+M['NVtwelveFixedMar'] = num(r12['margin_vs_best_rule_pct'], 2, sign=True)
+r13 = [r for r in reg if r['version'] == 'v13' and r['tag'] == 'X1_pf' and 'ensemble' in r['rl_scheme']][0]
+assert r13['win'] == '0'
+M['NVthirteenEnsMar'] = num(r13['margin_vs_best_rule_pct'], 2, sign=True)
+
 m = re.search(r'exposed_pct=([\d.]+)%', read(P('ft', 'ft_exposure.txt')))
 M['NFtExposed'] = num(m.group(1))
 
