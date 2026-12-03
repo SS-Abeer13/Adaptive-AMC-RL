@@ -1,5 +1,21 @@
 path,category,bytes,sha256
 Optimized/case_registry.csv,case registry and multiplicity ledger,11576,92b645c8c8d1c932e398d0bdd266be01e2ad2e030bf7015d1798eb3d4fced107
+Optimized/v10/IMPLEMENTATION_PLAN_v11.md,per-version records (v9-v16),14127,029a6df38a1bf923071270be7849aaba548a9b5c5e22a776a4bee682687c6374
+Optimized/v10/README_v10.md,per-version records (v9-v16),4295,1561c814e17f263d50014921dfc1eb81d443aaf35615c962c8988c66d84ef64d
+Optimized/v11/README_v11.md,per-version records (v9-v16),19721,82bde9dd15752923511b1258b19d6e3710b056a235783cbd8ed172da1178f13e
+Optimized/v12/PLAN_v12_replication.md,per-version records (v9-v16),5851,1e322077744440d83726fe40ab428a519d3614d8238bc724151ad6c207b7747e
+Optimized/v12/README_v12.md,per-version records (v9-v16),10544,69410f45980f4365af5a632740a090af0068e7be82300b1c1d04bddbb5bc4a37
+Optimized/v13/PLAN_v13.md,per-version records (v9-v16),11065,0b1f28b7f6b647e390379b39ca7a7b15b6cdb964f8cfa277950affe6534009e9
+Optimized/v13/README_v13.md,per-version records (v9-v16),14347,18032d1b43a05f9100c10f7a1d5e857d16ce8323494ec52684efbbf909d162fd
+Optimized/v14/PLAN_v14.md,per-version records (v9-v16),11248,cab637bb9aaccf3c78941d49941c6904a1d8e22001dfa4cddf79ad33f73d115a
+Optimized/v14/README_v14.md,per-version records (v9-v16),19421,0965c2cac9741ee8d34e0ca4ff0861ca530a6b173924f3b3faef4c2a20ed8f01
+Optimized/v15/PLAN_v15.md,per-version records (v9-v16),11248,c10c38c304cc5b2a1fe13bd44d0e72aa7b18889a5bbeba37cb6004a17531f926
+Optimized/v15/README_v15.md,per-version records (v9-v16),20357,33460b13fec844797b45c3613ef1bf1abaca7505c25819055b0897a115ebc3b9
+Optimized/v16/PLAN_v16.md,per-version records (v9-v16),12671,c288b4c7964c5e1047db3ccb7d53adfb4b2a9686de999dcabb36a1e4c3adf666
+Optimized/v16/README_v16.md,per-version records (v9-v16),30093,9c7a917c64842b931c687e1b81d592a3a4266aa96f21bb1ed3daf9beb965c804
+Optimized/v16/release/PLAN_v16.md,per-version records (v9-v16),12671,c288b4c7964c5e1047db3ccb7d53adfb4b2a9686de999dcabb36a1e4c3adf666
+Optimized/v16/release/README_release.md,per-version records (v9-v16),8598,355056a557194452fae1d2e3981b081019dcaffd8b4cf37754aa3dc30486ac88
+Optimized/v16/release/README_v16.md,per-version records (v9-v16),30093,9c7a917c64842b931c687e1b81d592a3a4266aa96f21bb1ed3daf9beb965c804
 Optimized/v17/Bandit_v17.m,"simulator, trace and CRN generators, stage code",7108,89d45cd393df161ea429e2f15aed92f4dd24090d71c40b9c0f4281ec3b5302f7
 Optimized/v17/Dataset/ckpt/M1_dl_rtt8_seed1.mat,"trained policies, calibrated tables and models",415278,fe8ddc2b4bd4b83ecc743b58b04ba84927198861538513fe7247082d62d56c53
 Optimized/v17/Dataset/ckpt/M1_dl_rtt8_seed10.mat,"trained policies, calibrated tables and models",415180,99268eca2a5a2dbd9ccbe359a7a0fb60874d1eb21de9387ed429c5207f99d62c
@@ -2032,6 +2048,7 @@ Optimized/v17x/v17x_reset.m,"simulator, trace and CRN generators, stage code",60
 Optimized/v17x/v17x_status.m,"simulator, trace and CRN generators, stage code",1220,0c9e82f092a977e529f30348ae7e6228f9c8ff7dd8cf23bfba7526d9cc6adf8d
 Optimized/v17x/v17x_unit.m,"simulator, trace and CRN generators, stage code",1301,5612b575c8b93d3f6f04403e834b381421224dd9ba4a599716673d667c4634f1
 Optimized/v17x/watchdog_v17x.ps1,"simulator, trace and CRN generators, stage code",3650,352228e1c4908819fe37fb09756e711e9cb2ef6a22f8953047d6a31fdf260332
+Optimized/v9/README_v9.md,per-version records (v9-v16),4356,39cab17981f96fa88d24525b28106db60d629dd2ec6a5e92d62a9ed27eb7c2b7
 paper/analysis/G1_SPEC.md,analysis scripts and their outputs,4419,2d6a24d2d10dc06342614c64d4a9515434db5586aa51b705783177c5cbea40ef
 paper/analysis/a1_speed_stats.py,analysis scripts and their outputs,2400,0400d6631e9143e823a1e278c977204bfb7ca65bf8ff05277beec5f9cd87048e
 paper/analysis/actor_flops.py,analysis scripts and their outputs,1420,0f8bb4b7f2cffddeac6219069ad7dffb4383538fa6d800819eb06ca69ebcb855
@@ -2176,6 +2193,7 @@ paper/proposals/common_rules.md,"pre-registrations, amendments and freeze files"
 paper/proposals/compute_basis.md,"pre-registrations, amendments and freeze files",1240,d72e7a0f64506fe278ed319bc0bbe74d564de0cf1a27c3543311acd226fade0a
 paper/proposals/figs/nr2_verdicts.png,"pre-registrations, amendments and freeze files",226584,a17fa85fc650917e64c1210abefd000bcec769ee39ef7b526cd02bca4c93b723
 paper/proposals/figs/roadmap.png,"pre-registrations, amendments and freeze files",79265,59c77fcffdf4930336d5739cd3afdab1b5b1a0e097fcbdba4ced0067666c7b93
+paper/release/git_log.txt,git history export,246952,bd8f79667943d440c5d1717f97a012557a5dc1fa5075973b0090ea0850e3677a
 paper/supplement/files/MANIFEST.sha256,supplementary files (S1-S6),15268,cf0665ba381302f479be5ba0cdeaf6304e0a4cd8bbc1df689aaeef8e87017ad0
 paper/supplement/files/README.md,supplementary files (S1-S6),2218,08c7f3330c8ec7a466e0d0e75c0e189062558dc0868adcb0e1a0d1ac2e33aa93
 paper/supplement/files/S1_registry/case_eligibility.csv,supplementary files (S1-S6),3664,c0f228ee1e85811897c6874ff4e33aa2c6b351f8983b56ded53e6985025c9c26

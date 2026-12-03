@@ -7,8 +7,12 @@ The DOI is minted by Zenodo on upload; it then replaces the placeholder in sec_c
 """
 import argparse, csv, hashlib, os, subprocess, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-ROOTS = ['Optimized/v17', 'Optimized/v17x', 'Optimized/case_registry.csv', 'paper/analysis', 'paper/proposals', 'paper/ledger', 'paper/supplement/files']
+ROOTS = ['Optimized/v17', 'Optimized/v17x', 'Optimized/case_registry.csv', 'paper/analysis', 'paper/proposals', 'paper/ledger', 'paper/supplement/files',
+         # per-version records of the main round (v9-v16) and the git history export
+         ':(glob)Optimized/v9/README*.md', ':(glob)Optimized/v1[0-6]/**/README*.md', ':(glob)Optimized/v1[0-6]/**/*PLAN*.md', 'paper/release/git_log.txt']
 def category(p):
+    if p == 'paper/release/git_log.txt': return 'git history export'
+    if p.startswith('Optimized/v') and p.endswith('.md') and not p.startswith(('Optimized/v17/', 'Optimized/v17x/')): return 'per-version records (v9-v16)'
     if p == 'Optimized/case_registry.csv' or p.startswith('paper/ledger/'): return 'case registry and multiplicity ledger'
     if p.startswith('paper/proposals/'): return 'pre-registrations, amendments and freeze files'
     if p.startswith('paper/analysis/'): return 'analysis scripts and their outputs'
@@ -35,7 +39,10 @@ lines += [f'| {k} | {v[0]} | {v[1]/1e6:.1f} |' for k, v in sorted(cats.items(), 
 lines += ['', '## Upload steps', '1. `python3 paper/release/build_release_manifest.py --zip release.zip` from the repository root.',
           '2. Create a Zenodo upload with `release.zip`, `RELEASE_MANIFEST.csv` and the supplement PDF; licence and creators as agreed by the authors.',
           '3. Reserve or publish the DOI and replace the placeholder in `paper/manuscript/sec_conclusion.tex` (availability statement), the cover letter and the supplement title page.',
-          '4. Verify after download: every SHA-256 in `RELEASE_MANIFEST.csv` must match.', '']
+          '4. Verify after download: every SHA-256 in `RELEASE_MANIFEST.csv` must match.', '',
+          '## Git history', 'The file `paper/release/git_log.txt` lists every commit of all branches with its full hash, author date, commit date, subject and changed files (state of the repository when the release was built). '
+          'A full `git bundle` of the repository is too large for the archive (about 600 MB); it can be requested from the authors. Commit dates are evidence, not proof, of when a file existed.', '',
+          '## Line endings', 'Files are the Windows working-tree bytes (CRLF); git stores some of them with LF, so a few blob hashes differ from the manifest. `FREEZE.sha256` and the manifest verify against the bytes in this archive.', '']
 open(os.path.join(HERE, 'README_release.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
 ap = argparse.ArgumentParser(); ap.add_argument('--zip'); a = ap.parse_args()
 if a.zip:
