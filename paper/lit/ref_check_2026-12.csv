@@ -22,9 +22,9 @@ ye2023drlla,https://doi.org/10.1109/tvt.2023.3236791,volume,72,72,match
 ye2023drlla,https://doi.org/10.1109/tvt.2023.3236791,number,6,6,match
 ye2023drlla,https://doi.org/10.1109/tvt.2023.3236791,pages,7364--7379,7364-7379,match
 ye2023drlla,https://doi.org/10.1109/tvt.2023.3236791,doi,10.1109/tvt.2023.3236791,10.1109/tvt.2023.3236791,match
-you2026sim2real,https://arxiv.org/abs/2603.00689,authors,Lizhao You and Nanqing Zhou and Guanglong Pang and Jiajie Huang and Yulin Shao and Liqun Fu,Nanqing Zhou; Mingyuan Chen; Lizhao You; Guanglong Pang; Jiajie Huang; Yulin Shao; Liqun Fu,doubtful: refs.bib matches arXiv v1; v2 (2026-12-11) has a new author list
-you2026sim2real,https://arxiv.org/abs/2603.00689,title,From Simulation to Reality: Practical Deep Reinforcement Learning-based Link Adaptation for Cellular Networks,Online Deep Reinforcement Learning for Cellular Link Adaptation Under Scheduling Deadlines and Delayed Feedback,doubtful: refs.bib matches arXiv v1; v2 retitled
-you2026sim2real,https://arxiv.org/abs/2603.00689,venue,arXiv:2603.00689,arXiv:2603.00689,match
+you2026sim2real,https://arxiv.org/abs/2603.00689v2,authors,Lizhao You and Nanqing Zhou and Guanglong Pang and Jiajie Huang and Yulin Shao and Liqun Fu,Nanqing Zhou; Mingyuan Chen; Lizhao You; Guanglong Pang; Jiajie Huang; Yulin Shao; Liqun Fu,fixed: updated from v1 to v2 (author decision)
+you2026sim2real,https://arxiv.org/abs/2603.00689v2,title,From Simulation to Reality: Practical Deep Reinforcement Learning-based Link Adaptation for Cellular Networks,Online Deep Reinforcement Learning for Cellular Link Adaptation Under Scheduling Deadlines and Delayed Feedback,fixed: updated from v1 to v2 (author decision)
+you2026sim2real,https://arxiv.org/abs/2603.00689,venue,arXiv:2603.00689,arXiv:2603.00689,match: v2 now pinned in refs.bib
 you2026sim2real,https://arxiv.org/abs/2603.00689,year,2026,2026,match
 wang2026lolla,https://doi.org/10.1109/tmc.2026.3740957,authors,Rui Wang and Linchao Zhang and Qiang Liu and Kun Yang,Rui Wang; Linchao Zhang; Qiang Liu; Kun Yang,match
 wang2026lolla,https://doi.org/10.1109/tmc.2026.3740957,title,{LOLLA}: Deep Reinforcement Learning for Closed-Loop Link Adaptation Towards a GPU-Accelerated {AI-RAN},LOLLA: Deep Reinforcement Learning for Closed-Loop Link Adaptation Toward a GPU-Accelerated AI-RAN,fixed: publisher title says Toward; GPU braced to keep capitals
