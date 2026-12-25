@@ -1,0 +1,164 @@
+--- rs/DeepA2C_Shared_v17_rsfix.m
++++ a17/DeepA2C_Shared_v17_rsfix_eps.m
+@@ -1,5 +1,10 @@
+ function [actorNet, criticNet, learning_curve, entropy_curve, bestActorNet, bestCriticNet, bestEp, valCurve, trainInfo] = ...
+-            DeepA2C_Shared_v17_rsfix(simTime, num_episodes, seed, env)
++            DeepA2C_Shared_v17_rsfix_eps(simTime, num_episodes, seed, env)
++% A17 (sections 6a, 6c): copy of rs/DeepA2C_Shared_v17_rsfix.m with env.expl_eps (default 0).
++% With expl_eps > 0 actions are drawn from mu = (1 - eps) pi + eps / nA and the policy-gradient
++% term uses log mu(a), differentiated through pi. With expl_eps = 0 every original line runs.
++% DeepA2C_Shared_v17_rsfix_eps('handles') returns @a2c_grads_v17 (unit check of the gradient).
++    if ischar(simTime) && strcmp(simTime, 'handles'), actorNet = @a2c_grads_v17; return; end
+ % DeepA2C_Shared_v17  Shared-network n-step A2C with scheduled credit assignment
+ % and temporal sequence memory (v8 autonomous link adaptation).
+ %
+@@ -32,6 +37,10 @@
+     maxD = env.max_delta; minD = env.min_delta;
+ 
+     gamma = env.gamma;
++    expl_eps = 0; if isfield(env, 'expl_eps'), expl_eps = env.expl_eps; end
++    assert(expl_eps == 0 || ~targMode, 'A17: exploration is not defined for the target action mode');
++    expl_counts = zeros(nA, 1); expl_mu = zeros(nA, 1); expl_pi = zeros(nA, 1);
++    expl_all_counts = zeros(nA, 1); expl_all_mu = zeros(nA, 1);
+     % v17: hyper-parameters overridable through env.a2c (defaults = v9)
+     hp = struct(); if isfield(env, 'a2c') && isstruct(env.a2c), hp = env.a2c; end
+     n_step    = hpget(hp, 'n_step', 10);
+@@ -313,7 +322,7 @@
+                 [actorNet, criticNet, aAvg, aAvgSq, aIt, cAvg, cAvgSq, cIt] = a2c_update_v17( ...
+                     actorNet, criticNet, Wc, S_temporal, bufS, bufA, bufR, bufU, bufP, nb, ...
+                     gamma, entW, clip_norm, lr_actor, lr_critic, toDl, ...
+-                    aAvg, aAvgSq, aIt, cAvg, cAvgSq, cIt);
++                    aAvg, aAvgSq, aIt, cAvg, cAvgSq, cIt, expl_eps);
+                 Wa = extract_weights(actorNet);
+                 Wc = extract_weights(criticNet);
+                 nb = 0; lastIdx(:) = 0;
+@@ -362,7 +371,12 @@
+             elseif isResid
+                 if learn
+                     U_act = rand(1, N);
+-                    Pcum = cumsum(P, 1);
++                    if expl_eps > 0
++                        Mu = (1 - expl_eps) * P + expl_eps / nA;
++                        Pcum = cumsum(Mu, 1);
++                    else
++                        Pcum = cumsum(P, 1);
++                    end
+                     cmp = U_act <= Pcum;
+                     [tfHit, aIdx] = max(cmp, [], 1);
+                     aIdx(~tfHit) = nA;
+@@ -375,7 +389,12 @@
+             else
+                 if learn
+                     U_act = rand(1, N);
+-                    Pcum = cumsum(P, 1);
++                    if expl_eps > 0
++                        Mu = (1 - expl_eps) * P + expl_eps / nA;
++                        Pcum = cumsum(Mu, 1);
++                    else
++                        Pcum = cumsum(P, 1);
++                    end
+                     cmp = U_act <= Pcum;
+                     [tfHit, aIdx] = max(cmp, [], 1);
+                     aIdx(~tfHit) = nA;
+@@ -507,6 +526,17 @@
+                         bufR(newNb)      = single(rI);
+                         bufU(newNb)      = selIdx;
+                         bufP(newNb)      = single(~retxReady(selIdx));
++                        if expl_eps > 0
++                            au = find(~retxReady);      % every draw for a user awaiting a new transmission
++                            expl_all_counts = expl_all_counts + accumarray(aIdx(au).', 1, [nA 1]);
++                            expl_all_mu = expl_all_mu + sum(Mu(:, au), 2);
++                            ft = selIdx(~retxReady(selIdx));
++                            for kk = ft
++                                expl_counts(aIdx(kk)) = expl_counts(aIdx(kk)) + 1;
++                            end
++                            expl_mu = expl_mu + sum(Mu(:, ft), 2);
++                            expl_pi = expl_pi + sum(P(:, ft), 2);
++                        end
+                         bufDecId(newNb)  = cur_dec_ids(selIdx);
+                         for kk = 1:nSel
+                             did = cur_dec_ids(selIdx(kk));
+@@ -692,7 +722,7 @@
+             [actorNet, criticNet, aAvg, aAvgSq, aIt, cAvg, cAvgSq, cIt] = a2c_update_v17( ...
+                 actorNet, criticNet, Wc, S_post, bufS, bufA, bufR, bufU, bufP, nb, ...
+                 gamma, entW, clip_norm, lr_actor, lr_critic, toDl, ...
+-                aAvg, aAvgSq, aIt, cAvg, cAvgSq, cIt);
++                aAvg, aAvgSq, aIt, cAvg, cAvgSq, cIt, expl_eps);
+             Wa = extract_weights(actorNet);
+             Wc = extract_weights(criticNet);
+             nb = 0; lastIdx(:) = 0;
+@@ -784,7 +814,7 @@
+             [actorNet, criticNet, aAvg, aAvgSq, aIt, cAvg, cAvgSq, cIt] = a2c_update_v17( ...
+                 actorNet, criticNet, Wc, Spostm, bufSm, bufAm, bufRm, bufUm, bufPm, totalNb, ...
+                 gamma, mean(entWs), clip_norm, lr_actor, lr_critic, toDl, ...
+-                aAvg, aAvgSq, aIt, cAvg, cAvgSq, cIt);
++                aAvg, aAvgSq, aIt, cAvg, cAvgSq, cIt, expl_eps);
+             Wa = extract_weights(actorNet);
+             Wc = extract_weights(criticNet);
+ 
+@@ -826,6 +856,10 @@
+     trainInfo = struct('late_credit_frac', late_frac, ...
+                        'late_credits', late_credits_total, ...
+                        'total_credits', total_credits_total);
++    if expl_eps > 0
++        trainInfo.expl_all_counts = expl_all_counts; trainInfo.expl_all_mu = expl_all_mu;
++        trainInfo.expl_counts = expl_counts; trainInfo.expl_mu = expl_mu; trainInfo.expl_pi = expl_pi;
++    end
+ end
+ 
+ function out = rollout_episode_v17(Wa, env, simTime, seedEp, N, A, nA, minC, maxC, Pq, rk, nSingle, nFeat, L_seq)
+@@ -898,7 +932,11 @@
+         isRetx = env.harq_on & H.pend;
+         if learn
+             U_act = rand(1, N);
+-            Pcum = cumsum(P, 1);
++            if isfield(env, 'expl_eps') && env.expl_eps > 0
++                Pcum = cumsum((1 - env.expl_eps) * P + env.expl_eps / nA, 1);
++            else
++                Pcum = cumsum(P, 1);
++            end
+             cmp = U_act <= Pcum;
+             [tfHit, aIdx] = max(cmp, [], 1);
+             aIdx(~tfHit) = nA;
+@@ -1001,7 +1039,7 @@
+ 
+ function [actorNet, criticNet, aAvg, aAvgSq, aIt, cAvg, cAvgSq, cIt] = a2c_update_v17( ...
+         actorNet, criticNet, Wc, S_next, bufS, bufA, bufR, bufU, bufP, nb, ...
+-        gamma, entW, clip_norm, lr_actor, lr_critic, toDl, aAvg, aAvgSq, aIt, cAvg, cAvgSq, cIt)
++        gamma, entW, clip_norm, lr_actor, lr_critic, toDl, aAvg, aAvgSq, aIt, cAvg, cAvgSq, cIt, expl_eps)
+ % Per-user n-step returns over each user's scheduled transitions, with the
+ % final transition of each user bootstrapped from that user's successor state.
+     Vnext = forward_critic(Wc, S_next);          % 1 x N
+@@ -1018,7 +1056,7 @@
+     end
+ 
+     [aG, cG] = dlfeval(@a2c_grads_v17, actorNet, criticNet, ...
+-                       toDl(bufS(:, 1:nb)), bufA(1:nb), toDl(rets), entW, bufP(1:nb));
++                       toDl(bufS(:, 1:nb)), bufA(1:nb), toDl(rets), entW, bufP(1:nb), expl_eps);
+     aG = clipGlobal(aG, clip_norm);
+     cG = clipGlobal(cG, clip_norm);
+     aIt = aIt + 1;
+@@ -1027,7 +1065,7 @@
+     [criticNet, cAvg, cAvgSq] = adamupdate(criticNet, cG, cAvg, cAvgSq, cIt, lr_critic);
+ end
+ 
+-function [aGrad, cGrad] = a2c_grads_v17(actorNet, criticNet, S, Aacts, R, entW, pMask)
++function [aGrad, cGrad, aLoss] = a2c_grads_v17(actorNet, criticNet, S, Aacts, R, entW, pMask, expl_eps)
+     V = forward(criticNet, S);
+     adv = R - V;
+     cLoss = mean(adv.^2);
+@@ -1041,7 +1079,13 @@
+     mask = zeros(An, B, 'single');
+     mask(sub2ind([An, B], Aacts(1:B), 1:B)) = 1;
+     mask = dlarray(mask);
+-    logp = sum(logp_all .* mask, 1);
++    if expl_eps > 0
++        maskE = zeros(An, B, 'like', extractdata(logits));
++        maskE(sub2ind([An, B], Aacts(1:B), 1:B)) = 1;
++        logp = log((1 - expl_eps) * sum(exp(logp_all) .* maskE, 1) + expl_eps / An);
++    else
++        logp = sum(logp_all .* mask, 1);
++    end
+ 
+     % Advantage normalisation over the policy-relevant (first-transmission)
+     % samples only; retransmission samples get zero policy weight.

@@ -1,0 +1,53 @@
+--- d/evalPolicy_d.m
++++ a17/evalPolicy_a17.m
+@@ -1,4 +1,6 @@
+-function [tp, bler, cqi_err, act, info] = evalPolicy_d(ptype, policy, SINR_true, obs_SINR, env, meta, U)
++function [tp, bler, cqi_err, act, info] = evalPolicy_a17(ptype, policy, SINR_true, obs_SINR, env, meta, U)
++% A17 (section 5): copy of d/evalPolicy_d.m plus the scheme type 'mlpq_res' (neural value model,
++% restricted action set); info.mlpq_log records its decisions [obs19, ref, bits, MCS].
+ % evalPolicy_d  Amendment 15 (D_experiments_prereg.md) evaluator: the frozen evalPolicy_presub.m
+ % with two additions and nothing else changed (checked by the REPRO gate, d_gates.m):
+ %   1. ptype 'dq_res' / 'dq_full': learner L1 or L2 (policy = exported regression trees of a value
+@@ -184,6 +186,7 @@
+     % with 7 extra columns (42-48) carrying the per-candidate analytic
+     % success probability c_psucc from the simulator's true SINR -- the R1
+     % label ingredient not available to the ACK-only R1b/R1c log.
++    mlpq_log = zeros(0, 22);
+     r1b_log_width = 41; if strcmpi(ptype, 'log_explore_r6b'), r1b_log_width = 48; end
+     r1b_log_buf = zeros(T, r1b_log_width); n_r1b_log = 0;
+     r1b_deploy_buf = zeros(T, 4); n_r1b_deploy = 0;
+@@ -315,7 +318,7 @@
+         t0   = max(t-4, 1);
+         slope4 = (obs_SINR(t, :) - obs_SINR(t0, :)) / max(t - t0, 1);
+ 
+-        if isDeep || isEns || any(strcmpi(ptype, {'gbt_res', 'gbt_full', 'gbt_res_ack', 'gbt_full_ack', 'log_explore', 'log_explore_r6b', 'rule', 'rule_cal', 'dq_res', 'dq_full'}))
++        if isDeep || isEns || any(strcmpi(ptype, {'gbt_res', 'gbt_full', 'gbt_res_ack', 'gbt_full_ack', 'log_explore', 'log_explore_r6b', 'rule', 'rule_cal', 'dq_res', 'dq_full', 'mlpq_res'}))
+             s_now = stateFeat_v17(env.state_tier, ref, dRef, obs_SINR(t, :), dS, off, ...
+                                  slope4, nk, H, speeds(t, :), burstObsM(t, :), ...
+                                  delays, R_emas, ctx, featExtra_v17(env, X));
+@@ -514,6 +517,17 @@
+                     cqiAll(ii) = chosen_mcs + 1;
+                 end
+                 act(t, :) = cqiAll - ref;
++            case 'mlpq_res'
++                for ii = 1:N
++                    obs_ii = double(s_now(:, ii)');
++                    obs19 = zeros(1, 19);
++                    obs19(1:min(19, numel(obs_ii))) = obs_ii(1:min(19, numel(obs_ii)));
++                    rem_bits_ii = max(0, Q.tx_rem(ii));
++                    chosen_mcs = mlpq_best_mcs(policy, obs19, ref(ii), minC, maxC, -3:-1, rem_bits_ii, env.total_RB, env.fixed_offset);
++                    cqiAll(ii) = chosen_mcs + 1;
++                    if size(mlpq_log, 1) < 2000, mlpq_log(end+1, :) = [obs19, ref(ii), rem_bits_ii, chosen_mcs]; end %#ok<AGROW>
++                end
++                act(t, :) = cqiAll - ref;
+             case {'gbt_res_ack', 'gbt_full_ack'}
+                 for ii = 1:N
+                     obs_ii = double(s_now(:, ii)');
+@@ -884,6 +898,7 @@
+ 
+     info = struct('okU', Q.okU, 'resU', Q.resU, 'sch_log', sch_log(1:n_sch, :));
+     info.d2_fallback = d2_fallback; info.d2_ttis = d2_ttis;
++    if strcmpi(ptype, 'mlpq_res'), info.mlpq_log = mlpq_log; end
+     if any(strcmpi(ptype, {'log_explore', 'log_explore_r6b'}))
+         info.r1b_log = r1b_log_buf(1:n_r1b_log, :);
+     end
