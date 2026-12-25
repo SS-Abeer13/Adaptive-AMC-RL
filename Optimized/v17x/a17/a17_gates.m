@@ -3,14 +3,15 @@ function a17_gates(which)
 %   'objects' : A17_objects.sha256 is committed, unchanged and matches every listed file
 %   'frozen'  : the stored per-trace results reused for pairing are unchanged (their hashes)
 %   'repro'   : RF, RX1, RX2, EX seed 1 on traces 1-20 of the NR2 set identical through
-%               evalPolicy_d and the frozen evalPolicy_presub (section 7)
+%               evalPolicy_d and the frozen evalPolicy_presub, and L1-np (restricted and full), N1,
+%               N2 and AL reproduce their own validation scores exactly (section 7)
 %   'lqrepro' : stored L2-full, L1-full and combined table on traces 1-20 of the second fresh
 %               bank reproduced exactly through the A17 path (section 10)
     cfg = a17_paths();
     switch which
         case 'objects', objects_gate(cfg);
         case 'frozen', frozen_gate(cfg);
-        case 'repro', repro_gate(cfg, 20);
+        case 'repro', repro_gate(cfg, 20); score_gate(cfg);
         case 'lqrepro', lq_repro(cfg, 20);
         otherwise, error('A17:gate', 'unknown gate %s', which);
     end
@@ -28,9 +29,15 @@ function objects_gate(cfg)
         f = fullfile(cfg.repo, t{2});
         assert(exist(f, 'file') == 2 && strcmp(d_sha256(f), t{1}), 'A17:objects', 'hash mismatch: %s', t{2});
     end
-    listed = numel(L);
-    assert(numel(a17_objects(false)) == listed, 'A17:objects', 'files on disk differ in number from A17_objects.sha256');
-    fprintf('A17 objects gate PASS: %d objects\n', listed);
+    % the same list of names, not only the same number
+    listed = regexprep(cellfun(@strtrim, L(:), 'UniformOutput', false), '^[0-9a-f]{64}\s+', '');
+    disk = a17_objects(false);
+    disk = cellfun(@(f) strrep(f(numel(cfg.repo)+2:end), '\', '/'), disk(:), 'UniformOutput', false);
+    extra = setdiff(disk, listed); missing = setdiff(listed, disk);
+    assert(isempty(extra) && isempty(missing) && numel(disk) == numel(listed), 'A17:objects', ...
+        'files on disk differ from A17_objects.sha256; not listed: %s; listed but absent: %s', ...
+        strjoin(extra, ', '), strjoin(missing, ', '));
+    fprintf('A17 objects gate PASS: %d objects\n', numel(listed));
 end
 
 function frozen_gate(cfg)
@@ -65,6 +72,37 @@ function repro_gate(cfg, n)
         end
         fprintf('A17 REPRO PASS: %s seed 1 identical on traces 1-%d through evalPolicy_d and evalPolicy_presub\n', arms{a}, n);
     end
+end
+
+function score_gate(cfg)
+    % the new learners reproduce their own validation scores through the evaluator of sections 4-6b
+    [env, o] = d_env(d_config());
+    V = a17_val_traces(cfg, env, o);
+    M = a17_models(cfg);                % loads the committed tuning table
+    T = readtable(fullfile(cfg.out, 'tuning_a17.csv'), 'TextType', 'string');
+    seen = strings(0);
+    for i = 1:height(T)
+        L = char(T.learner(i)); act = char(T.actions(i)); k = T.draw(i);
+        switch L
+            case 'L1np', v = a17_val_score(cfg, ['dq_' act], M.L1np.(act){k}, env, o, V, @evalPolicy_d);
+            case {'N1', 'N2'}, v = a17_val_score(cfg, 'mlpq_res', M.(L){k}, env, o, V, @evalPolicy_a17);
+            otherwise, error('A17:repro', 'unknown learner %s in the tuning table', L);
+        end
+        assert(v == T.draw_ontime(i), 'A17:repro', '%s %s draw %d: %.17g vs stored %.17g', L, act, k, v, T.draw_ontime(i));
+        seen(end+1) = sprintf('%s-%s-%d', L, act, k); %#ok<AGROW>
+    end
+    want = strings(0);
+    for c = {'L1np-res', 'L1np-full', 'N1-res', 'N2-res'}
+        for k = cfg.draws, want(end+1) = sprintf('%s-%d', c{1}, k); end %#ok<AGROW>
+    end
+    assert(isequal(sort(seen), sort(want)), 'A17:repro', 'the tuning table does not hold one row per learner, action set and draw');
+    for k = cfg.draws
+        S = load(fullfile(cfg.out, 'ckpt', 'al', sprintf('train_%d.mat', k)));
+        stored = S.out.valc(S.out.steps == S.out.step);
+        v = a17_val_score(cfg, 'a2c_v17', S.out.a2c, env, o, V, @evalPolicy_d);
+        assert(isscalar(stored) && v == stored, 'A17:repro', 'AL draw %d: %.17g vs stored %.17g', k, v, stored);
+    end
+    fprintf('A17 REPRO PASS: L1-np (restricted, full), N1, N2 and AL reproduce their validation scores exactly\n');
 end
 
 function lq_repro(cfg, n)

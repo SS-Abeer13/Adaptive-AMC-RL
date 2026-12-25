@@ -18,7 +18,8 @@ function a17_pass(tag, bank, schemes, o, env, meta_id)
     p1 = fullfile(cfg.out, ['pertrace_' tag '.csv']); p2 = fullfile(cfg.out, ['side_' tag '.csv']);
     f1 = fopen(p1, 'w'); fprintf(f1, 'trace_set,scheme,seed,trace,value\n');
     f2 = fopen(p2, 'w'); fprintf(f2, 'trace_set,scheme,seed,trace,goodput,bler1,jain,worst\n');
-    set_id = upper(tag); if strcmp(tag, 'ctrl'), set_id = 'D'; end   % ctrl = Amendment 15's set 'D'
+    set_id = upper(tag); if any(strcmp(tag, {'ctrl', 'best_ctrl'})), set_id = 'D'; end   % ctrl = Amendment 15's set 'D'
+    if strcmp(tag, 'best_lqm'), set_id = 'LQM'; end                % section 7a, main bank
     for j = 1:cfg.bank.n
         L = load(fullfile(bdir, sprintf('trace_%03d.mat', j)));
         assert(numel(L.R) == numel(schemes), 'A17:pass', 'trace %d holds %d schemes, expected %d', j, numel(L.R), numel(schemes));

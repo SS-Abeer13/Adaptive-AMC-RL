@@ -1,7 +1,7 @@
 function rx_train(arm, seeds)
 % rx_train  Amendment 17 section 6: residual A2C without its prior, corrected trainer.
 %   arm 'rx1' (3,000 episodes) or 'rx2' (6,000); seeds default 1:10.
-    cfg = a17_paths(); a17_require_freeze(cfg); rs_check_trainer(rs_config());
+    cfg = a17_paths(); a17_require_freeze(cfg); a17_check_trainer(cfg);
     if nargin < 2, seeds = cfg.seeds; end
     switch arm
         case 'rx1', n_ep = cfg.ep;

@@ -22,7 +22,7 @@ function out = rf_train(mode, seeds)
             check_gate(cfg, out);
         case 'fix'
             if nargin < 2, seeds = cfg.seeds; end
-            rs_check_trainer(rs_config());
+            a17_check_trainer(cfg);
             assert(exist(gate, 'file') == 2, 'A17:gate', 'run rf_train(''repro'') first');
             G = load(gate); check_gate(cfg, G.out);
             for s = seeds

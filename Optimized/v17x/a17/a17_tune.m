@@ -5,14 +5,15 @@ function a17_tune(learners)
 % smaller K, then larger weight decay, then larger learning rate.
 %   learners : cell array out of {'L1np', 'N1', 'N2'} (default all)
 % Writes Dataset/a17/tuning_a17_all.csv and tuning_a17.csv (one row per learner, action set, draw),
-% which must be committed before evaluation.
+% which must be committed before evaluation. draw_ontime is the selected model's own validation
+% score (full precision); a17_gates('repro') must reproduce it exactly.
     cfg = a17_paths(); a17_require_freeze(cfg); a17_assert_seeds(cfg);
     if nargin < 1, learners = {'L1np', 'N1', 'N2'}; end
     dcfg = d_config(); [env, o] = d_env(dcfg);
     V = a17_val_traces(cfg, env, o);
     mdir = fullfile(cfg.out, 'tuning_models'); if ~exist(mdir, 'dir'), mkdir(mdir); end
     lrs = [1e-3 3e-4]; wds = [1e-4 1e-3]; Ks = [5 10 20];
-    all_rows = struct('learner', {}, 'actions', {}, 'setting', {}, 'key', {}, 'score', {}, 'tags', {});
+    all_rows = struct('learner', {}, 'actions', {}, 'setting', {}, 'key', {}, 'score', {}, 'sc', {}, 'tags', {});
     for L = learners
         L1 = L{1};
         switch L1
@@ -62,7 +63,7 @@ function a17_tune(learners)
     fa = fopen(fullfile(cfg.out, 'tuning_a17_all.csv'), 'w'); fprintf(fa, 'learner,actions,setting,mean_ontime_pct\n');
     for r = all_rows, fprintf(fa, '%s,%s,%s,%.6f\n', r.learner, r.actions, r.setting, r.score); end
     fclose(fa);
-    fs = fopen(fullfile(cfg.out, 'tuning_a17.csv'), 'w'); fprintf(fs, 'learner,actions,draw,setting,tag,mean_ontime_pct\n');
+    fs = fopen(fullfile(cfg.out, 'tuning_a17.csv'), 'w'); fprintf(fs, 'learner,actions,draw,setting,tag,mean_ontime_pct,draw_ontime\n');
     G = unique(strcat({all_rows.learner}, '|', {all_rows.actions}), 'stable');
     for g = 1:numel(G)
         idx = find(strcmp(strcat({all_rows.learner}, '|', {all_rows.actions}), G{g}));
@@ -71,7 +72,7 @@ function a17_tune(learners)
         [~, order] = sortrows(vertcat(all_rows(ok).key));
         r = all_rows(ok(order(1)));
         for k = cfg.draws
-            fprintf(fs, '%s,%s,%d,%s,%s,%.6f\n', r.learner, r.actions, k, r.setting, r.tags{k}, r.score);
+            fprintf(fs, '%s,%s,%d,%s,%s,%.6f,%.17g\n', r.learner, r.actions, k, r.setting, r.tags{k}, r.score, r.sc(k));
         end
     end
     fclose(fs);
@@ -84,6 +85,6 @@ function fit_once(f, cmd)
 end
 
 function r = row(learner, actions, setting, key, sc, tags)
-    r = struct('learner', learner, 'actions', actions, 'setting', setting, 'key', key, 'score', 100 * mean(sc), 'tags', []);
+    r = struct('learner', learner, 'actions', actions, 'setting', setting, 'key', key, 'score', 100 * mean(sc), 'sc', sc, 'tags', []);
     r.tags = tags;
 end

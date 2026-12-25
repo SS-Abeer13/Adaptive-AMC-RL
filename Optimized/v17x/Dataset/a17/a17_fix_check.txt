@@ -1,0 +1,7 @@
+A17 FIX CHECK (section 3; R6a seed 1, actions -2:4; traces 60001-60100)
+fixed_rule_affected_ttis=0 (of 15241)
+share_diff_rsched=0.0030 (45/15241)
+share_retx_p_not_1=0.0362 (46/1270)
+mean_delta_Remas=0.0007
+p99_delta_Remas=0.0104
+share_pf_user_change=0.0003 (5/15241)

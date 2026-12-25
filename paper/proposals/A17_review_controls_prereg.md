@@ -1,6 +1,6 @@
 # Amendment 17: confirmation of the log-trained learner (LQ), and controls (RF, PA, NQ, RX, EX, EXF, AL)
 
-Status: **DRAFT r3** (25 Dec 2026), for the author's approval. r3 adds LQ (§6d) and EXF (§6c), and moves later log entries to `A17_DEVIATIONS.md`. r2 added EX and AL, moved the neural learners to PyTorch, named the evaluator copy they need, and gave the new schemes their own decision-draw range.
+Status: **DRAFT r5** (25 Dec 2026), for the author's approval. r5 corrects the description of the RL network that is evaluated (§2a) and adds a descriptive check with the validation-best network (§7a), before any training, tuning or evaluation. r4 recorded what the prep phase found, before any training, tuning or evaluation: the warm-up trace numbers (§6d), the rule for EX-S1 and RX-S1 (§8), the finished combined tables (§6d) and three disclosures (§12). No comparison, test count or wording row changed. r3 added LQ (§6d) and EXF (§6c), and moved later log entries to `A17_DEVIATIONS.md`. r2 added EX and AL, moved the neural learners to PyTorch, named the evaluator copy they need, and gave the new schemes their own decision-draw range.
 
 Before any training, tuning or evaluation of this stage, this amendment is to be:
 1. frozen, by hashing it in `FREEZE.sha256` together with the code it names;
@@ -71,12 +71,18 @@ Nothing frozen is retrained, refitted, re-tuned or reinterpreted.
 
 Every new object's SHA-256 is written to `A17_objects.sha256` when it is created and committed **before** the evaluation runs.
 
+## 2a. Which RL network is evaluated
+
+The trainers return two networks: the **last** one, after the final episode, and the **validation-best** one, with the best on-time ratio on validation traces 80001–80010 (tested every 50 episodes). Every stored RL result (NR2, NR2-fix, R6a, NR-G10) evaluates the last network. All RL arms of this amendment do the same, so all verdicts use the last network.
+
+**Correction.** Earlier amendments, including Amendment 15 §4 and Amendment 16 §3, name validation traces 80001–80010 as the traces of the RL trainer's "checkpoint selection". The selection was computed and stored, but it was not used for the evaluated network. No stored result changes. §7a tests whether it matters.
+
 ## 3. RF: RL-full retrained with the corrected trainer
 
 - **Trainer:** `rs/DeepA2C_Shared_v17_rsfix.m` (Amendment 16), unchanged; its diff is asserted at stage start.
-- **Recipe:** R6a's, rebuilt exactly as `stage_r6_fullaction.m` builds it: full actions −4…+2, seeds 1–10, the same training-trace and episode seeds, 3,000 episodes, and the same checkpoint selection on validation traces 80001–80010.
+- **Recipe:** R6a's, rebuilt exactly as `stage_r6_fullaction.m` builds it: full actions −4…+2, seeds 1–10, the same training-trace and episode seeds, 3,000 episodes, and the same validation runs on traces 80001–80010. The last network is evaluated (§2a).
 - **Reproducibility gate (run first; hard stop):** R6a seed 1 is trained once more with the **unchanged** frozen trainer through `a17/rf_train.m`. Its final weights must equal the stored R6a seed 1 **bit for bit**. If the gate fails, RF stops before R6a-fix is trained.
-- **Fix check:** as in Amendment 16 §3, 0 affected TTIs on calibration traces 60001–60100.
+- **Fix check:** the check of Amendment 16 §3, repeated with the stored R6a seed 1 and its seven actions: 0 affected TTIs on calibration traces 60001–60100. It runs in the prep phase.
 
 ## 4. PA: the one-step value learner without the payload input
 
@@ -107,13 +113,13 @@ Every new object's SHA-256 is written to `A17_objects.sha256` when it is created
   - the initial logit bias on δ = 0, from 3 to 0;
   - the deviation penalty, from 0.02 to 0.
 - **RX1:** 3,000 episodes, as NR2-fix.
-- **RX2:** 6,000 episodes. The same training-trace seeds are extended by the trainer's own rule, and checkpoint selection is unchanged. The trainer anneals the entropy weight over the whole run, so in RX2 it falls half as fast. RX2 therefore tests a longer schedule, not only more episodes.
+- **RX2:** 6,000 episodes. The same training-trace seeds are extended by the trainer's own rule, and the last network is evaluated (§2a). The trainer anneals the entropy weight over the whole run, so in RX2 it falls half as fast. RX2 therefore tests a longer schedule, not only more episodes.
 - **Seeds:** 1–10 for each.
 - **Learning curves:** the trainer already stores the validation curve (`valc`, every 50 episodes). The curves of NR2, NR2-fix, RF, RX1, RX2 and EX go into the supplement.
 
 ## 6a. EX: online RL with the logs' exploration rate
 
-- **Recipe:** NR2-fix's, unchanged (prior, penalty, 3,000 episodes, seeds 1–10, checkpoint selection), except for how actions are drawn in training.
+- **Recipe:** NR2-fix's, unchanged (prior, penalty, 3,000 episodes, seeds 1–10, last network evaluated), except for how actions are drawn in training.
 - **Behaviour policy:** μ = (1 − ε) π + ε / 3 over δ ∈ {−1, 0, +1}, with ε = 0.5 throughout. The logs also explore in half of their decisions.
 - **Update:** training stays on-policy. The policy-gradient term uses log μ(a), differentiated through π; the critic learns the value of μ. The entropy term stays on π. Validation and evaluation use argmax π.
 - **Trainer:** `a17/DeepA2C_Shared_v17_rsfix_eps.m`, a copy of the Amendment 16 trainer. It changes only the action draw, in both the serial and the parallel path, and the log-probability in `a2c_grads_v17`. With ε = 0 it must take the original code path and give bit-identical weights to the Amendment 16 trainer over 20 episodes.
@@ -146,9 +152,9 @@ RF's recipe (§3) with the trainer and the ε = 0.5 rule of §6a, over RL-full's
 
 All are asserted disjoint from every earlier range before any trace is made.
 
-**Operating points.** LQ-G2 and LQ-G3 are fitted on the stored exploration logs `d1_log_g2_k` and `d1_log_g3_k` (k = 1…4), with the main scenario's settings and each point's own base offset. The combined table of each point is the frozen one of stage G10. If the prep phase finds no finished combined table for a point, the re-calibrated Context table of that point takes its place, and this is written here before the freeze.
+**Operating points.** LQ-G2 and LQ-G3 are fitted on the stored exploration logs `d1_log_g2_k` and `d1_log_g3_k` (k = 1…4), with the main scenario's settings and each point's own base offset. The combined table of each point is the frozen one of stage G10. The prep phase found finished combined tables for both points (all four search starts), so these are used.
 
-**Warm-up check (LQ-W).** The main bank is evaluated again with `olla_warm_ttis = 200`, the protocol of stage W1, for LQ, OLLA and re-tuned OLLA.
+**Warm-up check (LQ-W).** The main bank is evaluated again with `olla_warm_ttis = 200`, the protocol of stage W1, for LQ, OLLA and re-tuned OLLA. The evaluator seeds its warm-up segment with `rng(100000 + 7·200 + 1000·id)`, where `id` is the trace number. The bank's own numbers would exceed the 2³² seed limit, so this pass uses `id = 9600 + j` (seeds 9,702,400 to 10,201,400, asserted disjoint from every other range). Traces, CRN and decision draws are those of the main bank.
 
 **Descriptive results (no test, no verdict):**
 - **Side effects:** goodput, first-transmission block-error rate, Jain index and the on-time ratio of the worst user, for every scheme on the main bank.
@@ -163,6 +169,16 @@ All are asserted disjoint from every earlier range before any trace is made.
   - **Disclosure:** this bank already carries the D and RS verdicts. No choice of this amendment uses it: tuning and selection use validation traces 80001–80010 only. The stored per-trace results of the frozen schemes on this bank are reused for pairing and are checked by hash.
 - **REPRO gate:** RF, RX1, RX2 and EX seed 1 on traces 1–20 of the NR2 set must give identical results through `evalPolicy_d.m` and the frozen `evalPolicy_presub.m`. The new learners must reproduce their own validation scores when evaluated through the evaluator that §4–§6b assign to them.
 - **No peeking:** no per-trace result of a new scheme is opened before all new schemes are evaluated and their result files hashed.
+
+## 7a. Validation-best RL networks (descriptive, no test, no verdict)
+
+The learners are tuned on validation traces, and AL keeps its validation-best checkpoint. RL's last network has no such selection. This check gives RL the same help.
+
+- **Main bank:** the validation-best networks of RF and EXF, seeds 1–10.
+- **Second fresh bank:** the validation-best networks of NR2-fix (stored), RF, EX, RX1 and RX2, seeds 1–10.
+- **Draws:** the slot of the matching last network; for NR2-fix, slots 71–80 of the new range. Results go to separate files, which `a17_stats.py` does not read.
+- **Reported:** for each arm, the mean on-time ratio of the last and of the validation-best networks, beside the four learner draws it is compared with in §8.
+- **Binding on the text:** if the validation-best mean of an arm reaches or passes the mean of any learner draw that beat its last network, the abstract and the conclusion say so. If this happens for RF or EXF against LQ, the learner is not called the winner over online RL. If it happens for NR2-fix against AL, or for EX, RX1 or RX2 against L0, the cause of the gap stays open.
 
 ## 8. Comparisons and decision rules
 
@@ -193,6 +209,8 @@ The **equivalence rule of Amendment 15 §6** applies to learner-vs-learner compa
 | **AL-H** | AL draws 1–4 vs NR2-fix, restricted | symmetric | 4 | **primary** |
 | AL-S1 | AL vs L0, draw by draw, restricted | equivalence | 4 | secondary |
 | RX-S1 | RX1 vs NR2-fix; RX2 vs NR2-fix (difference of seed means, hierarchical bootstrap over seeds and traces in both arms) | as stated | 2 | secondary |
+
+**Rule for EX-S1 and RX-S1.** The statistic is the difference of the two seed means, in pp of on-time ratio. The p-value is a two-sided Wilcoxon test on the per-trace seed means, Holm-adjusted within the family. The interval is a 95 % bootstrap with 10,000 replicates: seeds are drawn independently in the two arms, traces are shared. **higher** if p < 0.05 and the interval lies above zero, **lower** if p < 0.05 and it lies below zero, otherwise **no difference**.
 
 **Verdict labels:**
 - **LQ-H1, LQ-H2:** **confirmed** if every draw beats every comparator. **partly confirmed** if no comparison is a loss and, for at least one comparator, every draw wins. **not confirmed** otherwise. The comparators that failed are always named.
@@ -279,6 +297,9 @@ If RF-H, EX-H or RX-H is not **holds**, or NQ-H is not **learner wins**:
 - LQ sees the exploration logs; the rules and OLLA do not. The cost of logging is reported.
 - The controls answer a review of the manuscript, after the D and RS results were known.
 - For the controls, the evaluation bank is reused (§7). This is so that the frozen schemes need not be re-run.
-- AL sees one frame of features and online RL sees three. This handicaps AL, so an AL win is conservative on this point.
+- AL sees one frame of features and online RL sees three. This handicaps AL, so an AL win is conservative on this point. AL also keeps its validation-best checkpoint, and online RL does not. This favours AL; §7a reports the size of the effect for RL.
 - AL and the learners share logs from one behaviour policy (the Fixed rule with 50 % exploration). Logs from another policy could give another answer.
 - EX matches the logs' exploration rate, not their state distribution.
+- **Exploration on transmitted decisions (EX, EXF).** Actions are drawn from μ for every user, and the draws match μ. The proportional-fair scheduler ranks users by the rate of the drawn action, so it serves users with higher drawn offsets more often. Among transmitted decisions, higher offsets are therefore over-represented relative to μ. The logs do not have this tilt: their scheduler ranks users by the Fixed −2 rule, before the exploring draw. The exploration rate matches the logs per draw, not per transmitted decision.
+- **Behaviour policy at G3.** The stored G3 logs were scheduled, and their non-exploring half was sent, with offset −2. The Fixed rule of that point is −3. The logs hold the offsets that were sent, so the fitted model reads them correctly. LQ-G3 is trained on logs of a rule that is not that point's calibrated one.
+- **Data of the comparators.** At each point LQ is fitted on that point's logs, and the rules are calibrated on that point's calibration traces. No scheme is transferred between points.
