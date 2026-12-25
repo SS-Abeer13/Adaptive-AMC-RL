@@ -45,7 +45,8 @@ Fixed & \NMonePctFixed & \NMonePrimFixedMar & [\NMonePrimFixedLo, \NMonePrimFixe
 FixedPU (class oracle) & \NMonePctFPU & \NMonePrimFPUMar & [\NMonePrimFPULo, \NMonePrimFPUHi] & \NMonePrimFPUHolm & \NMonePrimFPUBeats\\
 Context table & \NMonePctCtx & \NMonePrimCtxMar & [\NMonePrimCtxLo, \NMonePrimCtxHi] & \NMonePrimCtxHolm & \NMonePrimCtxBeats\\
 \bottomrule
-\end{tabular}
+\end{tabular}\\[2pt]
+\parbox{\textwidth}{\scriptsize In this round the target search chose the default target (\NCfgOllaTarget), so OLLA (tuned target) equals OLLA; the re-calibration chose \NGsixOllaTgt{} (Table~\ref{tab:g6}). The bandits are UCB calibrators trained on a goodput reward, not on on-time delivery; here both chose the same offsets, so their rows coincide.}
 \end{table*}
 
 \begin{table*}[t]
@@ -85,7 +86,8 @@ Comparator & Margin (\%) & \NLevTrace\,\% CI & Holm $p$ & Beats\\
 \midrule
 \inputtab{gen/tab_m3.tex}
 \bottomrule
-\end{tabular}
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize Here the policy learned to leave its FixedPU base unchanged (Section~\ref{sec:nohelp}), so its margin over FixedPU is zero.}
 \end{table}
 
 \begin{table}[h]
@@ -102,7 +104,7 @@ Comparator & Margin (\%) & \NLevTrace\,\% CI & Holm $p$ & Beats\\
 \end{table}
 
 \section{Calibration of the rules}\label{app:g6}
-\emph{Original rules.} The rules of the main round were calibrated on \NCfgCalib--\NCfgCalibCtx{} traces. A code review found two weaknesses. The Context table came from a coordinate ascent that did not examine all \NCalCtxTables{} candidate tables, and the per-class FixedPU table was assembled from per-class optima without being evaluated as a whole.
+\emph{Original rules.} The rules of the main round were calibrated on \NCfgCalib{} traces (the Context table on \NCfgCalibCtx). A code review found two weaknesses. The Context table came from a coordinate ascent that did not examine all \NCalCtxTables{} candidate tables, and the per-class FixedPU table was assembled from per-class optima without being evaluated as a whole.
 
 \emph{Re-calibration.} All rules were searched again on \NGsixCalTraces{} fresh calibration traces (seeds \NGsixCalSeedLo--\NGsixCalSeedHi), disjoint from the evaluation traces. Fixed (9 candidates), the Context table (all \NCalCtxTables{} tables) and the tuned-target OLLA (30 settings) were searched exhaustively. Fixed selects \NGsixFixedOff{} CQI steps; the Context table selects \NGsixCtxDOffs{} for its three slack bins; the re-tuned OLLA uses target \NGsixOllaTgt{} with a \NGsixOllaStep~dB step. FixedPU uses a separable grid followed by joint refinement.
 
@@ -144,6 +146,8 @@ No. & Feature\\
 \end{tabular}\\[2pt]
 \parbox{\columnwidth}{\scriptsize Each feature is scaled to a range of about one. No true SINR, speed, burst state or feedback delay is included.}
 \end{table}
+
+\emph{Supervised learner.} A scikit-learn \texttt{HistGradientBoostingClassifier} with \lit{300} trees, learning rate \lit{0.05}, at most \lit{31} leaves per tree and at least \lit{40} samples per leaf; other settings are the library defaults, with a fixed random state. These settings were not tuned. Its inputs are the \lit{19} features and the candidate MCS. Each training draw is fitted on its own $\varepsilon$-greedy log of calibration traces.
 
 \emph{Useful bits.} For a candidate MCS $m$, the supervised learner scores $\hat p(\mathrm{ACK}\mid x,m)\cdot\min\{\mathrm{TBS}(m,N_\mathrm{RB}),\,B\}$, where $N_\mathrm{RB}$ is the whole band, which the scheduler gives to one user per TTI, and $B$ is the number of bits left in the user's head-of-line packet. Candidates that map to the same MCS are merged, and ties go to the lower MCS. The transmitter credits the same $\min\{\mathrm{TBS},B\}$ bits on success.
 
