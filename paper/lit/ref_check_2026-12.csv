@@ -1,0 +1,294 @@
+key,source URL,field,value in refs.bib,value in the source,status
+nakamura2002olla,https://doi.org/10.1109/wpmc.2002.1088198,authors,M. Nakamura and Y. Awad and S. Vadgama,M. Nakamura; Y. Awad; S. Vadgama,match
+nakamura2002olla,https://doi.org/10.1109/wpmc.2002.1088198,title,Adaptive control of link adaptation for high speed downlink packet access ({HSDPA}) in {W-CDMA},Adaptive control of link adaptation for high speed downlink packet access (HSDPA) in W-CDMA,match
+nakamura2002olla,https://doi.org/10.1109/wpmc.2002.1088198,venue,The 5th International Symposium on Wireless Personal Multimedia Communications,The 5th International Symposium on Wireless Personal Multimedia Communications,match
+nakamura2002olla,https://doi.org/10.1109/wpmc.2002.1088198,year,2002,,confirmed by DOI string only: Crossref gives no date
+nakamura2002olla,https://doi.org/10.1109/wpmc.2002.1088198,volume,2,2,match
+nakamura2002olla,https://doi.org/10.1109/wpmc.2002.1088198,pages,382--386,382-386,match
+nakamura2002olla,https://doi.org/10.1109/wpmc.2002.1088198,doi,10.1109/wpmc.2002.1088198,10.1109/wpmc.2002.1088198,match
+saxena2022tuningfree,https://doi.org/10.1109/twc.2021.3098972,authors,Vidit Saxena and Hugo Tullberg and Joakim Jalden,Vidit Saxena; Hugo Tullberg; Joakim Jalden,match
+saxena2022tuningfree,https://doi.org/10.1109/twc.2021.3098972,title,Reinforcement Learning for Efficient and Tuning-Free Link Adaptation,Reinforcement Learning for Efficient and Tuning-Free Link Adaptation,match
+saxena2022tuningfree,https://doi.org/10.1109/twc.2021.3098972,venue,IEEE Transactions on Wireless Communications,IEEE Transactions on Wireless Communications,match
+saxena2022tuningfree,https://doi.org/10.1109/twc.2021.3098972,year,2022,2022,match
+saxena2022tuningfree,https://doi.org/10.1109/twc.2021.3098972,volume,21,21,match
+saxena2022tuningfree,https://doi.org/10.1109/twc.2021.3098972,number,2,2,match
+saxena2022tuningfree,https://doi.org/10.1109/twc.2021.3098972,pages,768--780,768-780,match
+saxena2022tuningfree,https://doi.org/10.1109/twc.2021.3098972,doi,10.1109/twc.2021.3098972,10.1109/twc.2021.3098972,match
+ye2023drlla,https://doi.org/10.1109/tvt.2023.3236791,authors,Xiaowen Ye and Yiding Yu and Liqun Fu,Xiaowen Ye; Yiding Yu; Liqun Fu,match
+ye2023drlla,https://doi.org/10.1109/tvt.2023.3236791,title,Deep Reinforcement Learning Based Link Adaptation Technique for {LTE/NR} Systems,Deep Reinforcement Learning Based Link Adaptation Technique for LTE/NR Systems,match
+ye2023drlla,https://doi.org/10.1109/tvt.2023.3236791,venue,IEEE Transactions on Vehicular Technology,IEEE Transactions on Vehicular Technology,match
+ye2023drlla,https://doi.org/10.1109/tvt.2023.3236791,year,2023,2023,match
+ye2023drlla,https://doi.org/10.1109/tvt.2023.3236791,volume,72,72,match
+ye2023drlla,https://doi.org/10.1109/tvt.2023.3236791,number,6,6,match
+ye2023drlla,https://doi.org/10.1109/tvt.2023.3236791,pages,7364--7379,7364-7379,match
+ye2023drlla,https://doi.org/10.1109/tvt.2023.3236791,doi,10.1109/tvt.2023.3236791,10.1109/tvt.2023.3236791,match
+you2026sim2real,https://arxiv.org/abs/2603.00689,authors,Lizhao You and Nanqing Zhou and Guanglong Pang and Jiajie Huang and Yulin Shao and Liqun Fu,Nanqing Zhou; Mingyuan Chen; Lizhao You; Guanglong Pang; Jiajie Huang; Yulin Shao; Liqun Fu,doubtful: refs.bib matches arXiv v1; v2 (2026-12-11) has a new author list
+you2026sim2real,https://arxiv.org/abs/2603.00689,title,From Simulation to Reality: Practical Deep Reinforcement Learning-based Link Adaptation for Cellular Networks,Online Deep Reinforcement Learning for Cellular Link Adaptation Under Scheduling Deadlines and Delayed Feedback,doubtful: refs.bib matches arXiv v1; v2 retitled
+you2026sim2real,https://arxiv.org/abs/2603.00689,venue,arXiv:2603.00689,arXiv:2603.00689,match
+you2026sim2real,https://arxiv.org/abs/2603.00689,year,2026,2026,match
+wang2026lolla,https://doi.org/10.1109/tmc.2026.3740957,authors,Rui Wang and Linchao Zhang and Qiang Liu and Kun Yang,Rui Wang; Linchao Zhang; Qiang Liu; Kun Yang,match
+wang2026lolla,https://doi.org/10.1109/tmc.2026.3740957,title,{LOLLA}: Deep Reinforcement Learning for Closed-Loop Link Adaptation Towards a GPU-Accelerated {AI-RAN},LOLLA: Deep Reinforcement Learning for Closed-Loop Link Adaptation Toward a GPU-Accelerated AI-RAN,fixed: publisher title says Toward; GPU braced to keep capitals
+wang2026lolla,https://doi.org/10.1109/tmc.2026.3740957,venue,IEEE Transactions on Mobile Computing,IEEE Transactions on Mobile Computing,match
+wang2026lolla,https://doi.org/10.1109/tmc.2026.3740957,year,2026,2027,fixed: issue 26(1) now assigned
+wang2026lolla,https://doi.org/10.1109/tmc.2026.3740957,volume,,26,fixed
+wang2026lolla,https://doi.org/10.1109/tmc.2026.3740957,number,,1,fixed
+wang2026lolla,https://doi.org/10.1109/tmc.2026.3740957,pages,1--18,1332-1349,fixed
+wang2026lolla,https://doi.org/10.1109/tmc.2026.3740957,doi,10.1109/tmc.2026.3740957,10.1109/tmc.2026.3740957,match
+wang2026lolla,https://doi.org/10.1109/tmc.2026.3740957,note,Early access,(assigned to an issue),fixed: Early access removed
+kela2022delayolla,https://doi.org/10.1109/eucnc/6gsummit54941.2022.9815746,authors,Petteri Kela and Thomas Hohne and Teemu Veijalainen and Hussein Abdulrahman,Petteri Kela; Thomas Hohne; Teemu Veijalainen; Hussein Abdulrahman,match
+kela2022delayolla,https://doi.org/10.1109/eucnc/6gsummit54941.2022.9815746,title,Reinforcement Learning for Delay Sensitive Uplink Outer-Loop Link Adaptation,Reinforcement Learning for Delay Sensitive Uplink Outer-Loop Link Adaptation,match
+kela2022delayolla,https://doi.org/10.1109/eucnc/6gsummit54941.2022.9815746,venue,2022 Joint European Conference on Networks and Communications \& 6G Summit (EuCNC/6G Summit),2022 Joint European Conference on Networks and Communications &amp; 6G Summit (EuCNC/6G Summit),match
+kela2022delayolla,https://doi.org/10.1109/eucnc/6gsummit54941.2022.9815746,year,2022,2022,match
+kela2022delayolla,https://doi.org/10.1109/eucnc/6gsummit54941.2022.9815746,pages,59--64,59-64,match
+kela2022delayolla,https://doi.org/10.1109/eucnc/6gsummit54941.2022.9815746,doi,10.1109/eucnc/6gsummit54941.2022.9815746,10.1109/eucnc/6gsummit54941.2022.9815746,match
+demirel2025genrl,https://arxiv.org/abs/2507.06602,authors,Burak Demirel and Yu Wang and Cristian Tatino and Pablo Soldati,Burak Demirel; Yu Wang; Cristian Tatino; Pablo Soldati,match
+demirel2025genrl,https://arxiv.org/abs/2507.06602,title,Generalization in Reinforcement Learning for Radio Access Networks,Generalization in Reinforcement Learning for Radio Access Networks,match
+demirel2025genrl,https://arxiv.org/abs/2507.06602,venue,arXiv:2507.06602,arXiv:2507.06602,match
+demirel2025genrl,https://arxiv.org/abs/2507.06602,year,2025,2025,match
+pedersen2007fdps,https://doi.org/10.1109/vetecf.2007.378,authors,Klaus I. Pedersen and Guillaume Monghal and Istvan Z. Kovacs and Troels E. Kolding and Akhilesh Pokhariyal and Frank Frederiksen and Preben Mogensen,Klaus I. Pedersen; Guillaume Monghal; Istvan Z. Kovacs; Troels E. Kolding; Akhilesh Pokhariyal; Frank Frederiksen; Preben Mogensen,match
+pedersen2007fdps,https://doi.org/10.1109/vetecf.2007.378,title,Frequency Domain Scheduling for {OFDMA} with Limited and Noisy Channel Feedback,Frequency Domain Scheduling for OFDMA with Limited and Noisy Channel Feedback,match
+pedersen2007fdps,https://doi.org/10.1109/vetecf.2007.378,venue,2007 IEEE 66th Vehicular Technology Conference,2007 IEEE 66th Vehicular Technology Conference,match
+pedersen2007fdps,https://doi.org/10.1109/vetecf.2007.378,year,2007,2007,match
+pedersen2007fdps,https://doi.org/10.1109/vetecf.2007.378,pages,1792--1796,1792-1796,match
+pedersen2007fdps,https://doi.org/10.1109/vetecf.2007.378,doi,10.1109/vetecf.2007.378,10.1109/vetecf.2007.378,match
+park2015targetbler,https://doi.org/10.1109/glocom.2015.7417770,authors,Sungwoo Park and Robert C. Daniels and Robert W. Heath,Sungwoo Park; Robert C. Daniels; Robert W. Heath,match
+park2015targetbler,https://doi.org/10.1109/glocom.2015.7417770,title,Optimizing the Target Error Rate for Link Adaptation,Optimizing the Target Error Rate for Link Adaptation,match
+park2015targetbler,https://doi.org/10.1109/glocom.2015.7417770,venue,2015 IEEE Global Communications Conference (GLOBECOM),2015 IEEE Global Communications Conference (GLOBECOM),match
+park2015targetbler,https://doi.org/10.1109/glocom.2015.7417770,year,2015,2015,match
+park2015targetbler,https://doi.org/10.1109/glocom.2015.7417770,pages,1--6,1-6,match
+park2015targetbler,https://doi.org/10.1109/glocom.2015.7417770,doi,10.1109/glocom.2015.7417770,10.1109/glocom.2015.7417770,match
+blanquez2016eolla,https://doi.org/10.1186/s13638-016-0518-3,authors,Francisco Blanquez-Casado and Gerardo Gomez and Maria del Carmen Aguayo-Torres and Jose Tomas Entrambasaguas,Francisco Blanquez-Casado; Gerardo Gomez; Maria del Carmen Aguayo-Torres; Jose Tomas Entrambasaguas,match
+blanquez2016eolla,https://doi.org/10.1186/s13638-016-0518-3,title,{eOLLA}: an enhanced outer loop link adaptation for cellular networks,eOLLA: an enhanced outer loop link adaptation for cellular networks,match
+blanquez2016eolla,https://doi.org/10.1186/s13638-016-0518-3,venue,EURASIP Journal on Wireless Communications and Networking,EURASIP Journal on Wireless Communications and Networking,match
+blanquez2016eolla,https://doi.org/10.1186/s13638-016-0518-3,year,2016,2016,match
+blanquez2016eolla,https://doi.org/10.1186/s13638-016-0518-3,volume,2016,2016,match
+blanquez2016eolla,https://doi.org/10.1186/s13638-016-0518-3,number,1,1,match
+blanquez2016eolla,https://doi.org/10.1186/s13638-016-0518-3,doi,10.1186/s13638-016-0518-3,10.1186/s13638-016-0518-3,match
+blanquez2016eolla,https://doi.org/10.1186/s13638-016-0518-3,eid,,20,fixed: article number added
+sarret2015dolla,https://api.openalex.org/works (secondary index),authors,M. G. Sarret and D. Catania and F. Frederiksen and A. F. Cattoni and G. Berardinelli and P. Mogensen,Marta Gatnau Sarret; Davide Catania; Frank Frederiksen; Andrea Fabio Cattoni; Gilberto Berardinelli; Preben Elgaard Mogensen,match
+sarret2015dolla,https://api.openalex.org/works (secondary index),title,Dynamic Outer Loop Link Adaptation for the {5G} Centimeter-Wave Concept,Dynamic Outer Loop Link Adaptation for the 5G Centimeter-Wave Concept,match
+sarret2015dolla,https://api.openalex.org/works (secondary index),venue,Proc. 21st European Wireless Conference,,not re-verified: publisher page behind a bot check; repo record says opened 2026-11-04
+sarret2015dolla,https://api.openalex.org/works (secondary index),year,2015,2015,match
+sarret2015dolla,https://api.openalex.org/works (secondary index),pages,,1-6,not added: secondary source only
+ohseki2016fastolla,https://doi.org/10.1109/rws.2016.7444346,authors,Takeo Ohseki and Yasuhiro Suegara,Takeo Ohseki; Yasuhiro Suegara,match
+ohseki2016fastolla,https://doi.org/10.1109/rws.2016.7444346,title,Fast outer-loop link adaptation scheme realizing low-latency transmission in {LTE-Advanced} and future wireless networks,Fast outer-loop link adaptation scheme realizing low-latency transmission in LTE-Advanced and future wireless networks,match
+ohseki2016fastolla,https://doi.org/10.1109/rws.2016.7444346,venue,2016 IEEE Radio and Wireless Symposium (RWS),2016 IEEE Radio and Wireless Symposium (RWS),match
+ohseki2016fastolla,https://doi.org/10.1109/rws.2016.7444346,year,2016,2016,match
+ohseki2016fastolla,https://doi.org/10.1109/rws.2016.7444346,pages,1--3,1-3,match
+ohseki2016fastolla,https://doi.org/10.1109/rws.2016.7444346,doi,10.1109/rws.2016.7444346,10.1109/rws.2016.7444346,match
+delgado2017seqtest,https://doi.org/10.1109/vtcfall.2017.8288232,authors,Ramon A. Delgado and Katrina Lau and Richard Middleton and Robert S. Karlsson and Torbjoern Wigren and Ying Sun,Ramon A. Delgado; Katrina Lau; Richard Middleton; Robert S. Karlsson; Torbjoern Wigren; Ying Sun,match
+delgado2017seqtest,https://doi.org/10.1109/vtcfall.2017.8288232,title,Fast Convergence Outer Loop Link Adaptation with Infrequent Updates in Steady State,Fast Convergence Outer Loop Link Adaptation with Infrequent Updates in Steady State,match
+delgado2017seqtest,https://doi.org/10.1109/vtcfall.2017.8288232,venue,2017 IEEE 86th Vehicular Technology Conference (VTC-Fall),2017 IEEE 86th Vehicular Technology Conference (VTC-Fall),match
+delgado2017seqtest,https://doi.org/10.1109/vtcfall.2017.8288232,year,2017,2017,match
+delgado2017seqtest,https://doi.org/10.1109/vtcfall.2017.8288232,pages,1--5,1-5,match
+delgado2017seqtest,https://doi.org/10.1109/vtcfall.2017.8288232,doi,10.1109/vtcfall.2017.8288232,10.1109/vtcfall.2017.8288232,match
+zhu2023nolla,https://doi.org/10.1109/pimrc56721.2023.10293829,authors,Lingrui Zhu and Carsten Bockelmann and Thorsten Schier and Salah Eddine Hajri and Armin Dekorsy,Lingrui Zhu; Carsten Bockelmann; Thorsten Schier; Salah Eddine Hajri; Armin Dekorsy,match
+zhu2023nolla,https://doi.org/10.1109/pimrc56721.2023.10293829,title,{NOLLA}: Non-Linear Outer Loop Link Adaptation for Enhancing Wireless Link Transmission,NOLLA: Non-Linear Outer Loop Link Adaptation for Enhancing Wireless Link Transmission,match
+zhu2023nolla,https://doi.org/10.1109/pimrc56721.2023.10293829,venue,"2023 IEEE 34th Annual International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)","2023 IEEE 34th Annual International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)",match
+zhu2023nolla,https://doi.org/10.1109/pimrc56721.2023.10293829,year,2023,2023,match
+zhu2023nolla,https://doi.org/10.1109/pimrc56721.2023.10293829,pages,1--6,1-6,match
+zhu2023nolla,https://doi.org/10.1109/pimrc56721.2023.10293829,doi,10.1109/pimrc56721.2023.10293829,10.1109/pimrc56721.2023.10293829,match
+peralta2022ollaurllc,https://doi.org/10.1109/vtc2022-spring54318.2022.9860717,authors,Elena Peralta and Guillermo Pocovi and Lauri Kuru and Keeth Jayasinghe and Mikko Valkama,Elena Peralta; Guillermo Pocovi; Lauri Kuru; Keeth Jayasinghe; Mikko Valkama,match
+peralta2022ollaurllc,https://doi.org/10.1109/vtc2022-spring54318.2022.9860717,title,Outer Loop Link Adaptation Enhancements for Ultra Reliable Low Latency Communications in {5G},Outer Loop Link Adaptation Enhancements for Ultra Reliable Low Latency Communications in 5G,match
+peralta2022ollaurllc,https://doi.org/10.1109/vtc2022-spring54318.2022.9860717,venue,2022 IEEE 95th Vehicular Technology Conference: (VTC2022-Spring),2022 IEEE 95th Vehicular Technology Conference: (VTC2022-Spring),match
+peralta2022ollaurllc,https://doi.org/10.1109/vtc2022-spring54318.2022.9860717,year,2022,2022,match
+peralta2022ollaurllc,https://doi.org/10.1109/vtc2022-spring54318.2022.9860717,pages,1--7,1-7,match
+peralta2022ollaurllc,https://doi.org/10.1109/vtc2022-spring54318.2022.9860717,doi,10.1109/vtc2022-spring54318.2022.9860717,10.1109/vtc2022-spring54318.2022.9860717,match
+ahsen2026moolla,https://doi.org/10.1109/ojcoms.2026.3714148,authors,Muhammad Ahsen and Boyan Yanakiev and Claudio Rosa and Ramoni Adeogun,Muhammad Ahsen; Boyan Yanakiev; Claudio Rosa; Ramoni Adeogun,match
+ahsen2026moolla,https://doi.org/10.1109/ojcoms.2026.3714148,title,Rank-Aware Link Adaptation for {XR} Tethering Groups With Realistic Tethering Link: A Multi-Offset {OLLA} Framework,Rank-Aware Link Adaptation for XR Tethering Groups With Realistic Tethering Link: A Multi-Offset OLLA Framework,match
+ahsen2026moolla,https://doi.org/10.1109/ojcoms.2026.3714148,venue,IEEE Open Journal of the Communications Society,IEEE Open Journal of the Communications Society,match
+ahsen2026moolla,https://doi.org/10.1109/ojcoms.2026.3714148,year,2026,2026,match
+ahsen2026moolla,https://doi.org/10.1109/ojcoms.2026.3714148,volume,7,7,match
+ahsen2026moolla,https://doi.org/10.1109/ojcoms.2026.3714148,pages,8362--8374,8362-8374,match
+ahsen2026moolla,https://doi.org/10.1109/ojcoms.2026.3714148,doi,10.1109/ojcoms.2026.3714148,10.1109/ojcoms.2026.3714148,match
+saxena2019cmab,https://doi.org/10.1145/3341216.3342212,authors,Vidit Saxena and Joakim Jaldén and Joseph E. Gonzalez and Mats Bengtsson and Hugo Tullberg and Ion Stoica,Vidit Saxena; Joakim Jaldén; Joseph E. Gonzalez; Mats Bengtsson; Hugo Tullberg; Ion Stoica,match
+saxena2019cmab,https://doi.org/10.1145/3341216.3342212,title,Contextual Multi-Armed Bandits for Link Adaptation in Cellular Networks,Contextual Multi-Armed Bandits for Link Adaptation in Cellular Networks,match
+saxena2019cmab,https://doi.org/10.1145/3341216.3342212,venue,Proceedings of the 2019 Workshop on Network Meets AI \& ML  - NetAI'19,Proceedings of the 2019 Workshop on Network Meets AI &amp; ML  - NetAI'19,match
+saxena2019cmab,https://doi.org/10.1145/3341216.3342212,year,2019,2019,match
+saxena2019cmab,https://doi.org/10.1145/3341216.3342212,pages,44--49,44-49,match
+saxena2019cmab,https://doi.org/10.1145/3341216.3342212,doi,10.1145/3341216.3342212,10.1145/3341216.3342212,match
+park2021twostagets,https://doi.org/10.1109/lwc.2021.3090046,authors,Jeonghun Park and Seungkwon Baek,Jeonghun Park; Seungkwon Baek,match
+park2021twostagets,https://doi.org/10.1109/lwc.2021.3090046,title,Two-Stage {Thompson} Sampling for Outer-Loop Link Adaptation,Two-Stage Thompson Sampling for Outer-Loop Link Adaptation,match
+park2021twostagets,https://doi.org/10.1109/lwc.2021.3090046,venue,IEEE Wireless Communications Letters,IEEE Wireless Communications Letters,match
+park2021twostagets,https://doi.org/10.1109/lwc.2021.3090046,year,2021,2021,match
+park2021twostagets,https://doi.org/10.1109/lwc.2021.3090046,volume,10,10,match
+park2021twostagets,https://doi.org/10.1109/lwc.2021.3090046,number,9,9,match
+park2021twostagets,https://doi.org/10.1109/lwc.2021.3090046,pages,2004--2008,2004-2008,match
+park2021twostagets,https://doi.org/10.1109/lwc.2021.3090046,doi,10.1109/lwc.2021.3090046,10.1109/lwc.2021.3090046,match
+ku2024cmaburllc,https://doi.org/10.1109/tvt.2024.3431613,authors,Sungmo Ku and Chungyong Lee,Sungmo Ku; Chungyong Lee,match
+ku2024cmaburllc,https://doi.org/10.1109/tvt.2024.3431613,title,Contextual Multi-Armed Bandit-Based Link Adaptation for {URLLC},Contextual Multi-Armed Bandit-Based Link Adaptation for URLLC,match
+ku2024cmaburllc,https://doi.org/10.1109/tvt.2024.3431613,venue,IEEE Transactions on Vehicular Technology,IEEE Transactions on Vehicular Technology,match
+ku2024cmaburllc,https://doi.org/10.1109/tvt.2024.3431613,year,2024,2024,match
+ku2024cmaburllc,https://doi.org/10.1109/tvt.2024.3431613,volume,73,73,match
+ku2024cmaburllc,https://doi.org/10.1109/tvt.2024.3431613,number,11,11,match
+ku2024cmaburllc,https://doi.org/10.1109/tvt.2024.3431613,pages,17305--17315,17305-17315,match
+ku2024cmaburllc,https://doi.org/10.1109/tvt.2024.3431613,doi,10.1109/tvt.2024.3431613,10.1109/tvt.2024.3431613,match
+pang2024td3olla,https://doi.org/10.1109/wcnc57260.2024.10570648,authors,Guanglong Pang and Lizhao You and Liqun Fu,Guanglong Pang; Lizhao You; Liqun Fu,match
+pang2024td3olla,https://doi.org/10.1109/wcnc57260.2024.10570648,title,An Efficient DRL-Based Link Adaptation for Cellular Networks with Low Overhead,An Efficient DRL-Based Link Adaptation for Cellular Networks with Low Overhead,match
+pang2024td3olla,https://doi.org/10.1109/wcnc57260.2024.10570648,venue,2024 IEEE Wireless Communications and Networking Conference (WCNC),2024 IEEE Wireless Communications and Networking Conference (WCNC),match
+pang2024td3olla,https://doi.org/10.1109/wcnc57260.2024.10570648,year,2024,2024,match
+pang2024td3olla,https://doi.org/10.1109/wcnc57260.2024.10570648,pages,1--6,1-6,match
+pang2024td3olla,https://doi.org/10.1109/wcnc57260.2024.10570648,doi,10.1109/wcnc57260.2024.10570648,10.1109/wcnc57260.2024.10570648,match
+parsa2025qdrlla,https://doi.org/10.1109/ojcoms.2025.3593836,authors,Ali Parsa and Neda Moghim and Sachin Shetty,Ali Parsa; Neda Moghim; Sachin Shetty,match
+parsa2025qdrlla,https://doi.org/10.1109/ojcoms.2025.3593836,title,QoS-Aware Link Adaptation for Beyond {5G} Networks: A Deep Reinforcement Learning Approach,QoS-Aware Link Adaptation for Beyond 5G Networks: A Deep Reinforcement Learning Approach,fixed: QoS braced to keep capitals
+parsa2025qdrlla,https://doi.org/10.1109/ojcoms.2025.3593836,venue,IEEE Open Journal of the Communications Society,IEEE Open Journal of the Communications Society,match
+parsa2025qdrlla,https://doi.org/10.1109/ojcoms.2025.3593836,year,2025,2025,match
+parsa2025qdrlla,https://doi.org/10.1109/ojcoms.2025.3593836,volume,6,6,match
+parsa2025qdrlla,https://doi.org/10.1109/ojcoms.2025.3593836,pages,6368--6382,6368-6382,match
+parsa2025qdrlla,https://doi.org/10.1109/ojcoms.2025.3593836,doi,10.1109/ojcoms.2025.3593836,10.1109/ojcoms.2025.3593836,match
+pulliyakode2017rlolla,https://arxiv.org/abs/1708.00994,authors,Saishankar Katri Pulliyakode and Sheetal Kalyani,Saishankar Katri Pulliyakode; Sheetal Kalyani,match
+pulliyakode2017rlolla,https://arxiv.org/abs/1708.00994,title,Reinforcement learning techniques for Outer Loop Link Adaptation in {4G/5G} systems,Reinforcement learning techniques for Outer Loop Link Adaptation in 4G/5G systems,match
+pulliyakode2017rlolla,https://arxiv.org/abs/1708.00994,venue,arXiv:1708.00994,arXiv:1708.00994,match
+pulliyakode2017rlolla,https://arxiv.org/abs/1708.00994,year,2017,2017,match
+peri2024offline,https://arxiv.org/abs/2410.23031,authors,Samuele Peri and Alessio Russo and Gabor Fodor and Pablo Soldati,Samuele Peri; Alessio Russo; Gabor Fodor; Pablo Soldati,match
+peri2024offline,https://arxiv.org/abs/2410.23031,title,Offline Reinforcement Learning and Sequence Modeling for Downlink Link Adaptation,Offline Reinforcement Learning and Sequence Modeling for Downlink Link Adaptation,match
+peri2024offline,https://arxiv.org/abs/2410.23031,venue,arXiv:2410.23031,arXiv:2410.23031,match
+peri2024offline,https://arxiv.org/abs/2410.23031,year,2024,2024,match
+peri2024offline,https://arxiv.org/abs/2410.23031,doi,10.48550/arXiv.2410.23031,,not in API record: standard arXiv DOI form
+peri2024offline,https://arxiv.org/abs/2410.23031,claim: offline matches online RL,,"p. 1 (abstract, Sec. I); p. 5 (Sec. VI)","confirmed: PDF page numbers, arXiv v2"
+peri2024offline,https://arxiv.org/abs/2410.23031,claim: logs from trained policies,,"p. 5 (Sec. VI-A-2, two pre-trained DQN policies); p. 6 (conclusion)","confirmed: PDF page numbers, arXiv v2"
+huang2022deluxe,https://doi.org/10.1109/jsac.2021.3126084,authors,Yan Huang and Y. Thomas Hou and Wenjing Lou,Yan Huang; Y. Thomas Hou; Wenjing Lou,match
+huang2022deluxe,https://doi.org/10.1109/jsac.2021.3126084,title,{DELUXE}: A {DL}-Based Link Adaptation for {URLLC}/{eMBB} Multiplexing in {5G} {NR},DELUXE: A DL-Based Link Adaptation for URLLC/eMBB Multiplexing in 5G NR,match
+huang2022deluxe,https://doi.org/10.1109/jsac.2021.3126084,venue,IEEE Journal on Selected Areas in Communications,IEEE Journal on Selected Areas in Communications,match
+huang2022deluxe,https://doi.org/10.1109/jsac.2021.3126084,year,2022,2022,match
+huang2022deluxe,https://doi.org/10.1109/jsac.2021.3126084,volume,40,40,match
+huang2022deluxe,https://doi.org/10.1109/jsac.2021.3126084,number,1,1,match
+huang2022deluxe,https://doi.org/10.1109/jsac.2021.3126084,pages,143--162,143-162,match
+huang2022deluxe,https://doi.org/10.1109/jsac.2021.3126084,doi,10.1109/jsac.2021.3126084,10.1109/jsac.2021.3126084,match
+wiesmayr2025salad,https://arxiv.org/abs/2510.05784,authors,Reinhard Wiesmayr and Lorenzo Maggi and Sebastian Cammerer and Jakob Hoydis and Fayçal Aït Aoudia and Alexander Keller,Reinhard Wiesmayr; Lorenzo Maggi; Sebastian Cammerer; Jakob Hoydis; Fayçal Aït Aoudia; Alexander Keller,match
+wiesmayr2025salad,https://arxiv.org/abs/2510.05784,title,{SALAD}: Self-Adaptive Link Adaptation,SALAD: Self-Adaptive Link Adaptation,match
+wiesmayr2025salad,https://arxiv.org/abs/2510.05784,venue,arXiv:2510.05784,arXiv:2510.05784,match
+wiesmayr2025salad,https://arxiv.org/abs/2510.05784,year,2025,2025,match
+doherty2025hypehope,https://doi.org/10.1364/jocn.559990,authors,Michael Doherty and Robin Matzner and Rasoul Sadeghi and Polina Bayvel and Alejandra Beghelli,Michael Doherty; Robin Matzner; Rasoul Sadeghi; Polina Bayvel; Alejandra Beghelli,match
+doherty2025hypehope,https://doi.org/10.1364/jocn.559990,title,Reinforcement learning for dynamic resource allocation in optical networks: hype or hope?,Reinforcement learning for dynamic resource allocation in optical networks: hype or hope?,match
+doherty2025hypehope,https://doi.org/10.1364/jocn.559990,venue,Journal of Optical Communications and Networking,Journal of Optical Communications and Networking,match
+doherty2025hypehope,https://doi.org/10.1364/jocn.559990,year,2025,2025,match
+doherty2025hypehope,https://doi.org/10.1364/jocn.559990,volume,17,17,match
+doherty2025hypehope,https://doi.org/10.1364/jocn.559990,number,9,9,match
+doherty2025hypehope,https://doi.org/10.1364/jocn.559990,pages,D1,D1,match
+doherty2025hypehope,https://doi.org/10.1364/jocn.559990,doi,10.1364/jocn.559990,10.1364/jocn.559990,match
+ferraridacrema2019progress,https://doi.org/10.1145/3298689.3347058,authors,"{Ferrari Dacrema}, Maurizio and Paolo Cremonesi and Dietmar Jannach",Maurizio Ferrari Dacrema; Paolo Cremonesi; Dietmar Jannach,match: same names; compound surname braced in refs.bib
+ferraridacrema2019progress,https://doi.org/10.1145/3298689.3347058,title,Are we really making much progress? {A} worrying analysis of recent neural recommendation approaches,Are we really making much progress? A worrying analysis of recent neural recommendation approaches,match
+ferraridacrema2019progress,https://doi.org/10.1145/3298689.3347058,venue,Proceedings of the 13th ACM Conference on Recommender Systems,Proceedings of the 13th ACM Conference on Recommender Systems,match
+ferraridacrema2019progress,https://doi.org/10.1145/3298689.3347058,year,2019,2019,match
+ferraridacrema2019progress,https://doi.org/10.1145/3298689.3347058,pages,101--109,101-109,match
+ferraridacrema2019progress,https://doi.org/10.1145/3298689.3347058,doi,10.1145/3298689.3347058,10.1145/3298689.3347058,match
+mcgreivy2024weak,https://doi.org/10.1038/s42256-024-00897-5,authors,Nick McGreivy and Ammar Hakim,Nick McGreivy; Ammar Hakim,match
+mcgreivy2024weak,https://doi.org/10.1038/s42256-024-00897-5,title,Weak baselines and reporting biases lead to overoptimism in machine learning for fluid-related partial differential equations,Weak baselines and reporting biases lead to overoptimism in machine learning for fluid-related partial differential equations,match
+mcgreivy2024weak,https://doi.org/10.1038/s42256-024-00897-5,venue,Nature Machine Intelligence,Nature Machine Intelligence,match
+mcgreivy2024weak,https://doi.org/10.1038/s42256-024-00897-5,year,2024,2024,match
+mcgreivy2024weak,https://doi.org/10.1038/s42256-024-00897-5,volume,6,6,match
+mcgreivy2024weak,https://doi.org/10.1038/s42256-024-00897-5,number,10,10,match
+mcgreivy2024weak,https://doi.org/10.1038/s42256-024-00897-5,pages,1256--1269,1256-1269,match
+mcgreivy2024weak,https://doi.org/10.1038/s42256-024-00897-5,doi,10.1038/s42256-024-00897-5,10.1038/s42256-024-00897-5,match
+kapoor2023leakage,https://doi.org/10.1016/j.patter.2023.100804,authors,Sayash Kapoor and Arvind Narayanan,Sayash Kapoor; Arvind Narayanan,match
+kapoor2023leakage,https://doi.org/10.1016/j.patter.2023.100804,title,Leakage and the reproducibility crisis in machine-learning-based science,Leakage and the reproducibility crisis in machine-learning-based science,match
+kapoor2023leakage,https://doi.org/10.1016/j.patter.2023.100804,venue,Patterns,Patterns,match
+kapoor2023leakage,https://doi.org/10.1016/j.patter.2023.100804,year,2023,2023,match
+kapoor2023leakage,https://doi.org/10.1016/j.patter.2023.100804,volume,4,4,match
+kapoor2023leakage,https://doi.org/10.1016/j.patter.2023.100804,number,9,9,match
+kapoor2023leakage,https://doi.org/10.1016/j.patter.2023.100804,pages,100804,100804,match
+kapoor2023leakage,https://doi.org/10.1016/j.patter.2023.100804,doi,10.1016/j.patter.2023.100804,10.1016/j.patter.2023.100804,match
+mangal2026gengap,https://doi.org/10.1145/3789240.3828835,authors,Lavesh Mangal and Fraida Fund and Shivendra Panwar,Lavesh Mangal; Fraida Fund; Shivendra Panwar,match
+mangal2026gengap,https://doi.org/10.1145/3789240.3828835,title,Mind the Generalization Gap: Lessons from Reproducing Research on Machine Learning for Wireless Networks,Mind the Generalization Gap: Lessons from Reproducing Research on Machine Learning for Wireless Networks,match
+mangal2026gengap,https://doi.org/10.1145/3789240.3828835,venue,Proceedings of the ACM SIGCOMM 2026 Conference,Proceedings of the ACM SIGCOMM 2026 Conference,match
+mangal2026gengap,https://doi.org/10.1145/3789240.3828835,year,2026,2026,match
+mangal2026gengap,https://doi.org/10.1145/3789240.3828835,pages,2177--2182,2177-2182,match
+mangal2026gengap,https://doi.org/10.1145/3789240.3828835,doi,10.1145/3789240.3828835,10.1145/3789240.3828835,match
+henderson2018matters,https://doi.org/10.1609/aaai.v32i1.11694,authors,Peter Henderson and Riashat Islam and Philip Bachman and Joelle Pineau and Doina Precup and David Meger,Peter Henderson; Riashat Islam; Philip Bachman; Joelle Pineau; Doina Precup; David Meger,match
+henderson2018matters,https://doi.org/10.1609/aaai.v32i1.11694,title,Deep Reinforcement Learning That Matters,Deep Reinforcement Learning That Matters,match
+henderson2018matters,https://doi.org/10.1609/aaai.v32i1.11694,venue,Proceedings of the AAAI Conference on Artificial Intelligence,Proceedings of the AAAI Conference on Artificial Intelligence,match
+henderson2018matters,https://doi.org/10.1609/aaai.v32i1.11694,year,2018,2018,match
+henderson2018matters,https://doi.org/10.1609/aaai.v32i1.11694,volume,32,32,match
+henderson2018matters,https://doi.org/10.1609/aaai.v32i1.11694,number,1,1,match
+henderson2018matters,https://doi.org/10.1609/aaai.v32i1.11694,pages,3207--3214,"3207-3214 (OpenAlex, arXiv record)",secondary source only: not in Crossref or AAAI page metadata
+henderson2018matters,https://doi.org/10.1609/aaai.v32i1.11694,doi,10.1609/aaai.v32i1.11694,10.1609/aaai.v32i1.11694,match
+colas2018seeds,https://arxiv.org/abs/1806.08295,authors,Cédric Colas and Olivier Sigaud and Pierre-Yves Oudeyer,Cédric Colas; Olivier Sigaud; Pierre-Yves Oudeyer,match
+colas2018seeds,https://arxiv.org/abs/1806.08295,title,How Many Random Seeds? {S}tatistical Power Analysis in Deep Reinforcement Learning Experiments,How Many Random Seeds? Statistical Power Analysis in Deep Reinforcement Learning Experiments,match
+colas2018seeds,https://arxiv.org/abs/1806.08295,venue,arXiv:1806.08295,arXiv:1806.08295,match
+colas2018seeds,https://arxiv.org/abs/1806.08295,year,2018,2018,match
+agarwal2021precipice,https://proceedings.neurips.cc/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html,authors,Rishabh Agarwal and Max Schwarzer and Pablo Samuel Castro and Aaron Courville and Marc G. Bellemare,Rishabh Agarwal; Max Schwarzer; Pablo Samuel Castro; Aaron Courville; Marc Bellemare,match: publisher omits the initial G.
+agarwal2021precipice,https://proceedings.neurips.cc/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html,title,Deep Reinforcement Learning at the Edge of the Statistical Precipice,Deep Reinforcement Learning at the Edge of the Statistical Precipice,match
+agarwal2021precipice,https://proceedings.neurips.cc/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html,venue,Advances in Neural Information Processing Systems (NeurIPS),Advances in Neural Information Processing Systems,match
+agarwal2021precipice,https://proceedings.neurips.cc/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html,year,2021,2021,match
+agarwal2021precipice,https://proceedings.neurips.cc/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html,volume,34,34,match
+agarwal2021precipice,https://proceedings.neurips.cc/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html,pages,,29304-29320,fixed: pages added
+nosek2018prereg,https://doi.org/10.1073/pnas.1708274114,authors,Brian A. Nosek and Charles R. Ebersole and Alexander C. DeHaven and David T. Mellor,Brian A. Nosek; Charles R. Ebersole; Alexander C. DeHaven; David T. Mellor,match
+nosek2018prereg,https://doi.org/10.1073/pnas.1708274114,title,The preregistration revolution,The preregistration revolution,match
+nosek2018prereg,https://doi.org/10.1073/pnas.1708274114,venue,Proceedings of the National Academy of Sciences,Proceedings of the National Academy of Sciences,match
+nosek2018prereg,https://doi.org/10.1073/pnas.1708274114,year,2018,2018,match
+nosek2018prereg,https://doi.org/10.1073/pnas.1708274114,volume,115,115,match
+nosek2018prereg,https://doi.org/10.1073/pnas.1708274114,number,11,11,match
+nosek2018prereg,https://doi.org/10.1073/pnas.1708274114,pages,2600--2606,2600-2606,match
+nosek2018prereg,https://doi.org/10.1073/pnas.1708274114,doi,10.1073/pnas.1708274114,10.1073/pnas.1708274114,match
+albanie2022preregml,https://proceedings.mlr.press/v181/,authors,"Samuel Albanie and Jo{\~a}o F. Henriques and Luca Bertinetto and Alex Hern{\'a}ndez-Garc{\'i}a and Hazel Doughty and G{\""u}l Varol",Samuel Albanie; João F. Henriques; Luca Bertinetto; Alex Hernández-Garcia; Hazel Doughty; Gül Varol,match
+albanie2022preregml,https://proceedings.mlr.press/v181/,title,{NeurIPS} 2021 Workshop on Pre-registration in Machine Learning,NeurIPS 2021 Workshop on Pre-registration in Machine Learning,match
+albanie2022preregml,https://proceedings.mlr.press/v181/,venue,Proc. Machine Learning Research,Proceedings of Machine Learning Research,match: abbreviated
+albanie2022preregml,https://proceedings.mlr.press/v181/,year,2022,2022,match
+albanie2022preregml,https://proceedings.mlr.press/v181/,volume,181,181,match
+mnih2016a3c,https://proceedings.mlr.press/v48/mniha16.html,authors,Volodymyr Mnih and Adri{\`a} Puigdom{\`e}nech Badia and Mehdi Mirza and Alex Graves and Timothy P. Lillicrap and Tim Harley and David Silver and Koray Kavukcuoglu,Volodymyr Mnih; Adria Puigdomenech Badia; Mehdi Mirza; Alex Graves; Timothy Lillicrap; Tim Harley; David Silver; Koray Kavukcuoglu,match: publisher omits the initial P.
+mnih2016a3c,https://proceedings.mlr.press/v48/mniha16.html,title,Asynchronous Methods for Deep Reinforcement Learning,Asynchronous Methods for Deep Reinforcement Learning,match
+mnih2016a3c,https://proceedings.mlr.press/v48/mniha16.html,venue,Proc. 33rd Int. Conf. Machine Learning (ICML),International Conference on Machine Learning (33rd); PMLR,match: abbreviated
+mnih2016a3c,https://proceedings.mlr.press/v48/mniha16.html,year,2016,2016,match
+mnih2016a3c,https://proceedings.mlr.press/v48/mniha16.html,volume,48,48,match
+mnih2016a3c,https://proceedings.mlr.press/v48/mniha16.html,pages,1928--1937,1928-1937,match
+ng1999shaping,https://api.openalex.org/works (secondary index),authors,Andrew Y. Ng and Daishi Harada and Stuart J. Russell,Andrew Y. Ng; Daishi Harada; Stuart J. Russell,match
+ng1999shaping,https://api.openalex.org/works (secondary index),title,Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping,Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping,match
+ng1999shaping,https://api.openalex.org/works (secondary index),venue,Proc. 16th Int. Conf. Machine Learning (ICML),International Conference on Machine Learning,match: abbreviated
+ng1999shaping,https://api.openalex.org/works (secondary index),year,1999,1999,match
+ng1999shaping,https://api.openalex.org/works (secondary index),pages,278--287,278-287,match
+glasserman1992crn,https://doi.org/10.1287/mnsc.38.6.884,authors,Paul Glasserman and David D. Yao,Paul Glasserman; David D. Yao,match
+glasserman1992crn,https://doi.org/10.1287/mnsc.38.6.884,title,Some Guidelines and Guarantees for Common Random Numbers,Some Guidelines and Guarantees for Common Random Numbers,match
+glasserman1992crn,https://doi.org/10.1287/mnsc.38.6.884,venue,Management Science,Management Science,match
+glasserman1992crn,https://doi.org/10.1287/mnsc.38.6.884,year,1992,1992,match
+glasserman1992crn,https://doi.org/10.1287/mnsc.38.6.884,volume,38,38,match
+glasserman1992crn,https://doi.org/10.1287/mnsc.38.6.884,number,6,6,match
+glasserman1992crn,https://doi.org/10.1287/mnsc.38.6.884,pages,884--908,884-908,match
+glasserman1992crn,https://doi.org/10.1287/mnsc.38.6.884,doi,10.1287/mnsc.38.6.884,10.1287/mnsc.38.6.884,match
+holm1979,https://api.openalex.org/works (secondary index),authors,Sture Holm,Sture Holm,match
+holm1979,https://api.openalex.org/works (secondary index),title,A Simple Sequentially Rejective Multiple Test Procedure,A Simple Sequentially Rejective Multiple Test Procedure,match
+holm1979,https://api.openalex.org/works (secondary index),venue,Scandinavian Journal of Statistics,Scandinavian Journal of Statistics,match
+holm1979,https://api.openalex.org/works (secondary index),year,1979,1979,match
+holm1979,https://api.openalex.org/works (secondary index),volume,6,6,match
+holm1979,https://api.openalex.org/works (secondary index),number,2,,not in source
+holm1979,https://api.openalex.org/works (secondary index),pages,65--70,65-70,match
+wilcoxon1945,https://doi.org/10.2307/3001968,authors,Frank Wilcoxon,Frank Wilcoxon,match
+wilcoxon1945,https://doi.org/10.2307/3001968,title,Individual Comparisons by Ranking Methods,Individual Comparisons by Ranking Methods,match
+wilcoxon1945,https://doi.org/10.2307/3001968,venue,Biometrics Bulletin,Biometrics Bulletin,match
+wilcoxon1945,https://doi.org/10.2307/3001968,year,1945,1945,match
+wilcoxon1945,https://doi.org/10.2307/3001968,volume,1,1,match
+wilcoxon1945,https://doi.org/10.2307/3001968,number,6,6,match
+wilcoxon1945,https://doi.org/10.2307/3001968,pages,80--83,80,partly confirmed: record gives first page only
+wilcoxon1945,https://doi.org/10.2307/3001968,doi,10.2307/3001968,10.2307/3001968,match
+saravanan2019hierboot,https://nbdt.scholasticahq.com/article/13927-application-of-the-hierarchical-bootstrap-to-multi-level-data-in-neuroscience,authors,Varun Saravanan and Gordon J. Berman and Samuel J. Sober,Varun Saravanan; Gordon J Berman; Samuel J Sober,match
+saravanan2019hierboot,https://nbdt.scholasticahq.com/article/13927-application-of-the-hierarchical-bootstrap-to-multi-level-data-in-neuroscience,title,Application of the Hierarchical Bootstrap to Multi-Level Data in Neuroscience,Application of the hierarchical bootstrap to multi-level data in neuroscience,match
+saravanan2019hierboot,https://nbdt.scholasticahq.com/article/13927-application-of-the-hierarchical-bootstrap-to-multi-level-data-in-neuroscience,venue,"Neurons, Behavior, Data Analysis, and Theory","Neurons, Behavior, Data analysis, and Theory",match
+saravanan2019hierboot,https://nbdt.scholasticahq.com/article/13927-application-of-the-hierarchical-bootstrap-to-multi-level-data-in-neuroscience,year,2020,2020,match
+saravanan2019hierboot,https://nbdt.scholasticahq.com/article/13927-application-of-the-hierarchical-bootstrap-to-multi-level-data-in-neuroscience,volume,3,3,match
+saravanan2019hierboot,https://nbdt.scholasticahq.com/article/13927-application-of-the-hierarchical-bootstrap-to-multi-level-data-in-neuroscience,number,5,5,match
+saravanan2019hierboot,https://nbdt.scholasticahq.com/article/13927-application-of-the-hierarchical-bootstrap-to-multi-level-data-in-neuroscience,pages,1--25,,not in source
+zenodo2026prereg,https://zenodo.org/records/24681577,authors,Saadman Sakib,"Sakib, Saadman",match
+zenodo2026prereg,https://zenodo.org/records/24681577,title,Pre-registration of Amendments 15--16: same-data planning test and corrected-trainer retrain for deadline-aware link adaptation,Pre-registration of Amendments 15–16: same-data planning test and corrected-trainer retrain for deadline-aware link adaptation,match
+zenodo2026prereg,https://zenodo.org/records/24681577,venue,Zenodo,Zenodo,match
+zenodo2026prereg,https://zenodo.org/records/24681577,year,2026,2026,match
+zenodo2026prereg,https://zenodo.org/records/24681577,doi,10.5281/zenodo.24681577,10.5281/zenodo.24681577,match
+ernst2005treebatch,https://jmlr.org/papers/v6/ernst05a.html,authors,"Ernst, Damien and Geurts, Pierre and Wehenkel, Louis",Damien Ernst; Pierre Geurts; Louis Wehenkel,match
+ernst2005treebatch,https://jmlr.org/papers/v6/ernst05a.html,title,Tree-Based Batch Mode Reinforcement Learning,Tree-Based Batch Mode Reinforcement Learning,match
+ernst2005treebatch,https://jmlr.org/papers/v6/ernst05a.html,venue,Journal of Machine Learning Research,Journal of Machine Learning Research,match
+ernst2005treebatch,https://jmlr.org/papers/v6/ernst05a.html,year,2005,2005,match
+ernst2005treebatch,https://jmlr.org/papers/v6/ernst05a.html,volume,6,6,match
+ernst2005treebatch,https://jmlr.org/papers/v6/ernst05a.html,pages,503--556,503-556,match
+doro2022dapps,https://doi.org/10.1109/MCOM.002.2200079,authors,Salvatore D'Oro and Michele Polese and Leonardo Bonati and Hai Cheng and Tommaso Melodia,Salvatore D'Oro; Michele Polese; Leonardo Bonati; Hai Cheng; Tommaso Melodia,match
+doro2022dapps,https://doi.org/10.1109/MCOM.002.2200079,title,{dApps}: Distributed Applications for Real-Time Inference and Control in {O-RAN},dApps: Distributed Applications for Real-Time Inference and Control in O-RAN,match
+doro2022dapps,https://doi.org/10.1109/MCOM.002.2200079,venue,IEEE Communications Magazine,IEEE Communications Magazine,match
+doro2022dapps,https://doi.org/10.1109/MCOM.002.2200079,year,2022,2022,match
+doro2022dapps,https://doi.org/10.1109/MCOM.002.2200079,volume,60,60,match
+doro2022dapps,https://doi.org/10.1109/MCOM.002.2200079,number,11,11,match
+doro2022dapps,https://doi.org/10.1109/MCOM.002.2200079,pages,52--58,52-58,match
+doro2022dapps,https://doi.org/10.1109/MCOM.002.2200079,doi,10.1109/MCOM.002.2200079,10.1109/mcom.002.2200079,match
+zenodo2026release,https://zenodo.org/records/25392002,authors,Saadman Sakib,"Sakib, Saadman",match
+zenodo2026release,https://zenodo.org/records/25392002,title,"Release: code, data and pre-registrations for `{How Much Does Reinforcement Learning Add to Link Adaptation?}'","Release: code, data and pre-registrations for ""How Much Does Reinforcement Learning Add to Link Adaptation?""",match
+zenodo2026release,https://zenodo.org/records/25392002,venue,"Zenodo, version v5",Zenodo,match
+zenodo2026release,https://zenodo.org/records/25392002,year,2026,2026,match
+zenodo2026release,https://zenodo.org/records/25392002,doi,10.5281/zenodo.25392002,10.5281/zenodo.25392002,match
+zenodo2026release,https://zenodo.org/records/25392002,version,v5,"version index 4, counted from 0 (latest)",match
