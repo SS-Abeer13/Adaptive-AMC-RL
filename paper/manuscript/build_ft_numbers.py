@@ -51,6 +51,21 @@ M['NFtCtxJMar'] = num(h3['margin_pct'])
 M['NFtCtxJHierLo'], M['NFtCtxJHierHi'] = num(h3['hier95_lo']), num(h3['hier95_hi'])
 M['NFtCtxJSeeds'] = h3['seeds_ahead']
 assert h3['verdict'] == 'CONFIRM'
+# ---------- rung 1 for the policy under test (rev2): FT-S2 on the fresh-trace bank ----------
+sec = {r['comparison']: r for r in rows(P('ft', 'ft_secondary.csv')) if r['family'] == 'FT-S2'}
+for tag, name in (('Olla', 'NR2 vs OLLA'), ('OllaTuned', 'NR2 vs OLLA-tuned-500')):
+    r_ = sec[name]
+    assert r_['verdict'] == 'RL-BEATS' and r_['n_seeds'] == '10'
+    M[f'NFt{tag}Mar'] = num(r_['margin_pct'])
+    M[f'NFt{tag}HierLo'], M[f'NFt{tag}HierHi'] = num(r_['hier95_lo']), num(r_['hier95_hi'])
+    M[f'NFt{tag}Seeds'] = r_['seeds_ahead']
+# OLLA bars of Fig. 2 (confirmation traces). OLLA is deterministic; checked against table_nr2.csv.
+_nr2 = {r['comparator']: float(r['margin_pct']) for r in rows(P('table_nr2.csv'))}
+_sch = {r['scheme']: r for r in rows(P('ft', 'ft_schemes.csv'))}
+for tag, name, row in (('Olla', 'olla', 'OLLA'), ('OllaTuned', 'olla_tuned500', 'OLLA-tuned-500')):
+    v_ = float(_sch[name]['nr2_ontime'])
+    assert abs(100 * (0.6201 / v_ - 1) - _nr2[row]) < 0.02, (name, v_, _nr2[row])
+    M[f'NConfOnt{tag}'] = f'{v_:.4f}'
 r3 = [r for r in res if r['family'] == 'FT-H3'][0]
 M['NFtResolvedCtxJMar'] = num(r3['margin_pct'])
 assert all(a['verdict'] == b['verdict'] for a, b in zip(prim, res))
