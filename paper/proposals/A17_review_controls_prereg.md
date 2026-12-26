@@ -1,6 +1,6 @@
 # Amendment 17: confirmation of the log-trained learner (LQ), and controls (RF, PA, NQ, RX, EX, EXF, AL)
 
-Status: **DRAFT r5** (25 Dec 2026), for the author's approval. r5 corrects the description of the RL network that is evaluated (§2a) and adds a descriptive check with the validation-best network (§7a), before any training, tuning or evaluation. r4 recorded what the prep phase found, before any training, tuning or evaluation: the warm-up trace numbers (§6d), the rule for EX-S1 and RX-S1 (§8), the finished combined tables (§6d) and three disclosures (§12). No comparison, test count or wording row changed. r3 added LQ (§6d) and EXF (§6c), and moved later log entries to `A17_DEVIATIONS.md`. r2 added EX and AL, moved the neural learners to PyTorch, named the evaluator copy they need, and gave the new schemes their own decision-draw range.
+Status: **FROZEN r5** (26 Dec 2026, Freeze v19), approved by the author. r5 corrects the description of the RL network that is evaluated (§2a) and adds a descriptive check with the validation-best network (§7a), before any training, tuning or evaluation. r4 recorded what the prep phase found, before any training, tuning or evaluation: the warm-up trace numbers (§6d), the rule for EX-S1 and RX-S1 (§8), the finished combined tables (§6d) and three disclosures (§12). No comparison, test count or wording row changed. r3 added LQ (§6d) and EXF (§6c), and moved later log entries to `A17_DEVIATIONS.md`. r2 added EX and AL, moved the neural learners to PyTorch, named the evaluator copy they need, and gave the new schemes their own decision-draw range.
 
 Before any training, tuning or evaluation of this stage, this amendment is to be:
 1. frozen, by hashing it in `FREEZE.sha256` together with the code it names;
@@ -275,15 +275,16 @@ If RF-H, EX-H or RX-H is not **holds**, or NQ-H is not **learner wins**:
 7. Commit the checkpoints, `tuning_a17.csv` and `A17_objects.sha256`.
 8. Run the REPRO gates, then all evaluations, then the statistics. For LQ, the new code path must first reproduce the stored L2-full, L1-full and combined-table values on traces 1–20 of the second fresh bank exactly.
 
-**Compute estimate:**
-- RF: about 5 h serial, plus the 0.5 h gate.
-- RX1: about 5 h.
-- RX2: about 10 h.
-- EX: about 5 h. EXF: about 5 h.
-- PA, NQ and AL: a few hours on CPU; the prep phase measures this.
-- Evaluation of the controls: 40 RL seeds plus the learners on 500 traces, about 10 h.
-- LQ evaluation: three banks, the warm-up pass, timing and refits, roughly 15 h.
-- Total: roughly 60 machine-hours, to be replaced by the prep phase's measured estimate before the freeze. The 1.5× rule applies.
+**Compute estimate** (measured in the prep phase, hours one after another):
+- RF, RX1, EX and EXF: about 1.7 h each.
+- RX2: about 3.4 h.
+- Neural learners: at most 6 h.
+- Other fits, AL and the RF gate: about 1 h.
+- Evaluation of the controls: about 2 h.
+- Validation-best check (§7a): about 1 h.
+- LQ evaluation: three banks, the warm-up pass, the late-decision replay and timing, about 21 h.
+- Repeated 20-trace gate of `lq_eval`: about 0.5 h.
+- Total: about 42 machine-hours. The 1.5× rule applies: stop and ask above 63 h.
 
 **Rule R6:** one retry, then halt.
 

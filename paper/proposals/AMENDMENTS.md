@@ -387,3 +387,35 @@ The tooling commit `17bf7d1` added `env.eot_mode`. Its default `'asrun'` is bit-
 **Freeze v18:** hashes in `paper/proposals/FREEZE.sha256` (v17 kept as `FREEZE_v17.sha256`). Stage RS may start once this entry and the v18 freeze file are committed, `sha256sum -c FREEZE.sha256` passes 75/75, and the public deposit URL is recorded below.
 
 **Public deposit:** Zenodo, DOI [10.5281/zenodo.24681577](https://doi.org/10.5281/zenodo.24681577), published 30 Nov 2026 11:14:57 UTC (17:14:57 Asia/Dhaka), one record for Amendments 15 and 16. Deposited file `D_RS_freeze_deposit.zip`, SHA-256 `09eb2642a8f3b349383dfba0c6c528f5e5d75753e51d3674329253373167c83f` (downloaded from the record and verified; identical to `paper/release/D_RS_freeze_deposit.zip`). No stage-D or stage-RS training, tuning or evaluation had run at that time. This deposit line is the only change to `AMENDMENTS.md` after Freeze v18; replacing it with the pending line restores the frozen hash.
+
+## Amendment 17: 26 Dec 2026 (confirmation of the log-trained learner, LQ, and the controls RF, PA, NQ, RX, EX, EXF and AL; before any of its training, tuning or evaluation)
+**Purpose** (`A17_review_controls_prereg.md` §1). Part A tests, on new traces and at two other operating points, whether fitted-Q trained on logged feedback beats the rules, OLLA and online RL. Amendment 15 built it as a control for planning; it has never had a pre-registered test against them. Part B asks why learners trained on logs beat online RL.
+
+**Scope and objects.**
+- Spec: `A17_review_controls_prereg.md` (r5, author-approved 26 Dec 2026, sha256 `6a1d69a11228559e3f28abdce1e2bcb9319bc523d3ccb493941969ae007863be`).
+- Code: `Optimized/v17x/a17/`, `paper/analysis/a17_stats.py` and `paper/analysis/a17_best_table.py`; 51 files, listed in Freeze v19. The approved code is that of commit `dbec547`.
+- Frozen objects reused: those of Amendments 13–16, unchanged. New checkpoints, fitted models and the tuning table are hashed in `A17_objects.sha256` and committed before evaluation.
+
+**Multiplicity.** +8 cases (`LQ`, `RF`, `PA`, `NQ`, `RX`, `EX`, `EXF`, `AL`), 116 tests (60 primary, 56 secondary), added to the project-wide Bonferroni pool.
+
+**Checks passed before the freeze** (calibration traces, synthetic data and short smoke runs only):
+- 14 unit checks (`a17/a17_unit_checks.m`), among them: the exploring trainer with ε = 0 is bit-identical to the Amendment 16 trainer; the fitted-Q code reproduces the stored L2-full model; the statistics code counts 116 tests and matches the 25 wording rows;
+- fix check of §3 (stored R6a seed 1, seven actions, calibration traces 60001–60100): the frozen rule differs from the evaluator in 45 of 15,241 scheduled TTIs (0.30 %), the corrected rule in 0;
+- every driver run end to end on a copy of the code with 3 episodes, 2 seeds, short fits and calibration traces in place of every bank and of the validation set; a stopped and resumed evaluation gave identical files. The comparison of the RF reproducibility gate was not run there; it runs first in the stage. The one other set touched was traces 1–20 of the second fresh bank, by the §10 gate that reproduces the stored values of the frozen L2-full, L1-full and combined table;
+- both self-tests rerun against the frozen text.
+
+**Disclosures.**
+- **D17-1, unit check 3.** The check was first written for transmitted decisions and failed: the proportional-fair scheduler ranks users by the rate of the drawn action. With the author's approval (25 Dec 2026) it counts every draw for a user awaiting a new transmission; the tilt among transmitted decisions is reported by the check and disclosed in §12. No trainer line changed for this beyond recording the counts.
+- **D17-2, evaluated RL network.** Earlier amendments name validation traces 80001–80010 as the traces of the RL trainer's checkpoint selection. The stored results evaluate the last network, not the validation-best one (§2a). In 38 of the 40 stored seeds of NR2, NR2-fix, R6a and NR-G10 the two networks differ. No stored result changes and no new on-time ratio was computed to find this. §7a, added for it, is descriptive; its binding rule covers every comparison of §8 in which a learner draw beat the last network, and the stronger consequences apply only where §7a names them.
+- **D17-3, environment.** The interpreter of the Amendment 15 and 16 fits (`D:\miniconda`) no longer exists. Tree fits use the pinned environment of review28 (NumPy 2.3.5, scikit-learn 1.7.1), checked by unit check 12; neural fits use a new environment (`a17/requirements_a17.txt`). `a17/a17_check_trainer.m` runs the Amendment 16 trainer check in place of `rs/rs_check_trainer.m`. No frozen file changed.
+- **D17-4, review of the prep code.** A review after the first prep commit (`a46780e`) led to the fix check above, reproduction of the new learners' validation scores, a ban on fitting at evaluation time and a stricter object gate, all before the freeze.
+
+**Freeze v18 check.** At the start of this freeze `AMENDMENTS.md` no longer matched Freeze v18, because deviations D15-7 to D15-12, D16-4 to D16-7 and the deposit DOI were logged after that freeze (SHA-256 then: `f1694d8303d7814470be707bdb5dca50e369985e475303f146c32dd5e13fb5b6`). Freeze v19 records its hash with this entry. No other frozen file differed.
+
+**Compute** (§10). Measured estimate: about 42 machine-hours; stop and ask above 63. Rule R6: one retry, then halt.
+
+**Order** (§10). Freeze v19 → new, separate Zenodo deposit → its DOI in `A17_DEVIATIONS.md`, which is outside the freeze list and takes every later deviation and restart → RF gate → training, tuning and fits → commit of the objects → evaluation → statistics. `a17/a17_require_freeze.m` refuses to run a stage unless the amendment and every A17 code file match `FREEZE.sha256`. This file is not edited again for Amendment 17.
+
+**What is not changed.** Every frozen file of earlier amendments is unchanged except `AMENDMENTS.md`, which holds the lines logged after v18 and gains this entry.
+
+**Freeze v19:** hashes in `paper/proposals/FREEZE.sha256` (v18 kept as `FREEZE_v18.sha256`). The stage may start once this entry and the v19 freeze file are committed, `sha256sum -c FREEZE.sha256` passes and the public deposit exists.
