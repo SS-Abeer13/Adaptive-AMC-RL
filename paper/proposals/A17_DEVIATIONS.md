@@ -60,3 +60,43 @@ Amendment 17. `AMENDMENTS.md` is not edited again for this amendment.
   have 10 checkpoints and every hash matches its `ckpt.sha256`; `lq_fit_all` wrote 20 models. No AL draw has a
   selected checkpoint. `FREEZE.sha256` checks (127 entries). The tracked `v17/logs/heartbeat_v17.txt`, which the
   trainers overwrite, was restored to its pre-run content.
+
+### A17-D4, RF trained on the original PC and handed over (27 Dec 2026, 06:36 Asia/Dhaka)
+
+- **Replaces the consequence noted in A17-D1.** The §3 gate, unchanged, passed bit for bit on the original PC
+  (MATLAB 9.14.0.2206163, R2023a, 4 computation threads): 1158.0 s, ended 26 Dec 2026 22:58:01. R6a-fix seeds
+  1-10 were then trained there: 0 restarts (each seed has one log, attempt 1), seed 10 finished 27 Dec 2026
+  about 02:25. The failed gate on the second PC stands as recorded.
+- **Check** (second PC). The 13 SHA-256 values the author supplied (`rf/ckpt.sha256`, ten checkpoints,
+  `rf_repro/train_1.mat`, `logs_pc1/gate.log`) all match, and the ten checkpoints match `rf/ckpt.sha256`.
+  The ten files and `ckpt.sha256` were copied to `Dataset/a17/ckpt/rf/`. SHA-256 of that `ckpt.sha256`:
+  `bc90ebc3f26c7cc1571a603330e837f12513c6926c8a3299a2b5dd1deb0dc739`.
+- This PC's failed `ckpt/rf_repro/` is kept. The passed gate checkpoint stays in `from_pc1/rf_repro/`
+  (SHA-256 `f6660437961998ab4dc76e6669bd80970db6c2731bb5840717a5c61190f22eb5`).
+- **Logs** in `Dataset/a17/from_pc1/logs_pc1/` (not committed). `fix_driver.log` stops after seed 1; the seed
+  logs are the record. SHA-256:
+
+```
+2f91e30568eec5d10eb631005b80506ef14402fce63d501307eba246f9739d6b *fix_driver.log
+4530f24da2b35d02840de1f287cbde7279a5ad780e83b68cdf2683448167ca3b *fix_seed10_try1.log
+c5cc983c27822ba1c4556a4cb37b4832596da82b5896209592b308ea3ca1c861 *fix_seed1_try1.log
+0e57cd1418ad98f2495bf1973ebc46df9abc7334508848e55c30ad4c745abe50 *fix_seed2_try1.log
+a0f79637775c351a52fc559cd62b321b99f08008bf99c608da8a5520435937cb *fix_seed3_try1.log
+7becbb7d579f59a9e49ed5695b33319efcc5aeab75429673e2dc54866881fc8d *fix_seed4_try1.log
+bbfa4399d172a2d19e7e1b4077bda9c97423b5fa7f4825fdbfac99d69601d3cc *fix_seed5_try1.log
+cfd7fae29279797b1b488cdb2257bac7238a135e2a11d1b70cc342527d49bc80 *fix_seed6_try1.log
+7f8640ebbd52e424f5e62d2d405803adf4f018015bccc2f4535328922b7cb5a9 *fix_seed7_try1.log
+65194195396fe57970316279180bdcab2ed7bd6859010caed244c8a82dc17e9f *fix_seed8_try1.log
+7ee7fdd6f88aeabae6a90602ef3a93b547007f5222a814ac4b592af521bad770 *fix_seed9_try1.log
+81e5f9624d4b0d6c4b89cbf22115ea286296a35a2d7321a9d921fce219b57480 *gate.log
+```
+
+### A17-D5, correction 1 to the AL export check (27 Dec 2026, 06:36 Asia/Dhaka)
+
+- `A17_correction_1.md` approved by the author. Only the check in `a17/al_export.m` changes. Frozen as
+  Freeze v20; the v19 list is kept as `FREEZE_v19.sha256`.
+- **Tests** (stored logits and logged rows only, no validation or evaluation trace). `al_export(1, [], false)`
+  passed: 50 checkpoints, largest difference 1.91e-05, 0 rows with another highest-logit action. Negative test
+  (1e-3 added to `w3(1,1)` of checkpoint 4 in a temporary copy, then deleted): failed as required, 0.00391
+  against a limit of 4.97e-05. The stored draw 1 file is unchanged.
+- AL has not been run further. It waits for the public deposit of Freeze v20.

@@ -1,4 +1,4 @@
-# FREEZE v19 (amendment 17, 26 Dec 2026: confirmation of the log-trained learner LQ and controls RF, PA, NQ, RX, EX, EXF, AL; A17_review_controls_prereg.md r5, Optimized/v17x/a17/, analysis/a17_stats.py and a17_best_table.py; earlier entries unchanged except AMENDMENTS.md). Verify: cd paper/proposals && sha256sum -c FREEZE.sha256
+# FREEZE v20 (amendment 17 correction 1, 27 Dec 2026: A17_correction_1.md, tolerance of the AL export check; only the hash of Optimized/v17x/a17/al_export.m changes and A17_correction_1.md is added; FREEZE_v19.sha256 keeps the previous list). Verify: cd paper/proposals && sha256sum -c FREEZE.sha256
 c629332df0eb98086d201a61505758716bfde5dbfc3dd33175d1d24bad5b8bbd  G6_calibration_budget_prereg.md
 3a69b7d023c601f8c221ca03b4ec60b67d2953c2855c23878683ddf8330f1b5d  W1_warmup_prereg.md
 ed4e5e38faadf9ee7ecff10fa0c65367413aaa91526efec9c720d780716f0258  NR1_nonoracle_residual_prereg.md
@@ -105,7 +105,7 @@ be2577a3aa5ae677b436d4b88a541cae6ea2f76dceba2b46d403f39b7b9eacb4  ../../Optimize
 1c903da5346f5a2f0d279e77ef39ebaf2ef7587a44fc34cb2e2ad3edbaf51835  ../../Optimized/v17x/a17/a17_unit_checks.py
 05a5ed274d313396b147d350d64258db6fd68b4ef4ea10ee3d6e98dedbf6c564  ../../Optimized/v17x/a17/a17_val_score.m
 c2fef5a91b5522adf5f2eeb29ca613c7faf005f639dd73668102e5ceb15cbc7a  ../../Optimized/v17x/a17/a17_val_traces.m
-f124666bbdea41660e8543994371cfe69d907c0fb059979d315d076929c70bb0  ../../Optimized/v17x/a17/al_export.m
+08c08e9f174c9989eaf8a3f95afee8ae3e98e1e281ce6e609741171353911be6  ../../Optimized/v17x/a17/al_export.m
 bf2cd15ba799085558d1c1225477c29671d72f6fca44db2a0860424f850d974f  ../../Optimized/v17x/a17/eps.diff
 dc521942408d88add6de437377a40c28683b454965f87bd1f4e11d3978853ade  ../../Optimized/v17x/a17/evalPolicy.diff
 11c4d913b7e20336e640e57bbc66bf5e13a44da1f29babc8a5635fad81e56917  ../../Optimized/v17x/a17/evalPolicy_a17.m
@@ -126,3 +126,4 @@ f46ba89ac103af8acb02b1d74acd6b0a88ed4a5271edb1ee2edba6aa26c89dee  ../../Optimize
 8d1247c25f26617c33c42a5d26168021b7c501e678105731a7c464bf26786fdf  ../../Optimized/v17x/a17/train_a17_trees.py
 0a01738537112afb8af00c53f8eb2504543fedfa6b158fcefcaf674ca3a8c228  ../analysis/a17_stats.py
 9dc80086b25ea4d56aee242e3500841a2c63fd84485cd275141e39b155856af3  ../analysis/a17_best_table.py
+b0b63086755dd0bd9fde295a430182384acb592ccc3ba113f17cefd874c6937e  A17_correction_1.md
