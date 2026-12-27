@@ -114,3 +114,51 @@ cfd7fae29279797b1b488cdb2257bac7238a135e2a11d1b70cc342527d49bc80 *fix_seed6_try1
   row changing its highest-logit action. Selected on validation traces 80001-80010 (checkpoint update,
   largest logit difference): draw 1: 40000, 1.91e-05; draw 2: 16000, 3.05e-05; draw 3: 34000, 2.29e-05;
   draw 4: 6000, 3.05e-05.
+
+## Phase 5
+
+### A17-D6, LQ decision times are measured on the original PC (27 Dec 2026, 07:56 Asia/Dhaka)
+
+- **What changes.** `lq_timing.py` is not run on the second PC. The author runs it on the original PC and
+  copies `lq_timing.csv` and `d2_lq_samples.mat` into `Dataset/a17/`; their SHA-256 are logged here when
+  they arrive. `lq_side_effects` runs after that.
+- **Reason.** All decision times in the paper come from the original PC, so LQ is timed there.
+- **Model check.** SHA-256 on the second PC of the timed model,
+  `L2_full_draw1_leaf15_iter300_K5.joblib`:
+  `77bc52dd82a91be14d3caa1c5be5380f57945270594f5b49af3cf8f7230b26a7`.
+  The original PC's value is to be compared with it.
+- **Files received** (27 Dec 2026, 08:26 Asia/Dhaka), from the original PC, all matching the author's
+  values: `lq_timing.csv`
+  `61e9f7b5d63137642d4317d3fdb8f2f64b78dacd899215e3438781f5de7b2f14`; `d2_lq_samples.mat`
+  `03235c941e84729dda271425adf3acb2fb3891787cd697c2224c5da0f64ccbad`. The timed model is the same file on both
+  PCs (`77bc52dd82a91be14d3caa1c5be5380f57945270594f5b49af3cf8f7230b26a7`, checked by the author and here).
+  The two files arrived in `Dataset/a17/from_pc1/a17/` and were copied to `Dataset/a17/`. `lq_side_effects`
+  runs after the evaluation lanes, not beside them.
+
+### A17-D7, unexpected restart of the second PC during Phase 5 (27 Dec 2026, 09:44 Asia/Dhaka)
+
+- **What happened.** The four evaluation lanes started 27 Dec 07:56. The last trace files were written at about
+  08:35. Windows booted again at 09:29:51 and records the previous shutdown as unexpected (Kernel-Power 41,
+  bugcheck code 0, no sleep, no power-button press). A power cut or a hard freeze; the logs do not say which.
+- **State.** Traces saved: lqm 19, ctrl 135, lqw 43, g2 81 of 500. No pass had finished and no result was
+  opened. No gate or assertion had failed.
+- **Restart.** The one retry of rule R6 for `lqm`, `ctrl`, `lqw` and `g2`. Finished trace files are kept;
+  the runner first checks that each loads and moves any that does not to `bank_<tag>/damaged/`.
+
+### A17-D8, second unexpected restart; Phase 5 halted (27 Dec 2026, 11:56 Asia/Dhaka)
+
+- **What happened.** The lanes of A17-D7 resumed at 09:44:38. The last trace file was written at 09:51:13
+  (`ctrl`). Windows booted again at 11:53:29 and records the previous shutdown as unexpected (Kernel-Power
+  41). No WHEA hardware event, minidump, or display or disk error was found. Cause not known.
+- **Halt.** `lqm`, `ctrl`, `lqw` and `g2` had used their one retry (rule R6), so nothing was restarted.
+- **State.** Traces saved: lqm 19, ctrl 150, lqw 43, g2 81 of 500; g3 and the validation-best passes not
+  started. All 293 trace files load. None was moved or deleted. No pass had finished, no result was opened,
+  and no gate or assertion had failed.
+
+### A17-D9, second restart approved by the author (27 Dec 2026, 11:59 Asia/Dhaka)
+
+- **Cause, as reported by the author:** power cuts (A17-D7 and A17-D8).
+- **Approval.** The author approved resuming the four lanes, one restart beyond the single retry of rule R6 for
+  `lqm`, `ctrl`, `lqw` and `g2`. Finished trace files are kept. Each trace is seeded on its own, so an
+  interrupted pass gives the same values as an uninterrupted one. `g3` and the validation-best passes have not
+  started and keep their one retry.
