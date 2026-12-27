@@ -100,3 +100,17 @@ cfd7fae29279797b1b488cdb2257bac7238a135e2a11d1b70cc342527d49bc80 *fix_seed6_try1
   (1e-3 added to `w3(1,1)` of checkpoint 4 in a temporary copy, then deleted): failed as required, 0.00391
   against a limit of 4.97e-05. The stored draw 1 file is unchanged.
 - AL has not been run further. It waits for the public deposit of Freeze v20.
+
+## Deposit of correction 1 (Freeze v20)
+- **Public deposit:** Zenodo, DOI [10.5281/zenodo.25672059](https://doi.org/10.5281/zenodo.25672059), record
+  created 27 Dec 2026 06:41:05 Asia/Dhaka (00:41:05 UTC). Commit `d1c122e`, pushed by the author.
+- **File check** (27 Dec 2026, 06:41 Asia/Dhaka): `A17_freeze_deposit_v20.zip` downloaded from the record,
+  147,158 bytes, SHA-256
+  `e501cac51c95be92916272e0061983fc901732fda322b135d22be50f2d7e9279`, identical to the file built at
+  Freeze v20.
+- No AL checkpoint had been selected and no draw 2-4 had been trained at that time.
+- **AL, draws 1-4** (27 Dec 2026, 06:41-06:57, `Dataset/a17/logs/run_phase4_al.py`, one draw at a time, logs
+  `al_<k>_v20_try1.log`). Draw 1 was not trained again. 0 restarts. All four passed the relative limit, with no
+  row changing its highest-logit action. Selected on validation traces 80001-80010 (checkpoint update,
+  largest logit difference): draw 1: 40000, 1.91e-05; draw 2: 16000, 3.05e-05; draw 3: 34000, 2.29e-05;
+  draw 4: 6000, 3.05e-05.
