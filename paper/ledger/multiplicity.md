@@ -127,8 +127,17 @@ The table in Section 7 stops at NR-G10. The stages below were added later; cumul
 | FT | +1 | +0 | +25 | 107 | 182 | 1,845 |
 | D | +1 | +0 | +20 | 108 | 182 | 1,865 |
 | RS | +1 | +0 | +10 | 109 | 182 | 1,875 |
+| LQ | +1 | +0 | +64 | 110 | 182 | 1,939 |
+| RF | +1 | +0 | +5 | 111 | 182 | 1,944 |
+| PA | +1 | +0 | +12 | 112 | 182 | 1,956 |
+| NQ | +1 | +0 | +12 | 113 | 182 | 1,968 |
+| RX | +1 | +0 | +10 | 114 | 182 | 1,978 |
+| EX | +1 | +0 | +5 | 115 | 182 | 1,983 |
+| EXF | +1 | +0 | +0 | 116 | 182 | 1,983 |
+| AL | +1 | +0 | +8 | 117 | 182 | 1,991 |
 
 - **FT (Amendment 13 §8; seeds per Amendment 14):** one case (`FT`), no scheme evaluation; FT-H1 to H3 add 9 tests and the secondary families 16, entered directly in the `tests` column. S-SYM and T-GBT add none.
 - **D (Amendment 15, D_experiments_prereg.md §11):** one case (`D`), no scheme evaluation; D1-P adds 4 tests and D1-S1 to S4 add 16, entered directly in the `tests` column. D2 and D3 add none.
 - **RS (Amendment 16, RS_retrain_prereg.md §10):** one case (`RS`), no scheme evaluation; RS-H adds 4 tests and RS-S1 to S3 add 6, entered directly in the `tests` column.
-- **Totals now:** 109 cases, 182 scheme evaluations, Bonferroni pool ≤ 182 × 10 + 25 + 20 + 10 = 1,875 tests (`NProjCases`, `NProjRows`, `NProjTests` in `paper/manuscript/numbers.tex`).
+- **Amendment 17 (A17_review_controls_prereg.md §11):** eight cases (`LQ`, `RF`, `PA`, `NQ`, `RX`, `EX`, `EXF`, `AL`), no scheme evaluation; 116 tests (60 primary, 56 secondary), entered directly in the `tests` column. `EXF` enters only as a comparator, so its tests are counted under `LQ`.
+- **Totals now:** 117 cases, 182 scheme evaluations, Bonferroni pool ≤ 182 × 10 + 25 + 20 + 10 + 116 = 1,991 tests (`NProjCases`, `NProjRows`, `NProjTests` in `paper/manuscript/numbers.tex`, rebuilt with the results text).
