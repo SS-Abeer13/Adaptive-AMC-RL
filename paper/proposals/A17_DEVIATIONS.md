@@ -171,3 +171,14 @@ cfd7fae29279797b1b488cdb2257bac7238a135e2a11d1b70cc342527d49bc80 *fix_seed6_try1
 - **In the paper.** The paper will give the verdict and all four draws, and will not use the wording row alone.
   The cause of the gap stays open, as section 9 requires.
 - **When decided.** After the results were seen. No verdict changes.
+
+### A17-D11, "best calibrated rule" in the LQ-H1 wording row (28 Dec 2026)
+
+- **Verdict.** LQ-H1 stays "confirmed". Its four comparators were fixed in section 8 and all were beaten.
+- **Problem.** The wording row says LQ beat "the best calibrated rule". The rule comparator of LQ-H1 is the
+  combined table (Context-joint-500). On the main bank the calibrated designed rule (`Rule`) scored higher:
+  59.85 against 59.76 % on time. LQ scored 71.12 % (mean of four draws).
+- **What was not tested.** LQ against `Rule` is not one of the pre-registered comparisons. No test was run.
+- **In the paper.** The paper will name the combined table as the comparator, will report the value of `Rule`,
+  and will not claim a confirmed win over the best calibrated rule.
+- **When decided.** After the results were seen. No verdict changes.
