@@ -1,0 +1,15 @@
+LQM  RF       last  60.84  val-best  61.63  LQ         71.08  70.99  70.98  71.44  [LQ-H1] beat: 1 2 3 4; reached: -; not reached
+LQM  RF       last  60.84  val-best  61.63  L1-full    70.02  70.79  70.49  70.26  [LQ-S1] beat: 1 2 3 4; reached: -; not reached
+LQM  EXF      last  62.55  val-best  63.51  LQ         71.08  70.99  70.98  71.44  [LQ-H1] beat: 1 2 3 4; reached: -; not reached
+LQM  EXF      last  62.55  val-best  63.51  L1-full    70.02  70.79  70.49  70.26  [LQ-S1] beat: 1 2 3 4; reached: -; not reached
+D    NR2-fix  last  61.43  val-best  62.39  L1np-res   65.95  66.23  65.44  65.41  [PA-S1] beat: 1 2 3 4; reached: -; not reached
+D    NR2-fix  last  61.43  val-best  62.39  N1-res     65.34  65.44  65.32  65.64  [NQ-H] beat: 1 2 3 4; reached: -; not reached
+D    NR2-fix  last  61.43  val-best  62.39  N2-res     66.64  65.54  65.95  64.87  [NQ-S2] beat: 1 2 3 4; reached: -; not reached
+D    NR2-fix  last  61.43  val-best  62.39  AL-res     59.46  63.34  61.58  63.64  [AL-H] beat: 2 4; reached: -; not reached
+D    RF       last  61.11  val-best  61.89  L0-full    66.83  68.49  67.33  67.72  [RF-H] beat: 1 2 3 4; reached: -; not reached
+D    EX       last  61.61  val-best  62.24  L0-res     64.00  64.78  63.68  64.47  [EX-H] beat: 1 2 3 4; reached: -; not reached
+D    RX1      last  61.40  val-best  62.59  L0-res     64.00  64.78  63.68  64.47  [RX-H] beat: 1 2 3 4; reached: -; not reached
+D    RX2      last  62.45  val-best  63.32  L0-res     64.00  64.78  63.68  64.47  [RX-H] beat: 1 2 3 4; reached: -; not reached
+
+Binding on the text (section 7a):
+  Nothing binds.

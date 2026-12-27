@@ -1,0 +1,34 @@
+LQ-H1: confirmed
+LQ-H2: confirmed
+LQ-S1: confirmed
+LQ-S2: confirmed
+LQ-W: confirmed
+RF-H: holds
+RF-S1: INCONCLUSIVE
+PA-H: draw-dependent
+PA-S1: learner wins
+PA-S2: draw-dependent
+NQ-H: learner wins
+NQ-S1: draw-dependent
+NQ-S2: learner wins
+RX-H: holds
+EX-H: holds
+EX-S1: no difference
+AL-H: RL wins
+AL-S1: HURTS
+RX-S1: no difference / no difference
+
+Wording (section 9):
+  LQ-H1: On fresh traces, fitted-Q trained on logged feedback beat re-tuned OLLA, the best calibrated rule and online RL with the same actions, for every training draw.
+  LQ-H2: Fitted per operating point, it also beat re-tuned OLLA and the combined table at a higher load and at a longer deadline.
+  RF-H: Retrained with the corrected trainer, RL-full still lost to every training draw of the full supervised learner.
+  PA-H: Whether the payload input helped depended on the training draw; these data do not settle it.
+  NQ-H: Neural networks trained on the same logs also beat RL; the advantage is not specific to gradient-boosted trees.
+  RX-H: Without its prior towards the base rule, and with twice the training, residual A2C still lost to every training draw of the supervised learner.
+  EX-H: Trained online with the logs' exploration rate, residual A2C still lost to every training draw of the supervised learner.
+  AL-H: RL's own actor did worse when trained offline on the learners' logs than when trained online.
+
+Headline rule:
+  Title and abstract may present the log-trained learner as the winning method.
+  "Best" means best among the tested schemes (DELUXE, SALAD and most published OLLA variants are not run).
+  The cause of the gap stays open.
