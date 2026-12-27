@@ -162,3 +162,12 @@ cfd7fae29279797b1b488cdb2257bac7238a135e2a11d1b70cc342527d49bc80 *fix_seed6_try1
   `lqm`, `ctrl`, `lqw` and `g2`. Finished trace files are kept. Each trace is seeded on its own, so an
   interrupted pass gives the same values as an uninterrupted one. `g3` and the validation-best passes have not
   started and keep their one retry.
+
+### A17-D10, the AL-H wording row misdescribes the data (28 Dec 2026)
+
+- **Verdict.** The frozen verdict of AL-H stays "RL wins", because one draw loses.
+- **Problem.** Its wording row misdescribes the data. AL against NR2-fix is -3.2, +3.1, +0.2 and +3.6 % for
+  draws 1-4 (mean 62.0 against 61.4 % on time).
+- **In the paper.** The paper will give the verdict and all four draws, and will not use the wording row alone.
+  The cause of the gap stays open, as section 9 requires.
+- **When decided.** After the results were seen. No verdict changes.
