@@ -12,7 +12,7 @@ function rc_search(what, obj, limit)
     if nargin < 3, limit = inf; end
     assert(any(strcmp(obj, {'orig', 'rx'})), 'RC:obj', 'objective is orig or rx');
     state = fullfile(cfg.rcout, sprintf('search_%s_%s_state.mat', what, obj));
-    [traces, envE] = calib_traces(cfg);
+    [traces, envE] = rc_calib_traces(cfg, 500);
     TR = traces;                                        % serial: one MATLAB at a time (D15-8)
     switch what
         case 'fixed'
@@ -57,25 +57,6 @@ function rc_search(what, obj, limit)
         fprintf('rc search %s: done, setting saved\n', what);
     end
     rc_mem('end');
-end
-
-function [traces, envE] = calib_traces(cfg)
-% as stage_g6a.m
-    v17_setup;
-    tag = 'M1_dl_rtt8';
-    ov = C.(tag); o = base; fn = fieldnames(ov);
-    for k = 1:numel(fn), o.(fn{k}) = ov.(fn{k}); end
-    data = load(fullfile(cfg.v17, 'Dataset', sprintf('results_v17_%s.mat', tag)));
-    envE = data.results.env; envE.scheduler = 'pf';
-    traces = struct('SINR', {}, 'obsS', {}, 'meta', {}, 'U', {});
-    for j = 1:500
-        rng(600000 + j);
-        [Strue, ~, meta] = generateChannel_v17(o.simTime, envE);
-        obsS = cqiFeedback_v17(Strue, envE, meta.delays);
-        meta.trace_id = 10000 + j;
-        rng(610000 + j); Uc = rand(o.simTime, envE.N);
-        traces(j).SINR = Strue; traces(j).obsS = obsS; traces(j).meta = meta; traces(j).U = Uc;
-    end
 end
 
 function x = total(TR, n, e, ptype, seed_of, obj)

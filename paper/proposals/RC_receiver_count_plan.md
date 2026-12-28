@@ -45,7 +45,19 @@ needed a retransmission.
    `arr > countFrom` and a finite `t_ack` equals `sum(info.okU)`, the simulator's own count.
 
 Tests 2 and 3 run on calibration-seed traces 600001-600020 before the passes, and on every trace of the passes.
-Test 5 runs on the calibration-seed traces only.
+Test 5 runs on the calibration-seed traces and, pass or fail only, on every scheme and trace of the four passes.
+
+Added after Stop 1, before any RX search (author's decision):
+
+6. `evalPolicy_g6rc.m`, calibration traces 1-20 of the rule searches, three stored rules (Fixed, OLLA-tuned,
+   Context-joint-500), search environment and random numbers: tests 2, 3 and 5 (`rc_tests('inv6')`).
+7. Same traces, the three stored rules through `evalPolicy_g6rc.m` and `evalPolicy_rc.m` with the same
+   environment, channel and random numbers: ACK and RX counts per user are identical, in the search
+   environment and in the Amendment 17 rule environment (`rc_tests('same')`). If they differ, the work stops and
+   neither evaluator is adapted.
+8. Repeat check, after the four passes: traces 50, 100, ..., 500 of every bank (main, rules, G2, G3) are
+   computed again in a fresh MATLAB; every stored field is bit-identical, NaN equal to NaN (`rc_repeat`).
+9. Before the statistics, the hash list of every bank has exactly its four files and all hashes match.
 
 ## 4. Part A: the same controllers, scored both ways
 
@@ -107,24 +119,40 @@ Sentences:
 
 ## 7. Order and rules
 
-1. Code, this plan and the tests. **Stop 1:** report, with hours; the author decides about the table search.
-2. Rule searches (check, then RX), freeze the settings.
-3. Passes main, rules, G2, G3. Nothing from the evaluation traces is printed, plotted or summarised before all
-   passes are finished and hashed. The exact-match check prints pass or fail only.
-4. `rc_stats.py`; report every result.
+1. Code, this plan and the tests. **Stop 1:** report, with hours. Approved, with the additions marked here.
+2. The added checks (tests 6 and 7 and the repeated tests), then a commit.
+3. RX searches (`fixed:rx`, `olla:rx`, `table:rx`), `rc_freeze_rules(true)`, commit of the frozen settings and
+   their hash.
+4. Pass rules first, with the restart drill. Then main, G2, G3, then the repeat check.
+5. Hash and commit all per-trace files. Only then `rc_stats.py`.
+6. **Stop 2:** the three verdict tables (every draw: margin, interval, corrected p, traces won), the descriptive
+   table, every deviation, every crash with time and position, and the commits.
 
-A failure is retried once, then the work stops. No definition, scheme list or test changes after results exist.
+Nothing from the evaluation traces is printed, plotted or summarised before all passes are finished and hashed.
+The exact-match, okU and repeat checks print pass or fail only. A failed check, a value that differs or a
+reached limit stops the work. No definition, scheme list or test changes after results exist.
 
 **Execution (D15-8).** One MATLAB at a time, a fresh one for every bank and every search, output to a log file
 only, no standby. Process memory is logged at the start and the end. Traces and search states are saved under
 a temporary name and renamed when complete. The searches run serially.
 
-**Restart rule for the full passes** (`rc/rc_run.py`). After a crash, restart in a fresh MATLAB and go on from
-the saved traces. Every crash is logged with its time and trace. Stop if the same trace crashes twice, or
-after five crashes in one bank. A MATLAB error (a failed test, assertion or hash) is not a crash: it stops
-at once. The same rule applies to a search, with its saved state in place of the trace. A crash while MATLAB
-exits, after a job has written its final file, is logged and the job counts as done; the final file of a pass
-(its hash list) is written only after the pass's checks.
+**Restart rule** (`rc/rc_run.py`). After a crash, restart in a fresh MATLAB and go on from the saved traces.
+Every crash is logged with its time and trace. Stop if the same trace crashes twice, or after **fifteen**
+crashes in one job (five before Stop 1; raised by the author). Finished traces are not affected by a restart,
+because every trace has its own seeds. A MATLAB error (a failed test, assertion or hash) is not a crash: it
+stops at once. The same rule applies to a search, with its saved state in place of the trace, and to the repeat
+check. A crash while MATLAB exits, after a job has written its final file, is logged and the job counts as
+done; the final file of a pass (its hash list) is written only after the pass's checks. A test is retried once.
+
+**Start of MATLAB** (after Stop 1, author's decision): as in `Dataset/a17/logs/run_phase5.py`, without `-wait`,
+with `CREATE_NEW_PROCESS_GROUP`, and with its stall watch: 20 minutes without CPU use or log output stops the
+process the runner started and counts as a crash. Phase 5 ran about 23 MATLAB hours this way on this PC without
+a crash, so the faults of 28 Dec are not fully explained by the earlier record.
+
+**Hash lists** `rc_<bank>.sha256` and `rx_rules.sha256` are written to a temporary name and renamed.
+
+**Restart drill.** In the rules pass the MATLAB process is stopped once from outside after at least 20 finished
+traces (`rc/rc_drill.py`). The runner logs it as `DRILL`, restarts and goes on. It is not a crash.
 
 ## 8. Crashes before Stop 1
 

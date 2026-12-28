@@ -61,12 +61,37 @@ def analyse(P, table_included):
     return rows, lines
 
 
-def check_hashes(tag):
-    for ln in open(os.path.join(DS, f'rc_{tag}.sha256'), encoding='utf-8').read().split('\n'):
-        if ln.strip():
-            want, name = ln.split(' *')
-            got = hashlib.sha256(open(os.path.join(DS, name.strip()), 'rb').read()).hexdigest()
-            assert got == want, f'{name}: hash differs'
+def check_hashes(tag, ds=None):
+    """the list of a bank has exactly its four files and every hash matches"""
+    ds = ds or DS
+    lines = [ln for ln in open(os.path.join(ds, f'rc_{tag}.sha256'), encoding='utf-8').read().split('\n') if ln.strip()]
+    want_names = {f'pertrace_{n}_{tag}.csv' for n in ('orig', 'ack', 'rx')} | {f'side_{tag}.csv'}
+    entries = [ln.split(' *') for ln in lines]
+    assert len(entries) == 4 and {n.strip() for _, n in entries} == want_names, f'{tag}: the list is not the four files'
+    for want, name in entries:
+        got = hashlib.sha256(open(os.path.join(ds, name.strip()), 'rb').read()).hexdigest()
+        assert got == want, f'{name}: hash differs'
+
+
+def selftest_hashes():
+    with tempfile.TemporaryDirectory() as d:
+        names = [f'pertrace_{n}_x.csv' for n in ('orig', 'ack', 'rx')] + ['side_x.csv']
+        lines = []
+        for n in names:
+            open(os.path.join(d, n), 'w').write(n)
+            lines.append(hashlib.sha256(n.encode()).hexdigest() + ' *' + n)
+
+        def ok(entries):
+            open(os.path.join(d, 'rc_x.sha256'), 'w').write('\n'.join(entries) + '\n')
+            try:
+                check_hashes('x', d)
+                return True
+            except AssertionError:
+                return False
+        assert ok(lines)
+        assert not ok(lines[:3]) and not ok(lines[:3] + lines[:1]) and not ok(lines + lines[:1])
+        open(os.path.join(d, 'side_x.csv'), 'a').write('x')
+        assert not ok(lines)
 
 
 def means(path):
@@ -103,6 +128,7 @@ def write_out(out, rows, lines):
 
 
 def selftest():
+    selftest_hashes()
     A.B = 1000
     rng = np.random.default_rng(3)
     base = rng.uniform(0.4, 0.8, 200)
@@ -123,7 +149,7 @@ def selftest():
         got = [ln for ln in lines if ln.startswith('RC-')]
         assert all(f': {label} (' in ln for ln in got), got
         assert '[named]' not in ' '.join(lines)
-    print('rc_stats selftest PASS: holds, partly and does not hold reached; 16 + 12 + 16 tests')
+    print('rc_stats selftest PASS: holds, partly and does not hold reached; 16 + 12 + 16 tests; hash lists')
 
 
 def main():

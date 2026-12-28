@@ -1,0 +1,17 @@
+{"time": "2026-12-28 13:59:37", "event": "start", "pid": 39112, "log": "p2_test_rc_tests_hand_1228135937.log", "kind": "test", "job": "rc_tests('hand')"}
+{"time": "2026-12-28 14:00:17", "event": "end", "kind": "test", "job": "rc_tests('hand')", "attempt": 1, "exit": 0}
+{"time": "2026-12-28 14:00:17", "event": "start", "pid": 10680, "log": "p2_test_rc_repeat_selftest_1228140017.log", "kind": "test", "job": "rc_repeat('selftest')"}
+{"time": "2026-12-28 14:00:32", "event": "end", "kind": "test", "job": "rc_repeat('selftest')", "attempt": 1, "exit": 0}
+{"time": "2026-12-28 14:00:32", "event": "start", "pid": 37724, "log": "p2_test_cfg_rc_paths_f_tempname_sha256_rc_write_list_f_which_rc_write_list_type_f_assert_exist_f_tmp_file_delete_f_1228140032.log", "kind": "test", "job": "cfg = rc_paths(); f = [tempname '.sha256']; rc_write_list(f, {which('rc_write_list')}); type(f); assert(~exist([f '.tmp'], 'file')); delete(f)"}
+{"time": "2026-12-28 14:00:47", "event": "end", "kind": "test", "job": "cfg = rc_paths(); f = [tempname '.sha256']; rc_write_list(f, {which('rc_write_list')}); type(f); assert(~exist([f '.tmp'], 'file')); delete(f)", "attempt": 1, "exit": 0}
+{"time": "2026-12-28 14:00:47", "event": "start", "pid": 43412, "log": "p2_test_rc_tests_inv6_1228140047.log", "kind": "test", "job": "rc_tests('inv6')"}
+{"time": "2026-12-28 14:01:27", "event": "end", "kind": "test", "job": "rc_tests('inv6')", "attempt": 1, "exit": 0}
+{"time": "2026-12-28 14:01:27", "event": "start", "pid": 20148, "log": "p2_test_rc_tests_same_1228140127.log", "kind": "test", "job": "rc_tests('same')"}
+{"time": "2026-12-28 14:02:12", "event": "end", "kind": "test", "job": "rc_tests('same')", "attempt": 1, "exit": 0}
+{"time": "2026-12-28 14:02:12", "event": "start", "pid": 43384, "log": "p2_test_rc_search_fixed_orig_1228140212.log", "kind": "test", "job": "rc_search('fixed','orig')"}
+{"time": "2026-12-28 14:04:13", "event": "end", "kind": "test", "job": "rc_search('fixed','orig')", "attempt": 1, "exit": 0}
+{"time": "2026-12-28 14:04:13", "event": "start", "pid": 32052, "log": "p2_test_rc_search_olla_orig_1228140413.log", "kind": "test", "job": "rc_search('olla','orig')"}
+{"time": "2026-12-28 14:09:53", "event": "end", "kind": "test", "job": "rc_search('olla','orig')", "attempt": 1, "exit": 0}
+{"time": "2026-12-28 14:09:53", "event": "start", "pid": 32756, "log": "p2_test_rc_search_table_orig_1228140953.log", "kind": "test", "job": "rc_search('table','orig')"}
+{"time": "2026-12-28 14:37:32", "event": "end", "kind": "test", "job": "rc_search('table','orig')", "attempt": 1, "exit": 0}
+{"time": "2026-12-28 14:37:32", "event": "finished", "kind": "test", "job": "rc_tests('hand') rc_repeat('selftest') cfg = rc_paths(); f = [tempname '.sha256']; rc_write_list(f, {which('rc_write_list')}); type(f); assert(~exist([f '.tmp'], 'file')); delete(f) rc_tests('inv6') rc_tests('same') rc_search('fixed','orig') rc_search('olla','orig') rc_search('table','orig')"}

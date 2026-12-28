@@ -23,6 +23,7 @@ function rc_pass(tag)
     for i = 1:3, fprintf(F(i), 'trace_set,scheme,seed,trace,value\n'); end
     fprintf(F(4), 'trace_set,scheme,seed,trace,goodput,bler1,worst_rx,retx_share\n');
     V = nan(cfg.bank.n, numel(C)); bad = [0 0 0];     % ACK not RX; ACK needed a retransmission; ACK later than limit
+    n_oku = 0;                                        % logged ACK packets differ from sum(okU)
     lim = 2; if strcmp(tag, 'g3'), lim = 10; end
     for j = 1:cfg.bank.n
         L = load(fullfile(bdir, sprintf('trace_%03d.mat', j)));
@@ -32,6 +33,7 @@ function rc_pass(tag)
             for i = 1:3, fprintf(F(i), '%s,%s,%d,%d,%.17g\n', set_id, r.scheme, r.seed, j, r.(field{i})); end
             fprintf(F(4), '%s,%s,%d,%d,%.17g,%.17g,%.17g,%.17g\n', set_id, r.scheme, r.seed, j, r.goodput, r.bler1, r.worst_rx, r.retx_share);
             V(j, k) = r.value;
+            n_oku = n_oku + (r.oku_diff ~= 0);
             bad = bad + [r.ack_not_rx > 0, r.ack_retx > 0 && ~strcmp(tag, 'g3'), r.ack_maxage > lim];
         end
     end
@@ -42,12 +44,10 @@ function rc_pass(tag)
         fprintf('rc %s: exact match PASS on %d traces\n', tag, cfg.bank.n);
     end
     assert(all(bad == 0), 'RC:invariant', 'invariant FAIL on %s (ACK-not-RX, ACK-retx, ACK-late): %d %d %d', tag, bad);
+    assert(n_oku == 0, 'RC:oku', 'okU count FAIL on %s', tag);
+    fprintf('rc %s: okU count PASS\n', tag);
     % the hash file marks the pass as finished, so it is written only after the checks
-    fid = fopen(fullfile(cfg.rcout, ['rc_' tag '.sha256']), 'w');
-    for p = paths
-        [~, n, x] = fileparts(p{1}); fprintf(fid, '%s *%s%s\n', d_sha256(p{1}), n, x);
-    end
-    fclose(fid);
+    rc_write_list(fullfile(cfg.rcout, ['rc_' tag '.sha256']), paths);
     fprintf('rc %s: invariants PASS; pass complete, files written and hashed\n', tag);
     rc_mem('end');
 end
