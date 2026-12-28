@@ -1,0 +1,32 @@
+--- g6/evalPolicy_v17_g6.m
++++ rc/evalPolicy_g6rc.m
+@@ -1,2 +1,4 @@
+-function [tp, bler, cqi_err, act, info] = evalPolicy_v17_g6(ptype, policy, SINR_true, obs_SINR, env, meta, U)
++function [tp, bler, cqi_err, act, info] = evalPolicy_g6rc(ptype, policy, SINR_true, obs_SINR, env, meta, U)
++% RC (receiver-side counting check, paper/proposals/RC_receiver_count_plan.md): copy of
++% g6/evalPolicy_v17_g6.m with a passive per-packet log in info.pkt. Only insertions, marked RC.
+ % v9: U (T x N uniforms, optional) = common random numbers for outcome draws;
+@@ -149,2 +151,4 @@
+     H = harqInit_v17(N, env);
++    assert(isfield(env, 'harq_rtt') && env.harq_rtt > 0, 'RC:rtt', 'the log needs delayed feedback');   % RC
++    rcLog = rc_pktlog('init', N);                                                        % RC
+     useRTT = isfield(env, 'harq_rtt') && env.harq_rtt > 0;
+@@ -277,3 +281,5 @@
+ 
++        rcLog = rc_pktlog('fb', rcLog, fbList, t);                                              % RC
+         [Q, H] = trafficPre_v17(Q, t, env, H);
++        rcLog = rc_pktlog('arrive', rcLog, Q, t);                                               % RC
+         X = struct('age', ageM(t, :), 'dev', obs_SINR(t, :) - emaO, 'cn', cn, 'Q', Q, 't', t, ...
+@@ -530,2 +536,3 @@
+             [H, Q, bl1, isRetxTx] = harqTransmit_v17(sent, SINR_true(t, :), rb, H, Q, env, t, uRow);
++            rcLog = rc_pktlog('tx', rcLog, H, Q, rb, isRetxTx, env, t);                          % RC
+ 
+@@ -687,2 +694,3 @@
+             end
++            rcLog = rc_pktlog('fb', rcLog, fbList, t);                                          % RC
+             t_tx = t - env.harq_rtt;
+@@ -695,2 +703,4 @@
+     info = struct('okU', Q.okU, 'resU', Q.resU, 'sch_log', sch_log(1:n_sch, :));
++    assert(W == 0, 'RC:warm', 'the log does not cover a warm-up segment');             % RC
++    info.pkt = rcLog.P(1:rcLog.n, :); info.countFrom = Q.countFrom; info.T = T;                % RC
+     % Strip warm-up phase if applied
