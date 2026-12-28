@@ -177,3 +177,35 @@ retried once from the saved state and passed. In all, four MATLAB crashes occurr
 | Pass G2 and G3 (11 schemes each) | 2.1 and 2.2 |
 | Pass rules (3 schemes) | under 0.2 (not timed; inferred from the Fixed check) |
 | Total | about 10.5 at most |
+
+## 10. Record of the run (written after the results)
+
+Outcome: RC-1 holds (16 of 16), RC-2 holds (12 of 12), RC-3 holds (16 of 16). Tables in
+`Dataset/rc/rc_results.csv` and `rc_summary.txt`.
+
+**Re-searched settings.** Fixed offset (-2) and OLLA (target 0.01, step 1.0 dB) are the stored settings, so
+Fixed-RX and OLLA-RX are the same controllers as Fixed and OLLA-tuned, and the four OLLA-RX tests of RC-2 repeat
+the four OLLA-tuned tests of RC-1. The OLLA setting is at the edge of its grid (lowest target, largest step).
+The table search changed 14 of the 36 cells (5 sweeps; the last found no improvement).
+
+**MATLAB crashes after Stop 1**, all `0xc0000374`, times as detected by the runner:
+
+| Time (28-29 Dec) | Job | Position | Action |
+|---|---|---|---|
+| 14:56:26 | table:rx search | sweep 1, row not recorded | restarted from the saved state |
+| 16:56:28 | table:rx search | on exit | setting already saved |
+| 20:07:12 | pass main | on exit | pass already hashed |
+| 21:06:35 | pass G2 | trace 237 | restarted |
+| 23:01:43 | pass G3 | trace 164 | restarted |
+| 00:28:05 | pass G3 | on exit | pass already hashed |
+
+With the four before Stop 1 (section 8), ten in all. The drill of the rules pass (16:57:49, trace 21) is not
+counted. No job reached a limit.
+
+**Deviations.**
+- `rc_stats.py` got the columns `traces_won`, `traces_lost`, `traces` after the first run of the statistics
+  (asked for in the Stop 2 report). All other columns are unchanged.
+- The hash list of each pass was written by the pass itself, before the repeat check. The repeat check ran
+  after the four passes and before any commit of them.
+- The runner uses `Optimized/v17x` as MATLAB's working directory (Phase 5 used the code folder) and looks for a
+  stall every 5 s.

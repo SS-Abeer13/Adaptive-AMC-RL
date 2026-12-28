@@ -49,10 +49,23 @@ def verdict(rows):
     return label, f'{n} of {len(rows)} tests won', text
 
 
+def add_traces_won(P, rows, cells):
+    """report only: paired traces on which the learner's draw is above, and below, the comparator
+    (mean over its seeds). Changes no test."""
+    seeds_of = {(ts, comp): seeds for ts, comp, seeds in cells}
+    for r in rows:
+        seeds = seeds_of[(r['point'], r['comparator'])]
+        C = A.get(P, r['point'], r['comparator'], seeds) if seeds else A.get(P, r['point'], r['comparator'])
+        c = C.mean(axis=0) if C.ndim == 2 else C
+        x = A.get(P, r['point'], f"LQ-M1fit{r['draw']}")
+        r.update(traces_won=int((x > c).sum()), traces_lost=int((x < c).sum()), traces=int(x.size))
+
+
 def analyse(P, table_included):
     rows, lines = [], ['Receiver-side counting check (extra check outside the deposited plan)', '']
     for fam, cells in families(table_included).items():
         r = A.lq_family(P, fam, 'LQ', cells)
+        add_traces_won(P, r, cells)
         rows += r
         label, count, text = verdict(r)
         lines += [f'{fam}: {label} ({count}; {len(r)} tests)', f'  "{text}"']
@@ -121,7 +134,7 @@ def descriptive():
 def write_out(out, rows, lines):
     os.makedirs(out, exist_ok=True)
     keys = ['family', 'comparison', 'point', 'comparator', 'draw', 'a_mean', 'b_mean', 'margin_pct', 'p', 'holm_p',
-            'ci95_lo', 'ci95_hi', 'verdict']
+            'ci95_lo', 'ci95_hi', 'verdict', 'traces_won', 'traces_lost', 'traces']
     with open(os.path.join(out, 'rc_results.csv'), 'w', newline='') as fh:
         w = csv.DictWriter(fh, keys); w.writeheader(); w.writerows(rows)
     open(os.path.join(out, 'rc_summary.txt'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')

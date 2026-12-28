@@ -1,0 +1,33 @@
+Receiver-side counting check (extra check outside the deposited plan)
+
+RC-1: holds (16 of 16 tests won; 16 tests)
+  "The offline learner also led when a packet counted as soon as it reached the user."
+RC-2: holds (12 of 12 tests won; 12 tests)
+  "The offline learner also led when a packet counted as soon as it reached the user."
+RC-3: holds (16 of 16 tests won; 16 tests)
+  "The offline learner also led when a packet counted as soon as it reached the user."
+
+Means over traces (and seeds or draws). on time: original metric, ACK and RX on the common set.
+pass | scheme | on time orig % | ACK % | RX % | goodput | first-tx error % | worst user RX % | RX packets needing retx %
+main | L1-full | 70.39 | 69.24 | 84.04 | 4.572 | 16.44 | 43.56 | 8.69
+main | LQ | 71.12 | 69.98 | 83.56 | 4.455 | 20.88 | 40.66 | 10.19
+main | Fixed | 58.95 | 57.41 | 79.90 | 4.301 | 16.29 | 38.17 | 7.98
+main | Context | 59.18 | 57.65 | 78.87 | 4.324 | 15.89 | 35.97 | 8.15
+main | Rule | 59.85 | 58.34 | 78.28 | 4.288 | 19.22 | 34.97 | 8.54
+main | Context-joint-500 | 59.76 | 58.25 | 77.83 | 4.326 | 17.46 | 34.26 | 7.99
+main | EXF | 62.55 | 61.17 | 76.67 | 4.329 | 27.35 | 29.15 | 9.83
+main | RF | 60.84 | 59.40 | 75.77 | 4.325 | 26.74 | 28.13 | 9.12
+main | OLLA-tuned | 55.71 | 54.10 | 75.14 | 3.880 | 25.72 | 33.03 | 13.93
+main | Multi-OLLA | 53.78 | 52.20 | 72.65 | 3.690 | 30.47 | 31.09 | 16.11
+main | OLLA | 53.78 | 52.20 | 72.60 | 3.687 | 30.70 | 30.86 | 16.24
+rules | Table-RX | 57.41 | 55.84 | 80.17 | 4.277 | 14.62 | 37.66 | 7.66
+rules | Fixed-RX | 58.95 | 57.41 | 79.90 | 4.301 | 16.29 | 38.17 | 7.98
+rules | OLLA-RX | 55.71 | 54.10 | 75.14 | 3.880 | 25.72 | 33.03 | 13.93
+g2 | LQ | 65.69 | 64.33 | 80.37 | 4.998 | 19.76 | 36.11 | 9.62
+g2 | NR-G10 | 54.86 | 53.19 | 74.89 | 4.829 | 20.03 | 29.51 | 7.88
+g2 | Combined | 54.11 | 52.41 | 73.37 | 4.860 | 16.87 | 27.40 | 6.71
+g2 | OLLA-tuned | 51.05 | 49.35 | 71.17 | 4.378 | 25.74 | 26.83 | 12.86
+g3 | LQ | 93.89 | 93.18 | 96.36 | 3.750 | 15.46 | 79.42 | 12.65
+g3 | NR-G10 | 90.89 | 89.90 | 94.69 | 3.733 | 13.32 | 74.62 | 11.82
+g3 | Combined | 89.96 | 88.90 | 93.99 | 3.714 | 13.09 | 73.23 | 12.01
+g3 | OLLA-tuned | 85.44 | 83.88 | 91.41 | 3.508 | 23.89 | 66.52 | 21.93
