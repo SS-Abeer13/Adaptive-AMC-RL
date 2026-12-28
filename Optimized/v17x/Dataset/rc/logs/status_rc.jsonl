@@ -27,3 +27,28 @@
 {"time": "2026-12-28 16:56:35", "event": "start", "pid": 20192, "log": "p2_freeze_rules_1228165635.log", "kind": "freeze", "job": "rules", "position": 0}
 {"time": "2026-12-28 16:56:50", "event": "end", "kind": "freeze", "job": "rules"}
 {"time": "2026-12-28 16:56:50", "event": "finished", "kind": "freeze", "job": "rules"}
+{"time": "2026-12-28 16:57:04", "event": "start", "pid": 38520, "log": "p2_pass_rules_1228165704.log", "kind": "pass", "job": "rules", "position": 1}
+{"time": "2026-12-28 16:57:49", "event": "DRILL", "kind": "pass", "job": "rules", "position": 21, "exit": 15, "text": "stopped from outside; not a crash"}
+{"time": "2026-12-28 16:57:49", "event": "start", "pid": 32420, "log": "p2_pass_rules_1228165749.log", "kind": "pass", "job": "rules", "position": 21}
+{"time": "2026-12-28 16:59:20", "event": "end", "kind": "pass", "job": "rules"}
+{"time": "2026-12-28 16:59:20", "event": "finished", "kind": "pass", "job": "rules"}
+{"time": "2026-12-28 16:59:25", "event": "start", "pid": 41820, "log": "p2_pass_main_1228165925.log", "kind": "pass", "job": "main", "position": 1}
+{"time": "2026-12-28 20:07:12", "event": "CRASH_ON_EXIT", "kind": "pass", "job": "main", "exit": 3221226356}
+{"time": "2026-12-28 20:07:12", "event": "start", "pid": 10516, "log": "p2_pass_g2_1228200712.log", "kind": "pass", "job": "g2", "position": 1}
+{"time": "2026-12-28 21:06:35", "event": "CRASH", "kind": "pass", "job": "g2", "position": 237, "exit": 3221226356, "number": 1}
+{"time": "2026-12-28 21:06:35", "event": "start", "pid": 40508, "log": "p2_pass_g2_1228210635.log", "kind": "pass", "job": "g2", "position": 237}
+{"time": "2026-12-28 22:15:05", "event": "end", "kind": "pass", "job": "g2"}
+{"time": "2026-12-28 22:15:05", "event": "start", "pid": 34588, "log": "p2_pass_g3_1228221505.log", "kind": "pass", "job": "g3", "position": 1}
+{"time": "2026-12-28 23:01:43", "event": "CRASH", "kind": "pass", "job": "g3", "position": 164, "exit": 3221226356, "number": 1}
+{"time": "2026-12-28 23:01:43", "event": "start", "pid": 33012, "log": "p2_pass_g3_1228230143.log", "kind": "pass", "job": "g3", "position": 164}
+{"time": "2026-12-29 00:28:05", "event": "CRASH_ON_EXIT", "kind": "pass", "job": "g3", "exit": 3221226356}
+{"time": "2026-12-29 00:28:05", "event": "finished", "kind": "pass", "job": "main g2 g3"}
+{"time": "2026-12-29 00:28:05", "event": "start", "pid": 31208, "log": "p2_repeat_main_1229002805.log", "kind": "repeat", "job": "main", "position": 0}
+{"time": "2026-12-29 00:32:56", "event": "end", "kind": "repeat", "job": "main"}
+{"time": "2026-12-29 00:32:56", "event": "start", "pid": 43888, "log": "p2_repeat_rules_1229003256.log", "kind": "repeat", "job": "rules", "position": 0}
+{"time": "2026-12-29 00:33:31", "event": "end", "kind": "repeat", "job": "rules"}
+{"time": "2026-12-29 00:33:31", "event": "start", "pid": 35252, "log": "p2_repeat_g2_1229003331.log", "kind": "repeat", "job": "g2", "position": 0}
+{"time": "2026-12-29 00:36:26", "event": "end", "kind": "repeat", "job": "g2"}
+{"time": "2026-12-29 00:36:26", "event": "start", "pid": 22300, "log": "p2_repeat_g3_1229003626.log", "kind": "repeat", "job": "g3", "position": 0}
+{"time": "2026-12-29 00:39:22", "event": "end", "kind": "repeat", "job": "g3"}
+{"time": "2026-12-29 00:39:22", "event": "finished", "kind": "repeat", "job": "main rules g2 g3"}
