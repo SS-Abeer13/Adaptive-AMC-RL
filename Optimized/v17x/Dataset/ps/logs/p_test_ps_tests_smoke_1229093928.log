@@ -1,0 +1,26 @@
+rc memory start: MATLAB 1960 MB, 09:39:32
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps test main: pass schemes run, slots as planned (made-up settings)            PASS
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps test g2: pass schemes run, slots as planned (made-up settings)              PASS
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps test g3: pass schemes run, slots as planned (made-up settings)              PASS
+rc memory end: MATLAB 2670 MB, 09:40:24

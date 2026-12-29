@@ -1,0 +1,8 @@
+rc memory start: MATLAB 1843 MB, 09:21:26
+rc memory start: MATLAB 1875 MB, 09:21:26
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps timing fitrule_main_rx: 10 candidates in 116.6 s
+rc memory end: MATLAB 2376 MB, 09:23:51
+rc memory start: MATLAB 2333 MB, 09:23:52

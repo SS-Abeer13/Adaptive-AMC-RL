@@ -1,0 +1,5 @@
+{Undefined function 'rc_mem' for input arguments of type 'char'.
+
+Error in ps_tests (line 12)
+    rc_mem('start'); cfg = ps_paths(); a17_require_freeze(cfg);
+} 

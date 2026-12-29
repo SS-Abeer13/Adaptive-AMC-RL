@@ -1,0 +1,9 @@
+function J = ps_jobs()
+% ps_jobs  The searches of this check, one row each: rule, point, version. In the order they run (a
+% fit-table starts from the fit-rule of the same point and version). A search the author leaves out is
+% removed here before any search has run.
+    J = {'fitrule', 'main', 'ack'; 'fitrule', 'main', 'rx'; 'fittab', 'main', 'ack'; 'fittab', 'main', 'rx'; ...
+         'timetab', 'main', 'ack'; 'timetab', 'main', 'rx'; ...
+         'fitrule', 'g2', 'ack'; 'fitrule', 'g2', 'rx'; 'fittab', 'g2', 'ack'; 'fittab', 'g2', 'rx'; ...
+         'fitrule', 'g3', 'ack'; 'fitrule', 'g3', 'rx'; 'fittab', 'g3', 'ack'; 'fittab', 'g3', 'rx'};
+end

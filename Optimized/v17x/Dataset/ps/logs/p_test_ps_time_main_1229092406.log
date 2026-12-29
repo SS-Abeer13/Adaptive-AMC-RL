@@ -1,0 +1,26 @@
+rc memory start: MATLAB 1951 MB, 09:24:11
+rc memory start: MATLAB 1954 MB, 09:24:12
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps timing fitrule_main_rx: 10 candidates in 117.7 s
+rc memory end: MATLAB 2329 MB, 09:26:32
+rc memory start: MATLAB 2277 MB, 09:26:33
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps timing fittab_main_rx: 10 candidates in 112.9 s
+rc memory end: MATLAB 2329 MB, 09:28:45
+rc memory start: MATLAB 2281 MB, 09:28:46
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps timing timetab_main_rx: 10 candidates in 135.1 s
+rc memory end: MATLAB 2344 MB, 09:31:24
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps cells main fit-table (Fixed offset everywhere): 32 of 32 cells have enough decisions
+ps cells main time-table, ack start: 43 of 72 cells have enough decisions
+ps cells main time-table, rx start: 41 of 72 cells have enough decisions
+rc memory end: MATLAB 2346 MB, 09:32:10

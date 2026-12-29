@@ -1,0 +1,33 @@
+{"time": "2026-12-29 08:48:41", "event": "start", "pid": 7580, "log": "p_test_ps_tests_qfit_1229084841.log", "kind": "test", "job": "ps_tests('qfit')"}
+{"time": "2026-12-29 08:49:11", "event": "ERROR", "kind": "test", "job": "ps_tests('qfit')", "attempt": 1, "exit": 1, "seconds": 30}
+{"time": "2026-12-29 08:49:11", "event": "HALT", "kind": "test", "job": "ps_tests('qfit')"}
+{"time": "2026-12-29 08:49:18", "event": "start", "pid": 28332, "log": "p_test_ps_tests_qfit_1229084918.log", "kind": "test", "job": "ps_tests('qfit')"}
+{"time": "2026-12-29 08:49:48", "event": "end", "kind": "test", "job": "ps_tests('qfit')", "attempt": 1, "exit": 0, "seconds": 30}
+{"time": "2026-12-29 08:49:48", "event": "start", "pid": 22604, "log": "p_test_ps_tests_cal_1229084948.log", "kind": "test", "job": "ps_tests('cal')"}
+{"time": "2026-12-29 08:51:19", "event": "end", "kind": "test", "job": "ps_tests('cal')", "attempt": 1, "exit": 0, "seconds": 90}
+{"time": "2026-12-29 08:51:19", "event": "start", "pid": 29328, "log": "p_test_ps_tests_same_1229085119.log", "kind": "test", "job": "ps_tests('same')"}
+{"time": "2026-12-29 08:51:54", "event": "end", "kind": "test", "job": "ps_tests('same')", "attempt": 1, "exit": 0, "seconds": 35}
+{"time": "2026-12-29 08:51:54", "event": "start", "pid": 24244, "log": "p_test_ps_tests_special_1229085154.log", "kind": "test", "job": "ps_tests('special')"}
+{"time": "2026-12-29 08:52:49", "event": "end", "kind": "test", "job": "ps_tests('special')", "attempt": 1, "exit": 0, "seconds": 55}
+{"time": "2026-12-29 08:52:49", "event": "start", "pid": 5668, "log": "p_test_ps_tests_hidden_1229085249.log", "kind": "test", "job": "ps_tests('hidden')"}
+{"time": "2026-12-29 08:53:24", "event": "end", "kind": "test", "job": "ps_tests('hidden')", "attempt": 1, "exit": 0, "seconds": 35}
+{"time": "2026-12-29 08:53:24", "event": "start", "pid": 14952, "log": "p_test_ps_tests_exact_1229085324.log", "kind": "test", "job": "ps_tests('exact')"}
+{"time": "2026-12-29 08:54:24", "event": "CRASH", "kind": "test", "job": "ps_tests('exact')", "attempt": 1, "exit": 3221226356, "seconds": 60}
+{"time": "2026-12-29 08:54:24", "event": "start", "pid": 13628, "log": "p_test_ps_tests_exact_1229085424.log", "kind": "test", "job": "ps_tests('exact')"}
+{"time": "2026-12-29 08:55:14", "event": "end", "kind": "test", "job": "ps_tests('exact')", "attempt": 2, "exit": 0, "seconds": 50}
+{"time": "2026-12-29 08:55:14", "event": "finished", "kind": "test", "job": "ps_tests('qfit') ps_tests('cal') ps_tests('same') ps_tests('special') ps_tests('hidden') ps_tests('exact')"}
+{"time": "2026-12-29 08:55:19", "event": "start", "pid": 28212, "log": "p_test_ps_time_main_1229085519.log", "kind": "test", "job": "ps_time('main')"}
+{"time": "2026-12-29 09:21:16", "event": "start", "pid": 25904, "log": "p_test_ps_time_main_1229092116.log", "kind": "test", "job": "ps_time('main')"}
+{"time": "2026-12-29 09:24:06", "event": "CRASH", "kind": "test", "job": "ps_time('main')", "attempt": 1, "exit": 3221226356, "seconds": 170}
+{"time": "2026-12-29 09:24:06", "event": "start", "pid": 11200, "log": "p_test_ps_time_main_1229092406.log", "kind": "test", "job": "ps_time('main')"}
+{"time": "2026-12-29 09:32:22", "event": "end", "kind": "test", "job": "ps_time('main')", "attempt": 2, "exit": 0, "seconds": 496}
+{"time": "2026-12-29 09:32:22", "event": "start", "pid": 23132, "log": "p_test_ps_time_g2_1229093222.log", "kind": "test", "job": "ps_time('g2')"}
+{"time": "2026-12-29 09:34:32", "event": "end", "kind": "test", "job": "ps_time('g2')", "attempt": 1, "exit": 0, "seconds": 130}
+{"time": "2026-12-29 09:34:32", "event": "start", "pid": 14592, "log": "p_test_ps_time_g3_1229093432.log", "kind": "test", "job": "ps_time('g3')"}
+{"time": "2026-12-29 09:36:32", "event": "CRASH", "kind": "test", "job": "ps_time('g3')", "attempt": 1, "exit": 3221226356, "seconds": 120}
+{"time": "2026-12-29 09:36:32", "event": "start", "pid": 10176, "log": "p_test_ps_time_g3_1229093632.log", "kind": "test", "job": "ps_time('g3')"}
+{"time": "2026-12-29 09:38:42", "event": "end", "kind": "test", "job": "ps_time('g3')", "attempt": 2, "exit": 0, "seconds": 130}
+{"time": "2026-12-29 09:38:42", "event": "finished", "kind": "test", "job": "ps_time('main') ps_time('g2') ps_time('g3')"}
+{"time": "2026-12-29 09:39:28", "event": "start", "pid": 14460, "log": "p_test_ps_tests_smoke_1229093928.log", "kind": "test", "job": "ps_tests('smoke')"}
+{"time": "2026-12-29 09:40:33", "event": "end", "kind": "test", "job": "ps_tests('smoke')", "attempt": 1, "exit": 0, "seconds": 65}
+{"time": "2026-12-29 09:40:33", "event": "finished", "kind": "test", "job": "ps_tests('smoke')"}

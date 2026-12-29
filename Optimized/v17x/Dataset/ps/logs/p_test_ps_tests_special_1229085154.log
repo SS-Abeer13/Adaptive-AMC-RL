@@ -1,0 +1,18 @@
+rc memory start: MATLAB 1998 MB, 08:51:59
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps test fit-rule with a = b = o = -2 equals Fixed, bit-identical               PASS
+ps test time-table filled from the stored table equals the stored table, bit-identical PASS
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps test main: fit-table filled from random fit-rule 1 equals it, bit-identical PASS
+ps test main: fit-table filled from random fit-rule 2 equals it, bit-identical PASS
+ps test main: fit-table filled from random fit-rule 3 equals it, bit-identical PASS
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps test g3: fit-table filled from random fit-rule 1 equals it, bit-identical   PASS
+ps test g3: fit-table filled from random fit-rule 2 equals it, bit-identical   PASS
+ps test g3: fit-table filled from random fit-rule 3 equals it, bit-identical   PASS
+rc memory end: MATLAB 2384 MB, 08:52:41

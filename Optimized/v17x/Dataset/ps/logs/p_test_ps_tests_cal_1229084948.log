@@ -1,0 +1,15 @@
+rc memory start: MATLAB 1975 MB, 08:49:54
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps test main: Fixed gives its stored calibration score                         PASS
+ps test main: Context-joint-500 gives its stored calibration score             PASS
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps test g2: Fixed gives its stored calibration score                           PASS
+ps test g2: Combined gives its stored calibration score                        PASS
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps test g3: Fixed gives its stored calibration score                           PASS
+ps test g3: Combined gives its stored calibration score                        PASS
+rc memory end: MATLAB 2367 MB, 08:51:10

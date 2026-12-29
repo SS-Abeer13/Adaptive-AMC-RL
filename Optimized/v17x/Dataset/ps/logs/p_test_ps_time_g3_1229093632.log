@@ -1,0 +1,15 @@
+rc memory start: MATLAB 1929 MB, 09:36:37
+rc memory start: MATLAB 1933 MB, 09:36:37
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps timing fitrule_g3_rx: 10 candidates in 45.6 s
+rc memory end: MATLAB 2263 MB, 09:37:33
+rc memory start: MATLAB 2230 MB, 09:37:34
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps timing fittab_g3_rx: 10 candidates in 43.7 s
+rc memory end: MATLAB 2261 MB, 09:38:25
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps cells g3 fit-table (Fixed offset everywhere): 22 of 32 cells have enough decisions
+rc memory end: MATLAB 2259 MB, 09:38:32

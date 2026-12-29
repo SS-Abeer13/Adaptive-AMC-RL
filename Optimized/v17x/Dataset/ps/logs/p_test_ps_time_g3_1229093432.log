@@ -1,0 +1,11 @@
+rc memory start: MATLAB 1931 MB, 09:34:36
+rc memory start: MATLAB 1981 MB, 09:34:37
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps timing fitrule_g3_rx: 10 candidates in 45.1 s
+rc memory end: MATLAB 2310 MB, 09:35:32
+rc memory start: MATLAB 2274 MB, 09:35:33
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps timing fittab_g3_rx: 10 candidates in 43.3 s
+rc memory end: MATLAB 2323 MB, 09:36:24

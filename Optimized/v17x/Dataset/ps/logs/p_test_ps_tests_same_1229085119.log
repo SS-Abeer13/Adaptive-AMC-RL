@@ -1,0 +1,9 @@
+rc memory start: MATLAB 1976 MB, 08:51:24
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps test Fixed, calibration environment: ACK and RX counts as evalPolicy_rc     PASS
+ps test Fixed, evaluation environment: ACK and RX counts as evalPolicy_rc      PASS
+ps test Context-joint-500, calibration environment: ACK and RX counts as evalPolicy_rc PASS
+ps test Context-joint-500, evaluation environment: ACK and RX counts as evalPolicy_rc PASS
+rc memory end: MATLAB 2331 MB, 08:51:43

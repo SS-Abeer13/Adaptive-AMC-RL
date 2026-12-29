@@ -1,0 +1,20 @@
+--- rc/evalPolicy_rc.m
++++ ps/evalPolicy_ps.m
+@@ -1,2 +1,4 @@
+-function [tp, bler, cqi_err, act, info] = evalPolicy_rc(ptype, policy, SINR_true, obs_SINR, env, meta, U)
++function [tp, bler, cqi_err, act, info] = evalPolicy_ps(ptype, policy, SINR_true, obs_SINR, env, meta, U)
++% PS (packet-size rules, paper/proposals/PS_packet_size_rule_plan.md): copy of rc/evalPolicy_rc.m with
++% three new cases (fitrule, fittab, timetab). Only insertions, marked PS. act holds the code of ps_offsets.
+ % RC (receiver-side counting check, paper/proposals/RC_receiver_count_plan.md): copy of
+@@ -474,2 +476,11 @@
+                 cqiAll = max(minC, min(maxC, ref + ctxjOff));
++            case 'fitrule'                                                                    % PS
++                [psOff, act(t, :)] = ps_offsets('fitrule', env, ref, Q, H, delays, speeds, t);  % PS
++                cqiAll = max(minC, min(maxC, ref + psOff));                              % PS
++            case 'fittab'                                                                    % PS
++                [psOff, act(t, :)] = ps_offsets('fittab', env, ref, Q, H, delays, speeds, t);  % PS
++                cqiAll = max(minC, min(maxC, ref + psOff));                              % PS
++            case 'timetab'                                                                    % PS
++                [psOff, act(t, :)] = ps_offsets('timetab', env, ref, Q, H, delays, speeds, t);  % PS
++                cqiAll = max(minC, min(maxC, ref + psOff));                              % PS
+             case 'olla_target_class'

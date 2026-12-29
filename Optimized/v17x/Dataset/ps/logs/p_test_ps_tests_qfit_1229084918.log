@@ -1,0 +1,10 @@
+rc memory start: MATLAB 1984 MB, 08:49:24
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps test a rest equal to a block size gives that CQI                            PASS
+ps test one bit more gives the next CQI                                        PASS
+ps test a rest above the largest block gives Inf                               PASS
+ps test a second block after a partial one: q_fit of the rest                  PASS
+ps test Q.tx_rem is restored after a block that was given up                   PASS
+rc memory end: MATLAB 2225 MB, 08:49:37

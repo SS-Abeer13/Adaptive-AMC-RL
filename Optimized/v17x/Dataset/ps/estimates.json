@@ -1,0 +1,10 @@
+{
+  "fitrule:main:ack": 3.9, "fitrule:main:rx": 3.9,
+  "fittab:main:ack": 7.3, "fittab:main:rx": 7.3,
+  "timetab:main:ack": 5.9, "timetab:main:rx": 5.6,
+  "fitrule:g2:ack": 1.6, "fitrule:g2:rx": 1.6,
+  "fittab:g2:ack": 1.5, "fittab:g2:rx": 1.5,
+  "fitrule:g3:ack": 1.6, "fitrule:g3:rx": 1.6,
+  "fittab:g3:ack": 1.5, "fittab:g3:rx": 1.5,
+  "pass:main": 0.2, "pass:g2": 0.2, "pass:g3": 0.2
+}
