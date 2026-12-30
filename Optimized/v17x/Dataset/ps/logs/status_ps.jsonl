@@ -98,3 +98,17 @@
 {"time": "2026-12-30 21:22:28", "event": "start", "pid": 20416, "log": "p_test_ps_check_freeze_14_1230212228.log", "kind": "test", "job": "ps_check_freeze(14)"}
 {"time": "2026-12-30 21:22:58", "event": "end", "kind": "test", "job": "ps_check_freeze(14)", "attempt": 1, "exit": 0, "seconds": 30}
 {"time": "2026-12-30 21:22:58", "event": "finished", "kind": "test", "job": "ps_check_freeze(1) ps_check_freeze(2) ps_check_freeze(3) ps_check_freeze(4) ps_check_freeze(5) ps_check_freeze(6) ps_check_freeze(7) ps_check_freeze(8) ps_check_freeze(9) ps_check_freeze(10) ps_check_freeze(11) ps_check_freeze(12) ps_check_freeze(13) ps_check_freeze(14)"}
+{"time": "2026-12-30 21:23:09", "event": "start", "pid": 29252, "log": "p_pass_main_1230212309.log", "kind": "pass", "job": "main", "position": 1}
+{"time": "2026-12-30 21:26:15", "event": "end", "kind": "pass", "job": "main", "exit": 0, "seconds": 185}
+{"time": "2026-12-30 21:26:15", "event": "start", "pid": 33844, "log": "p_pass_g2_1230212615.log", "kind": "pass", "job": "g2", "position": 1}
+{"time": "2026-12-30 21:28:15", "event": "end", "kind": "pass", "job": "g2", "exit": 0, "seconds": 120}
+{"time": "2026-12-30 21:28:15", "event": "start", "pid": 23976, "log": "p_pass_g3_1230212815.log", "kind": "pass", "job": "g3", "position": 1}
+{"time": "2026-12-30 21:30:15", "event": "end", "kind": "pass", "job": "g3", "exit": 0, "seconds": 120}
+{"time": "2026-12-30 21:30:15", "event": "finished", "kind": "pass", "job": "main g2 g3"}
+{"time": "2026-12-30 21:30:16", "event": "start", "pid": 15440, "log": "p_repeat_main_1230213015.log", "kind": "repeat", "job": "main", "position": 0}
+{"time": "2026-12-30 21:31:16", "event": "end", "kind": "repeat", "job": "main", "exit": 0, "seconds": 60}
+{"time": "2026-12-30 21:31:16", "event": "start", "pid": 35412, "log": "p_repeat_g2_1230213116.log", "kind": "repeat", "job": "g2", "position": 0}
+{"time": "2026-12-30 21:31:46", "event": "end", "kind": "repeat", "job": "g2", "exit": 0, "seconds": 30}
+{"time": "2026-12-30 21:31:46", "event": "start", "pid": 30144, "log": "p_repeat_g3_1230213146.log", "kind": "repeat", "job": "g3", "position": 0}
+{"time": "2026-12-30 21:32:16", "event": "end", "kind": "repeat", "job": "g3", "exit": 0, "seconds": 30}
+{"time": "2026-12-30 21:32:16", "event": "finished", "kind": "repeat", "job": "main g2 g3"}
