@@ -1,0 +1,97 @@
+Rules that know the packet size (extra check outside the deposited plan)
+
+PS-1 | ACK | main | Fit-rule-ACK: rule ahead (0 wins, 4 losses, 0 undecided). "The Fit-rule delivered more packets on time than the offline learner."
+PS-1 | ACK | main | Fit-table-ACK: rule ahead (0 wins, 4 losses, 0 undecided). "The Fit-table delivered more packets on time than the offline learner."
+PS-1 | ACK | main | Time-table-ACK: learner ahead (4 wins, 0 losses, 0 undecided). "The offline learner also led over the Time-table."
+PS-2 | RX | main | Fit-rule-RX: rule ahead (0 wins, 4 losses, 0 undecided). "The Fit-rule delivered more packets on time than the offline learner."
+PS-2 | RX | main | Fit-table-RX: rule ahead (0 wins, 4 losses, 0 undecided). "The Fit-table delivered more packets on time than the offline learner."
+PS-2 | RX | main | Time-table-RX: learner ahead (4 wins, 0 losses, 0 undecided). "The offline learner also led over the Time-table."
+PS-3 | ACK | G2 | Fit-rule-ACK: not settled (1 wins, 3 losses, 0 undecided). "The offline learner had no consistent lead over the Fit-rule."
+PS-3 | ACK | G2 | Fit-table-ACK: rule ahead (0 wins, 4 losses, 0 undecided). "The Fit-table delivered more packets on time than the offline learner."
+PS-3 | ACK | G3 | Fit-rule-ACK: rule ahead (0 wins, 4 losses, 0 undecided). "The Fit-rule delivered more packets on time than the offline learner."
+PS-3 | ACK | G3 | Fit-table-ACK: rule ahead (0 wins, 4 losses, 0 undecided). "The Fit-table delivered more packets on time than the offline learner."
+PS-4 | RX | G2 | Fit-rule-RX: rule ahead (0 wins, 4 losses, 0 undecided). "The Fit-rule delivered more packets on time than the offline learner."
+PS-4 | RX | G2 | Fit-table-RX: rule ahead (0 wins, 4 losses, 0 undecided). "The Fit-table delivered more packets on time than the offline learner."
+PS-4 | RX | G3 | Fit-rule-RX: rule ahead (0 wins, 4 losses, 0 undecided). "The Fit-rule delivered more packets on time than the offline learner."
+PS-4 | RX | G3 | Fit-table-RX: rule ahead (0 wins, 4 losses, 0 undecided). "The Fit-table delivered more packets on time than the offline learner."
+
+Means, % (original on-time ratio | RX ratio):
+main | Fit-table-ACK | 72.70 | 83.99
+main | Fit-rule-ACK | 71.98 | 83.60
+main | LQ | 71.12 | 83.56
+main | L1-full | 70.39 | 84.03
+main | LQ-n250 | 70.33 | -
+main | Fit-rule-RX | 69.78 | 85.99
+main | LQ-n125 | 69.54 | -
+main | LQ-n50 | 69.19 | -
+main | Fit-table-RX | 65.92 | 86.39
+main | EXF | 62.55 | 76.67
+main | Time-table-ACK | 61.10 | 76.54
+main | RF | 60.84 | 75.77
+main | Rule | 59.85 | 78.28
+main | Context-joint-500 | 59.76 | 77.83
+main | Context | 59.18 | 78.87
+main | Fixed-RX | 58.95 | 79.90
+main | Fixed | 58.95 | 79.90
+main | Table-RX | 57.41 | 80.17
+main | Time-table-RX | 56.89 | 80.51
+main | OLLA-RX | 55.71 | 75.14
+main | OLLA-tuned | 55.71 | 75.14
+main | OLLA | 53.78 | 72.60
+main | Multi-OLLA | 53.78 | 72.65
+G2 | Fit-table-ACK | 67.09 | 80.19
+G2 | Fit-rule-ACK | 66.00 | 79.78
+G2 | LQ | 65.69 | 80.37
+G2 | Fit-rule-RX | 61.14 | 82.60
+G2 | Fit-table-RX | 60.44 | 83.52
+G2 | NR-G10 | 54.86 | 74.89
+G2 | Combined | 54.11 | 73.37
+G2 | OLLA-tuned | 51.05 | 71.17
+G3 | Fit-rule-ACK | 94.41 | 96.86
+G3 | Fit-table-ACK | 94.39 | 96.91
+G3 | Fit-table-RX | 94.38 | 96.89
+G3 | Fit-rule-RX | 94.37 | 96.79
+G3 | LQ | 93.89 | 96.36
+G3 | NR-G10 | 90.89 | 94.69
+G3 | Combined | 89.96 | 93.99
+G3 | OLLA-tuned | 85.44 | 91.41
+
+Share of the old lead closed, (new - best old rule) / (LQ - best old rule):
+main | ACK | Fit-rule-ACK against Rule: 1.08
+main | ACK | Fit-table-ACK against Rule: 1.14
+main | ACK | Time-table-ACK against Rule: 0.11
+main | RX | Fit-rule-RX against Table-RX: 1.71
+main | RX | Fit-table-RX against Table-RX: 1.83
+main | RX | Time-table-RX against Table-RX: 0.10
+G2 | ACK | Fit-rule-ACK against Combined: 1.03
+G2 | ACK | Fit-table-ACK against Combined: 1.12
+G2 | RX | Fit-rule-RX against Combined: 1.32
+G2 | RX | Fit-table-RX against Combined: 1.45
+G3 | ACK | Fit-rule-ACK against Combined: 1.13
+G3 | ACK | Fit-table-ACK against Combined: 1.13
+G3 | RX | Fit-rule-RX against Combined: 1.18
+G3 | RX | Fit-table-RX against Combined: 1.22
+
+Best new rule (highest calibration score) against RF, EXF and L1-full, main: margin % [95 %]:
+ACK | Fit-table-ACK against RF: 19.50 [17.21, 21.66]
+ACK | Fit-table-ACK against EXF: 16.22 [14.70, 17.89]
+ACK | Fit-table-ACK against L1-full: 3.28 [2.89, 3.69]
+RX | Fit-table-RX against RF: 14.02 [12.32, 15.79]
+RX | Fit-table-RX against EXF: 12.69 [11.11, 14.48]
+RX | Fit-table-RX against L1-full: 2.81 [2.44, 3.18]
+
+Frozen settings, calibration scores and share of q_fit in the open phase (evaluation):
+main | Fit-rule-ACK | calibration 72.843 | ended by itself | q_fit share 52.94 | setting [[-4, 2, 0], [-4, -3, -4]]
+main | Fit-rule-RX | calibration 86.200 | ended by itself | q_fit share 40.48 | setting [[-4, 0, -1], [-4, 1, -1]]
+main | Fit-table-ACK | calibration 73.502 | ended by itself | q_fit share 46.47 | setting [[-4, -4, -4, -4], [-3, -3, -3, -4], [-2, -2, -2, -4], [-1, -1, -1, -4], [0, 0, 0, -3], [-4, 1, 1, -3], [-4, -4, 2, 0], [-1, 0, -1, -4]]
+main | Fit-table-RX | calibration 86.937 | ended by itself | q_fit share 33.51 | setting [[-4, -4, -4, -4], [-3, -3, -3, -3], [-2, -2, -4, -2], [-1, -1, -4, -1], [-4, -4, -4, 0], [-2, -2, -3, 1], [-1, -1, -2, -2], [1, 1, -3, -2]]
+main | Time-table-ACK | calibration 62.609 | ended at the limit | q_fit share 8.28 | setting [[[[-1, -1], [-2, -1], [-3, -1]], [[-2, -1], [-3, -1], [-3, -2]]], [[[-1, -1], [-1, -2], [-2, -2]], [[-2, -1], [-3, -2], [-4, -3]]], [[[-1, 0], [1, -1], [2, -1]], [[-2, -1], [2, -1], [1, -1]]], [[[-1, -4], [-4, -4], [-2, -4]], [[-2, -4], [0, -4], [-1, -4]]], [[[-3, -4], [-4, -4], [-4, -4]], [[-3, -4], [-4, -4], [-4, -4]]], [[[-3, -3], [-4, -4], [-4, -4]], [[-3, -3], [-4, -4], [-4, -4]]]]
+main | Time-table-RX | calibration 81.377 | ended by itself | q_fit share 9.19 | setting [[[[-2, -2], [-2, -3], [-2, -4]], [[-2, -2], [-2, -3], [-3, -4]]], [[[-1, -2], [0, -4], [-1, -2]], [[-2, -3], [0, -3], [0, -3]]], [[[-1, -4], [-2, -3], [-2, -4]], [[-2, -4], [-3, -4], [-2, -4]]], [[[-1, -2], [-2, -3], [-2, -4]], [[-2, -2], [0, -3], [-3, -4]]], [[[-3, -1], [-4, -2], [-4, -2]], [[-3, -1], [-4, -2], [-4, -3]]], [[[-3, -3], [-4, -2], [-4, -4]], [[-3, -3], [-4, -1], [-4, -2]]]]
+g2 | Fit-rule-ACK | calibration 65.316 | ended by itself | q_fit share 52.95 | setting [[-4, 2, -1], [-2, 1, -4]]
+g2 | Fit-rule-RX | calibration 81.421 | ended by itself | q_fit share 31.16 | setting [[-4, -1, -2], [-4, 1, -2]]
+g2 | Fit-table-ACK | calibration 66.971 | ended by itself | q_fit share 44.77 | setting [[-4, -4, -4, -4], [-3, -3, -3, -3], [-2, -2, -2, -3], [-1, -1, -1, -4], [0, 0, 0, 0], [-4, 1, 1, -3], [-3, -4, 2, -4], [-2, -1, 1, 0]]
+g2 | Fit-table-RX | calibration 82.764 | ended by itself | q_fit share 30.10 | setting [[-4, -4, -4, -4], [-3, -3, -3, -3], [-2, -2, -4, -2], [-1, -4, -1, -1], [-3, 0, -4, 0], [-2, -2, -2, 1], [-1, -1, -2, -2], [0, -4, 0, 0]]
+g3 | Fit-rule-ACK | calibration 94.544 | ended by itself | q_fit share 42.40 | setting [[-4, 1, -1], [-3, 2, -4]]
+g3 | Fit-rule-RX | calibration 96.531 | ended by itself | q_fit share 41.55 | setting [[-4, 1, 0], [-3, -2, 0]]
+g3 | Fit-table-ACK | calibration 94.720 | ended by itself | q_fit share 42.30 | setting [[-4, -4, -4, -3], [-3, -2, -3, -3], [-2, -2, -2, -2], [-1, -1, -1, -1], [0, 0, 0, 0], [1, 1, 1, 1], [-1, 2, -1, 2], [0, 0, -1, -4]]
+g3 | Fit-table-RX | calibration 96.638 | ended by itself | q_fit share 42.08 | setting [[-4, -4, -4, -3], [-3, -3, -3, -3], [-2, -2, -2, -2], [-1, -4, -1, 0], [0, 0, 0, 0], [1, 1, 1, 0], [-1, 0, 0, 0], [0, 0, 0, 0]]

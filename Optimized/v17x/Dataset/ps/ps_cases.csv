@@ -1,0 +1,5 @@
+stage,description,cases,rows,tests,prereg,source
+PS-1,Stored learner against rules that know the packet size; ACK count; extra check outside the deposited plan,3,3,12,paper/proposals/PS_packet_size_rule_plan.md,Optimized/v17x/Dataset/ps/ps_results.csv
+PS-2,Stored learner against rules that know the packet size; RX count; extra check outside the deposited plan,3,3,12,paper/proposals/PS_packet_size_rule_plan.md,Optimized/v17x/Dataset/ps/ps_results.csv
+PS-3,Stored learner against rules that know the packet size; ACK count; extra check outside the deposited plan,4,4,16,paper/proposals/PS_packet_size_rule_plan.md,Optimized/v17x/Dataset/ps/ps_results.csv
+PS-4,Stored learner against rules that know the packet size; RX count; extra check outside the deposited plan,4,4,16,paper/proposals/PS_packet_size_rule_plan.md,Optimized/v17x/Dataset/ps/ps_results.csv
