@@ -1,0 +1,7 @@
+rc memory start: MATLAB 1920 MB, 20:57:53
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps table start 1 sweep 1 complete (improved: 1)
+ps table start 1 sweep 2 complete (improved: 0)
+ps search fittab_g3_rx: done, ended by itself
+rc memory end: MATLAB 2256 MB, 21:14:20

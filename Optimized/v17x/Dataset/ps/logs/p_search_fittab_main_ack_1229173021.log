@@ -1,0 +1,14 @@
+rc memory start: MATLAB 1964 MB, 17:30:26
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps table start 1 sweep 1 complete (improved: 1)
+ps table start 1 sweep 2 complete (improved: 1)
+ps table start 1 sweep 3 complete (improved: 1)
+ps table start 1 sweep 4 complete (improved: 0)
+ps table start 2 sweep 1 complete (improved: 1)
+ps table start 2 sweep 2 complete (improved: 1)
+ps table start 2 sweep 3 complete (improved: 1)
+ps table start 2 sweep 4 complete (improved: 0)
+ps search fittab_main_ack: done, ended by itself
+rc memory end: MATLAB 2363 MB, 20:56:46

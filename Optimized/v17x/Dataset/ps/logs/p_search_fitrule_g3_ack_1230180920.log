@@ -1,0 +1,7 @@
+rc memory start: MATLAB 1909 MB, 18:09:27
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps fitrule round 1 complete (changed: 1)
+ps fitrule round 2 complete (changed: 0)
+ps search fitrule_g3_ack: done, ended by itself
+rc memory end: MATLAB 2248 MB, 19:14:32

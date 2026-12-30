@@ -31,3 +31,41 @@
 {"time": "2026-12-29 09:39:28", "event": "start", "pid": 14460, "log": "p_test_ps_tests_smoke_1229093928.log", "kind": "test", "job": "ps_tests('smoke')"}
 {"time": "2026-12-29 09:40:33", "event": "end", "kind": "test", "job": "ps_tests('smoke')", "attempt": 1, "exit": 0, "seconds": 65}
 {"time": "2026-12-29 09:40:33", "event": "finished", "kind": "test", "job": "ps_tests('smoke')"}
+{"time": "2026-12-29 12:15:37", "event": "start", "pid": 9492, "log": "p_search_fitrule_main_ack_1229121537.log", "kind": "search", "job": "fitrule:main:ack", "position": 0}
+{"time": "2026-12-29 14:49:41", "event": "CRASH_ON_EXIT", "kind": "search", "job": "fitrule:main:ack", "exit": 3221226356, "seconds": 9244}
+{"time": "2026-12-29 14:49:41", "event": "start", "pid": 32256, "log": "p_search_fitrule_main_rx_1229144941.log", "kind": "search", "job": "fitrule:main:rx", "position": 0}
+{"time": "2026-12-29 14:55:47", "event": "CRASH", "position": 1798534466.9252434, "number": 1, "kind": "search", "job": "fitrule:main:rx", "exit": 3221226356, "seconds": 366}
+{"time": "2026-12-29 14:55:47", "event": "start", "pid": 4276, "log": "p_search_fitrule_main_rx_1229145547.log", "kind": "search", "job": "fitrule:main:rx", "position": 1798534466.9252434}
+{"time": "2026-12-29 17:24:40", "event": "end", "kind": "search", "job": "fitrule:main:rx", "exit": 0, "seconds": 8933}
+{"time": "2026-12-29 17:24:40", "event": "start", "pid": 31132, "log": "p_search_fittab_main_ack_1229172440.log", "kind": "search", "job": "fittab:main:ack", "position": 0}
+{"time": "2026-12-29 17:30:21", "event": "CRASH", "position": 1798543772.2268825, "number": 1, "kind": "search", "job": "fittab:main:ack", "exit": 3221226356, "seconds": 340}
+{"time": "2026-12-29 17:30:21", "event": "start", "pid": 16840, "log": "p_search_fittab_main_ack_1229173021.log", "kind": "search", "job": "fittab:main:ack", "position": 1798543772.2268825}
+{"time": "2026-12-29 20:56:58", "event": "end", "kind": "search", "job": "fittab:main:ack", "exit": 0, "seconds": 12398}
+{"time": "2026-12-29 20:56:59", "event": "start", "pid": 31860, "log": "p_search_fittab_main_rx_1229205658.log", "kind": "search", "job": "fittab:main:rx", "position": 0}
+{"time": "2026-12-30 01:42:01", "event": "end", "kind": "search", "job": "fittab:main:rx", "exit": 0, "seconds": 17103}
+{"time": "2026-12-30 01:42:01", "event": "start", "pid": 28696, "log": "p_search_timetab_main_ack_1230014201.log", "kind": "search", "job": "timetab:main:ack", "position": 0}
+{"time": "2026-12-30 01:50:32", "event": "CRASH", "position": 1798573731.456169, "number": 1, "kind": "search", "job": "timetab:main:ack", "exit": 3221226356, "seconds": 511}
+{"time": "2026-12-30 01:50:32", "event": "start", "pid": 33704, "log": "p_search_timetab_main_ack_1230015032.log", "kind": "search", "job": "timetab:main:ack", "position": 1798573731.456169}
+{"time": "2026-12-30 08:26:03", "event": "end", "kind": "search", "job": "timetab:main:ack", "exit": 0, "seconds": 23731}
+{"time": "2026-12-30 08:26:04", "event": "start", "pid": 34480, "log": "p_search_timetab_main_rx_1230082603.log", "kind": "search", "job": "timetab:main:rx", "position": 0}
+{"time": "2026-12-30 12:38:19", "event": "end", "kind": "search", "job": "timetab:main:rx", "exit": 0, "seconds": 15135}
+{"time": "2026-12-30 12:38:19", "event": "start", "pid": 19300, "log": "p_search_fitrule_g2_ack_1230123819.log", "kind": "search", "job": "fitrule:g2:ack", "position": 0}
+{"time": "2026-12-30 13:47:52", "event": "end", "kind": "search", "job": "fitrule:g2:ack", "exit": 0, "seconds": 4173}
+{"time": "2026-12-30 13:47:52", "event": "start", "pid": 29728, "log": "p_search_fitrule_g2_rx_1230134752.log", "kind": "search", "job": "fitrule:g2:rx", "position": 0}
+{"time": "2026-12-30 15:31:20", "event": "end", "kind": "search", "job": "fitrule:g2:rx", "exit": 0, "seconds": 6208}
+{"time": "2026-12-30 15:31:20", "event": "start", "pid": 21228, "log": "p_search_fittab_g2_ack_1230153120.log", "kind": "search", "job": "fittab:g2:ack", "position": 0}
+{"time": "2026-12-30 16:49:10", "event": "end", "kind": "search", "job": "fittab:g2:ack", "exit": 0, "seconds": 4670}
+{"time": "2026-12-30 16:49:10", "event": "start", "pid": 8688, "log": "p_search_fittab_g2_rx_1230164910.log", "kind": "search", "job": "fittab:g2:rx", "position": 0}
+{"time": "2026-12-30 18:09:20", "event": "end", "kind": "search", "job": "fittab:g2:rx", "exit": 0, "seconds": 4810}
+{"time": "2026-12-30 18:09:20", "event": "start", "pid": 22296, "log": "p_search_fitrule_g3_ack_1230180920.log", "kind": "search", "job": "fitrule:g3:ack", "position": 0}
+{"time": "2026-12-30 19:14:43", "event": "end", "kind": "search", "job": "fitrule:g3:ack", "exit": 0, "seconds": 3923}
+{"time": "2026-12-30 19:14:43", "event": "start", "pid": 13048, "log": "p_search_fitrule_g3_rx_1230191443.log", "kind": "search", "job": "fitrule:g3:rx", "position": 0}
+{"time": "2026-12-30 20:20:02", "event": "end", "kind": "search", "job": "fitrule:g3:rx", "exit": 0, "seconds": 3918}
+{"time": "2026-12-30 20:20:02", "event": "start", "pid": 12088, "log": "p_search_fittab_g3_ack_1230202002.log", "kind": "search", "job": "fittab:g3:ack", "position": 0}
+{"time": "2026-12-30 20:57:46", "event": "end", "kind": "search", "job": "fittab:g3:ack", "exit": 0, "seconds": 2265}
+{"time": "2026-12-30 20:57:46", "event": "start", "pid": 18632, "log": "p_search_fittab_g3_rx_1230205746.log", "kind": "search", "job": "fittab:g3:rx", "position": 0}
+{"time": "2026-12-30 21:14:29", "event": "end", "kind": "search", "job": "fittab:g3:rx", "exit": 0, "seconds": 1002}
+{"time": "2026-12-30 21:14:29", "event": "finished", "kind": "search", "job": "fitrule:main:ack fitrule:main:rx fittab:main:ack fittab:main:rx timetab:main:ack timetab:main:rx fitrule:g2:ack fitrule:g2:rx fittab:g2:ack fittab:g2:rx fitrule:g3:ack fitrule:g3:rx fittab:g3:ack fittab:g3:rx"}
+{"time": "2026-12-30 21:14:46", "event": "start", "pid": 6152, "log": "p_freeze_rules_1230211446.log", "kind": "freeze", "job": "rules", "position": 0}
+{"time": "2026-12-30 21:15:01", "event": "end", "kind": "freeze", "job": "rules", "exit": 0, "seconds": 15}
+{"time": "2026-12-30 21:15:01", "event": "finished", "kind": "freeze", "job": "rules"}
