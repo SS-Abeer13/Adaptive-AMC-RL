@@ -1,0 +1,6 @@
+rc memory start: MATLAB 1922 MB, 21:18:08
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps check 5 Time-table-ACK main: identical
+rc memory end: MATLAB 2292 MB, 21:18:36

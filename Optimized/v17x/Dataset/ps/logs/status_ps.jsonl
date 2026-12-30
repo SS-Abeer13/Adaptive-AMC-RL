@@ -69,3 +69,32 @@
 {"time": "2026-12-30 21:14:46", "event": "start", "pid": 6152, "log": "p_freeze_rules_1230211446.log", "kind": "freeze", "job": "rules", "position": 0}
 {"time": "2026-12-30 21:15:01", "event": "end", "kind": "freeze", "job": "rules", "exit": 0, "seconds": 15}
 {"time": "2026-12-30 21:15:01", "event": "finished", "kind": "freeze", "job": "rules"}
+{"time": "2026-12-30 21:15:22", "event": "start", "pid": 3516, "log": "p_test_ps_check_freeze_1_1230211522.log", "kind": "test", "job": "ps_check_freeze(1)"}
+{"time": "2026-12-30 21:16:02", "event": "end", "kind": "test", "job": "ps_check_freeze(1)", "attempt": 1, "exit": 0, "seconds": 40}
+{"time": "2026-12-30 21:16:02", "event": "start", "pid": 27948, "log": "p_test_ps_check_freeze_2_1230211602.log", "kind": "test", "job": "ps_check_freeze(2)"}
+{"time": "2026-12-30 21:16:42", "event": "end", "kind": "test", "job": "ps_check_freeze(2)", "attempt": 1, "exit": 0, "seconds": 40}
+{"time": "2026-12-30 21:16:42", "event": "start", "pid": 17308, "log": "p_test_ps_check_freeze_3_1230211642.log", "kind": "test", "job": "ps_check_freeze(3)"}
+{"time": "2026-12-30 21:17:22", "event": "end", "kind": "test", "job": "ps_check_freeze(3)", "attempt": 1, "exit": 0, "seconds": 40}
+{"time": "2026-12-30 21:17:22", "event": "start", "pid": 34448, "log": "p_test_ps_check_freeze_4_1230211722.log", "kind": "test", "job": "ps_check_freeze(4)"}
+{"time": "2026-12-30 21:18:02", "event": "end", "kind": "test", "job": "ps_check_freeze(4)", "attempt": 1, "exit": 0, "seconds": 40}
+{"time": "2026-12-30 21:18:02", "event": "start", "pid": 34928, "log": "p_test_ps_check_freeze_5_1230211802.log", "kind": "test", "job": "ps_check_freeze(5)"}
+{"time": "2026-12-30 21:18:43", "event": "end", "kind": "test", "job": "ps_check_freeze(5)", "attempt": 1, "exit": 0, "seconds": 40}
+{"time": "2026-12-30 21:18:43", "event": "start", "pid": 30152, "log": "p_test_ps_check_freeze_6_1230211843.log", "kind": "test", "job": "ps_check_freeze(6)"}
+{"time": "2026-12-30 21:19:23", "event": "end", "kind": "test", "job": "ps_check_freeze(6)", "attempt": 1, "exit": 0, "seconds": 40}
+{"time": "2026-12-30 21:19:23", "event": "start", "pid": 18116, "log": "p_test_ps_check_freeze_7_1230211923.log", "kind": "test", "job": "ps_check_freeze(7)"}
+{"time": "2026-12-30 21:19:53", "event": "end", "kind": "test", "job": "ps_check_freeze(7)", "attempt": 1, "exit": 0, "seconds": 30}
+{"time": "2026-12-30 21:19:53", "event": "start", "pid": 35172, "log": "p_test_ps_check_freeze_8_1230211953.log", "kind": "test", "job": "ps_check_freeze(8)"}
+{"time": "2026-12-30 21:20:23", "event": "end", "kind": "test", "job": "ps_check_freeze(8)", "attempt": 1, "exit": 0, "seconds": 30}
+{"time": "2026-12-30 21:20:23", "event": "start", "pid": 10980, "log": "p_test_ps_check_freeze_9_1230212023.log", "kind": "test", "job": "ps_check_freeze(9)"}
+{"time": "2026-12-30 21:20:48", "event": "end", "kind": "test", "job": "ps_check_freeze(9)", "attempt": 1, "exit": 0, "seconds": 25}
+{"time": "2026-12-30 21:20:48", "event": "start", "pid": 28476, "log": "p_test_ps_check_freeze_10_1230212048.log", "kind": "test", "job": "ps_check_freeze(10)"}
+{"time": "2026-12-30 21:21:13", "event": "end", "kind": "test", "job": "ps_check_freeze(10)", "attempt": 1, "exit": 0, "seconds": 25}
+{"time": "2026-12-30 21:21:13", "event": "start", "pid": 4772, "log": "p_test_ps_check_freeze_11_1230212113.log", "kind": "test", "job": "ps_check_freeze(11)"}
+{"time": "2026-12-30 21:21:38", "event": "end", "kind": "test", "job": "ps_check_freeze(11)", "attempt": 1, "exit": 0, "seconds": 25}
+{"time": "2026-12-30 21:21:38", "event": "start", "pid": 24836, "log": "p_test_ps_check_freeze_12_1230212138.log", "kind": "test", "job": "ps_check_freeze(12)"}
+{"time": "2026-12-30 21:22:03", "event": "end", "kind": "test", "job": "ps_check_freeze(12)", "attempt": 1, "exit": 0, "seconds": 25}
+{"time": "2026-12-30 21:22:03", "event": "start", "pid": 5936, "log": "p_test_ps_check_freeze_13_1230212203.log", "kind": "test", "job": "ps_check_freeze(13)"}
+{"time": "2026-12-30 21:22:28", "event": "end", "kind": "test", "job": "ps_check_freeze(13)", "attempt": 1, "exit": 0, "seconds": 25}
+{"time": "2026-12-30 21:22:28", "event": "start", "pid": 20416, "log": "p_test_ps_check_freeze_14_1230212228.log", "kind": "test", "job": "ps_check_freeze(14)"}
+{"time": "2026-12-30 21:22:58", "event": "end", "kind": "test", "job": "ps_check_freeze(14)", "attempt": 1, "exit": 0, "seconds": 30}
+{"time": "2026-12-30 21:22:58", "event": "finished", "kind": "test", "job": "ps_check_freeze(1) ps_check_freeze(2) ps_check_freeze(3) ps_check_freeze(4) ps_check_freeze(5) ps_check_freeze(6) ps_check_freeze(7) ps_check_freeze(8) ps_check_freeze(9) ps_check_freeze(10) ps_check_freeze(11) ps_check_freeze(12) ps_check_freeze(13) ps_check_freeze(14)"}

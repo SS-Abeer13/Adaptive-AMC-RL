@@ -1,0 +1,5 @@
+rc memory start: MATLAB 1985 MB, 21:20:53
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps check 10 Fit-table-RX g2: identical
+rc memory end: MATLAB 2256 MB, 21:21:05

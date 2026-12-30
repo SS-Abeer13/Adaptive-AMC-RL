@@ -1,0 +1,1 @@
+Fit-table-RX g3 fittab search 0.9663846153846154 again 0.9663846153846154 identical 1

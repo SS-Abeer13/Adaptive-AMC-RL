@@ -1,0 +1,1 @@
+Fit-rule-ACK g3 fitrule search 0.94544090568096573 again 0.94544090568096573 identical 1

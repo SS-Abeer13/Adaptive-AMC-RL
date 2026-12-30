@@ -1,0 +1,5 @@
+rc memory start: MATLAB 1969 MB, 21:21:18
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ps check 11 Fit-rule-ACK g3: identical
+rc memory end: MATLAB 2304 MB, 21:21:31

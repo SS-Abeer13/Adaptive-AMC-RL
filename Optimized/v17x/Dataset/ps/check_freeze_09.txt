@@ -1,0 +1,1 @@
+Fit-table-ACK g2 fittab search 0.66970527758738863 again 0.66970527758738863 identical 1

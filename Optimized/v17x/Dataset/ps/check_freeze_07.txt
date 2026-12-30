@@ -1,0 +1,1 @@
+Fit-rule-ACK g2 fitrule search 0.6531577864636906 again 0.6531577864636906 identical 1
