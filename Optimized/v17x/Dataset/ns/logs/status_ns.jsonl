@@ -12,3 +12,11 @@
 {"time": "2026-12-31 22:52:25", "event": "start", "pid": 6072, "log": "p_test_ns_time_1231225225.log", "kind": "test", "job": "ns_time()"}
 {"time": "2026-12-31 22:57:50", "event": "end", "kind": "test", "job": "ns_time()", "attempt": 1, "exit": 0, "seconds": 326}
 {"time": "2026-12-31 22:57:50", "event": "finished", "kind": "test", "job": "ns_time()"}
+{"time": "2026-12-31 23:01:23", "event": "start", "pid": 34516, "log": "p_search_ack_1231230123.log", "kind": "search", "job": "ack", "position": 0}
+{"time": "2027-01-01 02:14:27", "event": "end", "kind": "search", "job": "ack", "exit": 0, "seconds": 11585}
+{"time": "2027-01-01 02:14:27", "event": "start", "pid": 20132, "log": "p_search_rx_0101021427.log", "kind": "search", "job": "rx", "position": 0}
+{"time": "2027-01-01 05:57:57", "event": "end", "kind": "search", "job": "rx", "exit": 0, "seconds": 13409}
+{"time": "2027-01-01 05:57:57", "event": "finished", "kind": "search", "job": "ack rx"}
+{"time": "2027-01-01 05:58:08", "event": "start", "pid": 38952, "log": "p_freeze_rules_0101055808.log", "kind": "freeze", "job": "rules", "position": 0}
+{"time": "2027-01-01 05:58:28", "event": "end", "kind": "freeze", "job": "rules", "exit": 0, "seconds": 20}
+{"time": "2027-01-01 05:58:28", "event": "finished", "kind": "freeze", "job": "rules"}
