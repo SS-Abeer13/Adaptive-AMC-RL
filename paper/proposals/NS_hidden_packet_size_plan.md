@@ -196,21 +196,24 @@ The trial models are not used.
 Looked at while this plan was written, also on the training logs only: how well the columns that stay visible
 predict whether a packet is partly sent (open phase). A classifier trained on draws 1 and 2 and scored on draws 3
 and 4 had an area under the ROC curve of 0.99 with all 16 visible state columns (accuracy 95 %, against 85 % for
-"always untouched") and 0.96 with the time left alone. **LQ-hid is therefore not told how much of a packet is left,
-but it can infer that a part has probably been sent**, mostly from the time left. The Nominal-table sees the age of
-the packet too. Nothing was changed because of this.
+"always untouched") and 0.96 with the time left alone. The visible columns also give a rough idea of the amount left. A regression on the visible state columns, trained on the logs of draws 1 and 2 and scored on draws 3 and 4 (partly sent packets, open phase), had an R2 of 0.65 and a mean absolute error of about 1,200 bits, against about 2,250 bits when the median is always guessed. The implied smallest fitting MCS was right in 37 % and 38 % of the decisions, against 23 % and 24 % for the most common one. LQ-hid is therefore not told the remaining size, but it can estimate it roughly. How to read the result, fixed now: if LQ-hid stays close to LQ, this does not show that the remaining size is useless, because the learner may have estimated it. If LQ-hid falls, the loss is what the exact value adds beyond that estimate. The Nominal-table has less information than LQ-hid: it sees only the reference CQI, the packet's age and the fixed packet size. A lead of LQ-hid over it can come from the other inputs.
+Nothing was changed because of this.
 
 ## 9. Hours, timed on this PC before Stop 1 (`ns_time`)
 
 Seconds per candidate of the table search, 10 candidates each: 9.7 (ACK), 10.6 (RX). One calibration trace with all
 eight schemes of the pass: 16.5 s. The candidate counts are those the PS Fit-table searches needed (1,152 ACK,
-1,488 RX); a search that runs to its limit of 6 sweeps with two starts needs up to 2,304.
+1,488 RX; they gave 3.1 and 4.4 hours); a search that runs to its limit of 6 sweeps with two starts needs up to 2,304.
 
 | Job | Estimate (h) | Stopped at (h) | At the search's limit (h) |
 |---|---|---|---|
-| Nominal-table, ACK version | 3.1 | 4.65 | 6.2 |
-| Nominal-table, RX version | 4.4 | 6.6 | 6.8 |
+| Nominal-table, ACK version | 4.3 | 6.45 | 6.2 |
+| Nominal-table, RX version | 4.8 | 7.2 | 6.8 |
 | Pass (500 traces, 8 schemes) | 2.3 | 3.45 | |
 | Repeat check (10 traces) | 0.05 | | |
 
-About 10 hours in all. Training and the refits with nothing hidden took 3 minutes.
+**Changed after Stop 1, before any search, on the author's instruction:** the estimates of the two searches were
+raised from 3.1 to 4.3 hours (ACK) and from 4.4 to 4.8 hours (RX), so that a search can reach its own limit of
+sweeps before it is stopped. The pass stays at 2.3 hours.
+
+The timed figures give about 10 hours in all. Training and the refits with nothing hidden took 3 minutes.
