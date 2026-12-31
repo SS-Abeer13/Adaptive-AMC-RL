@@ -1,0 +1,12 @@
+rc memory start: MATLAB 1978 MB, 22:48:57
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ns test 5a: Nominal-table with -2 in every cell equals Fixed, traces 1-20, bit-identical PASS
+ns test 5b: cells of Fit-table-ACK, untouched packets: same offset as the Fit-table (20000 states) PASS
+ns test 5c: cells of Fit-table-ACK: changing Q.tx_rem changes no offset (and does change the Fit-table's) PASS
+ns test 5: 32 of 32 cells reached by the random states
+ns test 5b: cells of Fit-table-RX, untouched packets: same offset as the Fit-table (20000 states) PASS
+ns test 5c: cells of Fit-table-RX: changing Q.tx_rem changes no offset (and does change the Fit-table's) PASS
+ns test 5: 32 of 32 cells reached by the random states
+rc memory end: MATLAB 2322 MB, 22:49:10

@@ -1,0 +1,14 @@
+{"time": "2026-12-31 22:48:02", "event": "start", "pid": 26848, "log": "p_test_ns_tests_export_1231224802.log", "kind": "test", "job": "ns_tests('export')"}
+{"time": "2026-12-31 22:48:22", "event": "end", "kind": "test", "job": "ns_tests('export')", "attempt": 1, "exit": 0, "seconds": 20}
+{"time": "2026-12-31 22:48:22", "event": "start", "pid": 12864, "log": "p_test_ns_tests_same_1231224822.log", "kind": "test", "job": "ns_tests('same')"}
+{"time": "2026-12-31 22:48:52", "event": "end", "kind": "test", "job": "ns_tests('same')", "attempt": 1, "exit": 0, "seconds": 30}
+{"time": "2026-12-31 22:48:52", "event": "start", "pid": 9596, "log": "p_test_ns_tests_nomtab_1231224852.log", "kind": "test", "job": "ns_tests('nomtab')"}
+{"time": "2026-12-31 22:49:22", "event": "end", "kind": "test", "job": "ns_tests('nomtab')", "attempt": 1, "exit": 0, "seconds": 30}
+{"time": "2026-12-31 22:49:22", "event": "start", "pid": 33332, "log": "p_test_ns_tests_exact_1231224922.log", "kind": "test", "job": "ns_tests('exact')"}
+{"time": "2026-12-31 22:51:12", "event": "end", "kind": "test", "job": "ns_tests('exact')", "attempt": 1, "exit": 0, "seconds": 110}
+{"time": "2026-12-31 22:51:12", "event": "start", "pid": 18488, "log": "p_test_ns_tests_smoke_1231225112.log", "kind": "test", "job": "ns_tests('smoke')"}
+{"time": "2026-12-31 22:52:12", "event": "end", "kind": "test", "job": "ns_tests('smoke')", "attempt": 1, "exit": 0, "seconds": 60}
+{"time": "2026-12-31 22:52:12", "event": "finished", "kind": "test", "job": "ns_tests('export') ns_tests('same') ns_tests('nomtab') ns_tests('exact') ns_tests('smoke')"}
+{"time": "2026-12-31 22:52:25", "event": "start", "pid": 6072, "log": "p_test_ns_time_1231225225.log", "kind": "test", "job": "ns_time()"}
+{"time": "2026-12-31 22:57:50", "event": "end", "kind": "test", "job": "ns_time()", "attempt": 1, "exit": 0, "seconds": 326}
+{"time": "2026-12-31 22:57:50", "event": "finished", "kind": "test", "job": "ns_time()"}

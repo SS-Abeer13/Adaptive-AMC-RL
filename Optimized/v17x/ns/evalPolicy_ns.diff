@@ -1,0 +1,26 @@
+--- ps/evalPolicy_ps.m
++++ ns/evalPolicy_ns.m
+@@ -1,2 +1,4 @@
+-function [tp, bler, cqi_err, act, info] = evalPolicy_ps(ptype, policy, SINR_true, obs_SINR, env, meta, U)
++function [tp, bler, cqi_err, act, info] = evalPolicy_ns(ptype, policy, SINR_true, obs_SINR, env, meta, U)
++% NS (paper/proposals/NS_hidden_packet_size_plan.md): copy of ps/evalPolicy_ps.m with one new case
++% (nomtab) and a passive count in info.ns (ns_count). Only insertions, marked NS.
+ % PS (packet-size rules, paper/proposals/PS_packet_size_rule_plan.md): copy of rc/evalPolicy_rc.m with
+@@ -169,2 +171,3 @@
+     R_emas = zeros(1, N);
++    nsN = zeros(1, 4);                                                                    % NS
+     ema = 0.05;
+@@ -485,2 +488,5 @@
+                 cqiAll = max(minC, min(maxC, ref + psOff));                              % PS
++            case 'nomtab'                                                                    % NS
++                [nsOff, act(t, :)] = ns_offsets(env, ref, Q, t);                          % NS
++                cqiAll = max(minC, min(maxC, ref + nsOff));                              % NS
+             case 'olla_target_class'
+@@ -687,2 +693,3 @@
+             if isempty(U), uRow = []; else, uRow = U(t, :); end
++            nsN = ns_count(nsN, sent, Q, rb, retxReady, env, t, b0);                      % NS
+             [H, Q, bl1, isRetxTx] = harqTransmit_v17(sent, SINR_true(t, :), rb, H, Q, env, t, uRow);
+@@ -920,2 +927,3 @@
+     info.pkt = rcLog.P(1:rcLog.n, :); info.countFrom = Q.countFrom; info.T = T;                % RC
++    info.ns = nsN;                                                                        % NS
+     info.d2_fallback = d2_fallback; info.d2_ttis = d2_ttis;

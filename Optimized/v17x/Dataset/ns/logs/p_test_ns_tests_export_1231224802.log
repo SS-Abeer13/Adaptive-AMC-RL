@@ -1,0 +1,3 @@
+rc memory start: MATLAB 1948 MB, 22:48:08
+ns test 3: the four LQ-hid exports reproduce scikit-learn (1e-9)                         PASS
+rc memory end: MATLAB 1931 MB, 22:48:09

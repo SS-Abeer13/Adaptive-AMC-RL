@@ -1,0 +1,28 @@
+{
+ "tag": "LQhid_draw2",
+ "learner": "L2",
+ "draw": 2,
+ "log": "m1_2",
+ "actions": "full",
+ "K": 5,
+ "hidden": [
+  13,
+  14,
+  16,
+  22
+ ],
+ "rows": 56728,
+ "params": {
+  "loss": "squared_error",
+  "max_iter": 300,
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 15,
+  "min_samples_leaf": 40,
+  "early_stopping": false,
+  "random_state": 0
+ },
+ "sha256": "f861e0e8cfc0c3e957445af5677c1bc8281611ad3f96c165c6ca02fab56cba71",
+ "sklearn": "1.7.1",
+ "numpy": "2.3.5",
+ "python": "3.13.9"
+}

@@ -1,0 +1,30 @@
+Tests of the NS plan, section 4, before any search (stop 1).
+
+Tests 1 and 2 (ns/ns_train.py):
+test 1 draw 1: baseline True, 300 trees identical True, stored predictions identical True (max diff 0): PASS
+test 1 draw 2: baseline True, 300 trees identical True, stored predictions identical True (max diff 0): PASS
+test 1 draw 3: baseline True, 300 trees identical True, stored predictions identical True (max diff 0): PASS
+test 1 draw 4: baseline True, 300 trees identical True, stored predictions identical True (max diff 0): PASS
+test 2 draw 1: no split on 13, 14, 16, 22 in 5 step models and the final one True; random values change no prediction on 56771 rows True: PASS
+test 2 draw 2: no split on 13, 14, 16, 22 in 5 step models and the final one True; random values change no prediction on 56728 rows True: PASS
+test 2 draw 3: no split on 13, 14, 16, 22 in 5 step models and the final one True; random values change no prediction on 56927 rows True: PASS
+test 2 draw 4: no split on 13, 14, 16, 22 in 5 step models and the final one True; random values change no prediction on 57024 rows True: PASS
+
+Tests 3 to 6 and the smoke run (ns/ns_tests.m):
+ns test 3: the four LQ-hid exports reproduce scikit-learn (1e-9)                         PASS
+ns test 4: Fixed through evalPolicy_ns equals evalPolicy_ps, traces 1-20                 PASS
+ns test 4: Context-joint-500 through evalPolicy_ns equals evalPolicy_ps, traces 1-20     PASS
+ns test 4: Fit-table-ACK through evalPolicy_ns equals evalPolicy_ps, traces 1-20         PASS
+ns test 4: Fit-table-RX through evalPolicy_ns equals evalPolicy_ps, traces 1-20          PASS
+ns test 5a: Nominal-table with -2 in every cell equals Fixed, traces 1-20, bit-identical PASS
+ns test 5b: cells of Fit-table-ACK, untouched packets: same offset as the Fit-table (20000 states) PASS
+ns test 5c: cells of Fit-table-ACK: changing Q.tx_rem changes no offset (and does change the Fit-table's) PASS
+ns test 5: 32 of 32 cells reached by the random states
+ns test 5b: cells of Fit-table-RX, untouched packets: same offset as the Fit-table (20000 states) PASS
+ns test 5c: cells of Fit-table-RX: changing Q.tx_rem changes no offset (and does change the Fit-table's) PASS
+ns test 5: 32 of 32 cells reached by the random states
+ns test 6: LQ-M1fit1 and Context-joint-500 equal their stored values on evaluation traces 1-20 PASS
+ns test smoke: pass schemes run, slots as planned, counts consistent (made-up tables)    PASS
+
+Statistics self-test (paper/analysis/ns_stats.py --selftest):
+ns_stats selftest PASS: ahead, behind, not settled; loss, no difference, win; 42 tests; hash lists; shares

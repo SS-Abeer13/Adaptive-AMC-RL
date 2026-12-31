@@ -1,0 +1,30 @@
+rc memory start: MATLAB 1965 MB, 22:52:30
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ns timing nomtab ack: 10 candidates in 96.6 s
+rc memory end: MATLAB 2367 MB, 22:54:28
+rc memory start: MATLAB 2323 MB, 22:54:29
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ns timing nomtab rx: 10 candidates in 105.9 s
+rc memory end: MATLAB 2329 MB, 22:56:33
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ns timing scheme LQ-M1fit1: 3.65 s
+ns timing scheme Context-joint-500: 0.13 s
+ns timing scheme LQ-hid-M1fit1: 3.50 s
+ns timing scheme LQ-hid-M1fit2: 4.88 s
+ns timing scheme LQ-hid-M1fit3: 4.05 s
+ns timing scheme LQ-hid-M1fit4: 4.28 s
+ns timing scheme Nominal-table-ACK: 0.19 s
+ns timing scheme Nominal-table-RX: 0.03 s
+ns timing one trace, all 8 schemes: 16.53 s

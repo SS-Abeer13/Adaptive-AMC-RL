@@ -1,0 +1,9 @@
+rc memory start: MATLAB 1943 MB, 22:48:27
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ns test 4: Fixed through evalPolicy_ns equals evalPolicy_ps, traces 1-20                 PASS
+ns test 4: Context-joint-500 through evalPolicy_ns equals evalPolicy_ps, traces 1-20     PASS
+ns test 4: Fit-table-ACK through evalPolicy_ns equals evalPolicy_ps, traces 1-20         PASS
+ns test 4: Fit-table-RX through evalPolicy_ns equals evalPolicy_ps, traces 1-20          PASS
+rc memory end: MATLAB 2338 MB, 22:48:44
