@@ -1,0 +1,11 @@
+rc memory start: MATLAB 1949 MB, 18:03:10
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 4: size and rest of a packet do not change the choice of the CQI-table (5000 states)       PASS
+mx test 4: size and rest of a packet do not change the choice of the Calibrated table              PASS
+mx test 4: the rest of a packet does not change the choice of the Size-table; the size does        PASS
+mx test 4: LQ-nosize predictions do not depend on columns 13, 14, 16, 22 (models in smoke)         PASS
+mx test 4: no LQ-fullsize tree splits on columns 14, 16, 22 (models in smoke)                      PASS
+mx test 4: the unsent rest does not change the choice of LQ-fullsize; the full size can            PASS
+rc memory end: MATLAB 2152 MB, 18:03:33

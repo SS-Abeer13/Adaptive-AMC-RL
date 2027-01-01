@@ -1,7 +1,9 @@
-function mx_freeze()
+function mx_freeze(root)
 % mx_freeze  Collects all searches into Dataset/mx/mx_rules.mat and writes the hash list of the rules, the
 % learners, the refit models and the logs (Dataset/mx/mx_frozen.sha256).
+%   root: another folder in place of Dataset/mx (the dry run of the tests only).
     cfg = mx_paths();
+    if nargin, cfg.mxout = root; cfg.mxlogs = fullfile(root, 'logs'); end
     list = fullfile(cfg.mxout, 'mx_frozen.sha256');
     assert(~exist(list, 'file'), 'MX:freeze', 'already frozen; not overwritten');
     jobs = mx_jobs();

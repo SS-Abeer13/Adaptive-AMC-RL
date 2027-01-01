@@ -18,13 +18,14 @@ function [C, A] = mx_schemes(bank, Z, M, F)
         case {'MX', 'MXU'}
             if isempty(M), M = mx_models(cfg); end
             for k = 1:4
-                C = add(C, sprintf('LQ-size-M1fit%d', k), 0, 'dq_full', M.size{k}, A.env, k);
+                C = add(C, sprintf('LQ-all-M1fit%d', k), 0, 'dq_full', M.all{k}, A.env, k);
+                C = add(C, sprintf('LQ-fullsize-M1fit%d', k), 0, 'dq_full', M.full{k}, with(A.env, 'mx_fullsize', true), 24 + k);
+                C = add(C, sprintf('Size-table-M1fit%d', k), 0, 'sizetab', [], with(E, 'mx_sizetab', rule(sprintf('sizetab_%d', k))), 20 + k);
                 C = add(C, sprintf('LQ-nosize-M1fit%d', k), 0, 'dq_full', M.nosize{k}, A.env, 4 + k);
                 C = add(C, sprintf('CQI-table-M1fit%d', k), 0, 'cqitab', [], with(E, 'mx_cqitab', rule(sprintf('cqitab_%d', k))), 8 + k);
                 C = add(C, sprintf('Fit-table-M1fit%d', k), 0, 'fittab', [], with(E, 'ps_fittab', rule(sprintf('fittab_%d', k))), 12 + k);
             end
             C = add(C, 'Fit-rule', 0, 'fitrule', [], with(E, 'ps_fitrule', rule('fitrule_1')), 17);
-            C = add(C, 'Size-table', 0, 'sizetab', [], with(E, 'mx_sizetab', rule('sizetab_1')), 18);
             C = add(C, 'Calibrated-table', 0, 'calib36', [], with(P.stored(2).env, 'mx_calib', rule('calib36_1')), 19);
             C = add(C, 'Fixed', 0, 'fixed', [], with(E, 'fixed_offset', rule('fixed_1')), 20);
         case 'B'

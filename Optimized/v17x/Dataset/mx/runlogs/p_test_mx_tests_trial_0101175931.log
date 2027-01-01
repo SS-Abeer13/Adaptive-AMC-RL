@@ -1,0 +1,4 @@
+rc memory start: MATLAB 1952 MB, 17:59:37
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test trial log of 20 traces written                                                             PASS
+rc memory end: MATLAB 2254 MB, 17:59:42

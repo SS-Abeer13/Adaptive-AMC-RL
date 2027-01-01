@@ -1,0 +1,13 @@
+rc memory start: MATLAB 1941 MB, 18:00:08
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 10: trial log: the logged size of every decision (2320 rows) and of every end state (200) is that of the table PASS
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 10: evaluator: column 13 of LQ-fullsize equals the table entry at every decision (3083)    PASS
+mx test 10: evaluator: column 13 of LQ-fullsize is 1 with 12000-bit packets at every decision (3157) PASS
+mx test 10: logger: with 12000-bit packets column 13 of LQ-fullsize is 1 at every decision         PASS
+rc memory end: MATLAB 2321 MB, 18:02:52

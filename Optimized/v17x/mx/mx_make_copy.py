@@ -82,7 +82,8 @@ c = Copy(os.path.join(V17X, 'ns', 'evalPolicy_ns.m'), 'evalPolicy_ns', 'evalPoli
          'mixed packet sizes, three table rules, the late-packet switch env.mx_c2 and a passive probe.')
 c.after('    Q = trafficInit_v17(env, N, W + min(env.burn_in, T - W - 1));\n',
         '    Q = mx_qinit(Q, env, N);                                                              % MX\n'
-        '    mxProbe = [0 0 0]; if isfield(env, \'mx_probe\'), mxS = RandStream(\'twister\', \'Seed\', env.mx_probe); end   % MX\n')
+        '    mxProbe = [0 0 0]; if isfield(env, \'mx_probe\'), mxS = RandStream(\'twister\', \'Seed\', env.mx_probe); end   % MX\n'
+        '    mxC13 = nan(1, N); mx13 = zeros(0, 3);                                                % MX\n')
 c.swap('[Q, H] = trafficPre_v17(Q, t, env, H);', '[Q, H] = mx_trafficPre(Q, t, env, H);')
 c.swap('rc_pktlog(', 'mx_pktlog(', count=c.s.count('rc_pktlog('))
 c.before("            case 'olla_target_class'\n                cqiAll = ref;\n",
@@ -105,8 +106,19 @@ c.after('            rb(~elig) = 0;\n',
         '                late = (t - Q.arr) > userDeadline_v17(env, N) - env.harq_rtt;                % MX\n'
         '                mxProbe = mxProbe + [1, ~isequal(rb, rb2), sum(rb > 0 & late)];              % MX\n'
         '            end                                                                              % MX\n')
+c.before('                    chosen_mcs = dq_best_mcs(policy, obs19, ref(ii), minC, maxC, lower(ptype), rem_bits_ii, env.total_RB, env.fixed_offset);\n',
+         "                    if isfield(env, 'mx_fullsize') && env.mx_fullsize                        % MX\n"
+         '                        obs19 = mx_obsfull(obs19, Q, ii, env); mxC13(ii) = obs19(13);        % MX\n'
+         '                    end                                                                      % MX\n')
+c.before('            [H, Q, bl1, isRetxTx] = harqTransmit_v17(sent, SINR_true(t, :), rb, H, Q, env, t, uRow);\n',
+         "            if isfield(env, 'mx_fullsize') && env.mx_fullsize                                % MX\n"
+         '                for u = find(rb(:)\' > 0 & ~retxReady(:)\')                                   % MX\n'
+         '                    mx13(end+1, :) = [u, Q.arr(u), mxC13(u)];                                % MX\n'
+         '                end                                                                          % MX\n'
+         '            end                                                                              % MX\n')
 c.after('    info.ns = nsN;                                                                        % NS\n',
-        '    info.mx_probe = mxProbe;                                                              % MX\n')
+        '    info.mx_probe = mxProbe;                                                              % MX\n'
+        '    info.mx_c13 = mx13;                                                                   % MX\n')
 c.write()
 
 # ---------------- logger: sizes, shaping with this packet's size, optional model control
@@ -132,6 +144,15 @@ c.after('                cqiAll = max(minC, min(maxC, ref - 2)); % Fixed-500 bas
 c.swap('                            off_taken = -2;\n', '                            off_taken = mxBase(u);                                  % MX\n')
 c.swap('rf_pre = max(0, Q.rem(ui) + tb) / env.pkt_bits;', 'rf_pre = max(0, Q.rem(ui) + tb) / Q.size(ui);')
 c.swap('rf_post = max(0, Q.rem(ui)) / env.pkt_bits;', 'rf_post = max(0, Q.rem(ui)) / Q.size(ui);')
+c.after('    Q = mx_qinit(Q, env, N);                                                              % MX\n'
+        '    mxBase = -2 * ones(1, N);                                                             % MX\n',
+        '    mxSizeDec = zeros(0, 1); mxSizeEnd = [];                                              % MX\n')
+c.after('                d1_Xend = double(s_now); d1_Bend = max(0, Q.tx_rem);\n',
+        '                mxSizeEnd = double(Q.has) .* Q.size;                                          % MX\n')
+c.after('                    if ~retxReady(u) && t > b0, d1_next = d1_next + 1; d1_ids(u) = d1_next; end\n',
+        '                    if ~retxReady(u) && t > b0, mxSizeDec(d1_next, 1) = Q.size(u); end        % MX\n')
+c.after("                         'Xend', d1_Xend, 'Bend', d1_Bend);\n",
+        '        info.mx_size = struct(\'dec\', mxSizeDec, \'end\', mxSizeEnd);                           % MX\n')
 assert 'function chosen_mcs = dq_best_mcs' not in c.s
 c.append(dq)
 c.write()

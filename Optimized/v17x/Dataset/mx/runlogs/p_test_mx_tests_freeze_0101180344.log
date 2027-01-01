@@ -1,0 +1,13 @@
+rc memory start: MATLAB 1965 MB, 18:03:49
+mx: 17 rules and 59 files frozen
+mx test 11: freeze dry run: 17 made-up settings written to mx_rules.mat and mx_rules.json          PASS
+mx test 11: freeze dry run: hash list of 59 files, every hash matches                              PASS
+mx test 11: freeze dry run: a second freeze is refused                                             PASS
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 11: freeze dry run: the controllers of bank MX are built from the frozen file              PASS
+rc memory end: MATLAB 2216 MB, 18:04:12

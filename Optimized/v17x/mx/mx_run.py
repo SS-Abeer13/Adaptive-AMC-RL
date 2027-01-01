@@ -3,7 +3,7 @@ rule of rc/rc_run.py and a time limit of 1.5 times the estimate (Dataset/mx/esti
 
 usage: python mx_run.py test "mx_tests('same')"
        python mx_run.py log                     the four MX logs
-       python mx_run.py fit                     the eight learners of part A
+       python mx_run.py fit                     the twelve learners of part A
        python mx_run.py search [JOB ...]        default: all jobs of mx_jobs.m, in order
        python mx_run.py refit [RUN ...]         default: runs 1 to 4, 30 rounds each, then the curve
        python mx_run.py freeze
@@ -24,7 +24,7 @@ PYFIT = os.path.join(V17X, 'review28', 'venv_pinned', 'Scripts', 'python.exe')
 R.STATUS = os.path.join(LOGS, 'status_mx.jsonl')                    # R.note writes here
 ESTIMATES = os.path.join(OUT, 'estimates.json')
 OVER = 1.5
-JOBS = ['fixed_1', 'olla_main', 'fitrule_1', 'fittab_1', 'fittab_2', 'fittab_3', 'fittab_4', 'sizetab_1',
+JOBS = ['fixed_1', 'olla_main', 'fitrule_1', 'fittab_1', 'fittab_2', 'fittab_3', 'fittab_4', 'sizetab_1', 'sizetab_2', 'sizetab_3', 'sizetab_4',
         'calib36_1', 'cqitab_1', 'cqitab_2', 'cqitab_3', 'cqitab_4', 'cqitab_main']
 
 
@@ -140,7 +140,7 @@ def do_log():
 
 
 def do_fit():
-    python('fit', 'mx', ['mx'], os.path.join(OUT, 'models', 'LQnosize_draw4_meta.json'))
+    python('fit', 'mx', ['mx'], os.path.join(OUT, 'models', 'LQfullsize_draw4_meta.json'))
 
 
 def do_refit(k):
@@ -196,12 +196,13 @@ if __name__ == '__main__':
         for k in jobs or ['1', '2', '3', '4']:
             do_refit(int(k))
     elif kind == 'freeze':
-        # test 4 on the four real LQ-nosize models; a failure stops here, before anything is frozen
+        # test 4 on the four real LQ-nosize and LQ-fullsize models; a failure stops here, before anything is frozen
         test("mx_tests('blind')")
-        if subprocess.run([PYFIT, os.path.join(HERE, 'mx_tests_py.py'), 'nosize', os.path.join(OUT, 'models')],
-                          creationflags=subprocess.CREATE_NO_WINDOW).returncode:
-            R.note(event='HALT', kind='freeze', job='test4', reason='a no-size model splits on a hidden column')
-            raise SystemExit(1)
+        for mode in ('nosize', 'fullsize'):
+            if subprocess.run([PYFIT, os.path.join(HERE, 'mx_tests_py.py'), mode, os.path.join(OUT, 'models')],
+                              creationflags=subprocess.CREATE_NO_WINDOW).returncode:
+                R.note(event='HALT', kind='freeze', job='test4', reason=f'a {mode} model splits on a hidden column')
+                raise SystemExit(1)
         run('freeze', 'all', 'mx_freeze()', os.path.join(OUT, 'mx_frozen.sha256'))
     elif kind in ('pass', 'repeat'):
         for j in jobs:

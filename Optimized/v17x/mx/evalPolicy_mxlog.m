@@ -77,6 +77,7 @@ function [tp, bler, cqi_err, act, info] = evalPolicy_mxlog(ptype, policy, SINR_t
     Q = trafficInit_v17(env, N, W + min(env.burn_in, T - W - 1));
     Q = mx_qinit(Q, env, N);                                                              % MX
     mxBase = -2 * ones(1, N);                                                             % MX
+    mxSizeDec = zeros(0, 1); mxSizeEnd = [];                                              % MX
 
     tp = zeros(T, N);
     bler = nan(T, N);
@@ -343,6 +344,7 @@ function [tp, bler, cqi_err, act, info] = evalPolicy_mxlog(ptype, policy, SINR_t
                                  delays, R_emas, ctx, featExtra_v17(env, X));
             if t == T   % D1-c (Amendment 15 r2, section 3): every user's state at the end of the trace
                 d1_Xend = double(s_now); d1_Bend = max(0, Q.tx_rem);
+                mxSizeEnd = double(Q.has) .* Q.size;                                          % MX
             end
             if isDeep || isEns
                 histS(:, :, 2:L_seq) = histS(:, :, 1:L_seq-1);
@@ -678,6 +680,7 @@ function [tp, bler, cqi_err, act, info] = evalPolicy_mxlog(ptype, policy, SINR_t
                     % every scheduled entry is recorded (the trainer buffers from t = 1);
                     % only logged first transmissions (t > b0) carry a decision id
                     if ~retxReady(u) && t > b0, d1_next = d1_next + 1; d1_ids(u) = d1_next; end
+                    if ~retxReady(u) && t > b0, mxSizeDec(d1_next, 1) = Q.size(u); end        % MX
                     n_d1_sch = n_d1_sch + 1;
                     if n_d1_sch > size(d1_sch, 1), d1_sch = [d1_sch; zeros(T, 4)]; end
                     d1_sch(n_d1_sch, :) = [t, u, double(retxReady(u)), d1_ids(u)];
@@ -928,6 +931,7 @@ function [tp, bler, cqi_err, act, info] = evalPolicy_mxlog(ptype, policy, SINR_t
         info.d1 = struct('dec', d1_dec(1:n_d1_dec, :), 'sch', d1_sch(1:n_d1_sch, :), ...
                          'fb', d1_fb(1:n_d1_fb, :), 'miss', d1_miss(1:n_d1_miss, :), 'T', T, 'b0', b0, ...
                          'Xend', d1_Xend, 'Bend', d1_Bend);
+        info.mx_size = struct('dec', mxSizeDec, 'end', mxSizeEnd);                           % MX
     end
     if any(strcmpi(ptype, {'gbt_res_ack', 'gbt_full_ack'}))
         info.r1b_deploy = r1b_deploy_buf(1:n_r1b_deploy, :);

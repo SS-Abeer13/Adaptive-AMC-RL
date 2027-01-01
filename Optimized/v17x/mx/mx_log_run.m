@@ -17,7 +17,15 @@ function D = mx_log_run(env, o, n, seeds, model)
         pol.trace_id = j; pol.base_offset = -2;
         if ~isempty(model), pol.model = model; end
         [~, ~, ~, ~, inf] = evalPolicy_mxlog('log_explore', pol, Strue, obsS, e, meta, U);
-        C{j} = mx_per_trace(inf, j, g, bonus, mpen, sc, rpen, -2);
+        R = mx_per_trace(inf, j, g, bonus, mpen, sc, rpen, -2);
+        % two fields more than the stored logs: the size of each decision's packet, and on a user's last
+        % decision the size of the packet held at the end of the trace (0: none), as bits_end
+        R.size_pre = single(inf.mx_size.dec);
+        assert(numel(R.size_pre) == numel(R.t), 'MX:log', 'sizes out of step');
+        R.size_end = nan(numel(R.t), 1, 'single');
+        last = R.terminal == 1;
+        R.size_end(last) = single(inf.mx_size.end(R.u(last)));
+        C{j} = R;
     end
     D = mx_vertcat(C);
 end
