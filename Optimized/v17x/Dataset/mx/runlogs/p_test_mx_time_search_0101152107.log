@@ -1,0 +1,66 @@
+rc memory start: MATLAB 1950 MB, 15:21:12
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx timing fixed_1: 9 candidates in 83.0 s
+rc memory end: MATLAB 2336 MB, 15:22:48
+rc memory start: MATLAB 2287 MB, 15:22:49
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx timing olla_main: 10 candidates in 89.3 s
+rc memory end: MATLAB 2333 MB, 15:24:25
+rc memory start: MATLAB 2287 MB, 15:24:26
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx timing fitrule_1: 10 candidates in 133.0 s
+rc memory end: MATLAB 2357 MB, 15:26:49
+rc memory start: MATLAB 2311 MB, 15:26:49
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx timing fittab_1: 10 candidates in 125.8 s
+rc memory end: MATLAB 2355 MB, 15:29:08
+rc memory start: MATLAB 2352 MB, 15:29:08
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx timing sizetab_1: 10 candidates in 123.4 s
+rc memory end: MATLAB 2385 MB, 15:31:22
+rc memory start: MATLAB 2340 MB, 15:31:23
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx timing calib36_1: 10 candidates in 149.1 s
+rc memory end: MATLAB 2387 MB, 15:34:02
+rc memory start: MATLAB 2384 MB, 15:34:03
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx timing cqitab_1: 10 candidates in 118.5 s
+rc memory end: MATLAB 2365 MB, 15:36:11
+rc memory start: MATLAB 2364 MB, 15:36:12
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx timing cqitab_main: 10 candidates in 117.0 s
+rc memory end: MATLAB 2375 MB, 15:38:16

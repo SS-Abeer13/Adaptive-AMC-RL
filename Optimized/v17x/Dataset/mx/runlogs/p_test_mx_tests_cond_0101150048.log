@@ -1,0 +1,20 @@
+rc memory start: MATLAB 1943 MB, 15:00:53
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 3: the smallest CQIs that carry 4, 8, 12, 16, 20 kbit are 3, 6, 8, 11, 13                  PASS
+mx test 3: drawing a size table touches no other random stream                                     PASS
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 3: calibration set k has the channels, random numbers and sizes of log k, k = 1..4         PASS
+mx test 3: MX sizes: equal shares overall, per user and per packet number; mean 12 kbit            PASS
+mx test 3: MXU sizes: equal shares overall, per user and per packet number; mean 12 kbit           PASS
+rc memory end: MATLAB 2249 MB, 15:01:18

@@ -1,0 +1,71 @@
+--- evalPolicy_ns.m
++++ mx/evalPolicy_mx.m
+@@ -1,2 +1,3 @@
+-function [tp, bler, cqi_err, act, info] = evalPolicy_ns(ptype, policy, SINR_true, obs_SINR, env, meta, U)
++function [tp, bler, cqi_err, act, info] = evalPolicy_mx(ptype, policy, SINR_true, obs_SINR, env, meta, U)
++% MX (paper/proposals/MX_mixed_sizes_plan.md): copy of evalPolicy_ns.m; mixed packet sizes, three table rules, the late-packet switch env.mx_c2 and a passive probe.
+ % NS (paper/proposals/NS_hidden_packet_size_plan.md): copy of ps/evalPolicy_ps.m with one new case
+@@ -83,2 +84,4 @@
+     Q = trafficInit_v17(env, N, W + min(env.burn_in, T - W - 1));
++    Q = mx_qinit(Q, env, N);                                                              % MX
++    mxProbe = [0 0 0]; if isfield(env, 'mx_probe'), mxS = RandStream('twister', 'Seed', env.mx_probe); end   % MX
+ 
+@@ -166,3 +169,3 @@
+     assert(isfield(env, 'harq_rtt') && env.harq_rtt > 0, 'RC:rtt', 'the log needs delayed feedback');   % RC
+-    rcLog = rc_pktlog('init', N);                                                        % RC
++    rcLog = mx_pktlog('init', N);                                                        % RC
+     useRTT = isfield(env, 'harq_rtt') && env.harq_rtt > 0;
+@@ -319,5 +322,5 @@
+ 
+-        rcLog = rc_pktlog('fb', rcLog, fbList, t);                                              % RC
+-        [Q, H] = trafficPre_v17(Q, t, env, H);
+-        rcLog = rc_pktlog('arrive', rcLog, Q, t);                                               % RC
++        rcLog = mx_pktlog('fb', rcLog, fbList, t);                                              % RC
++        [Q, H] = mx_trafficPre(Q, t, env, H);
++        rcLog = mx_pktlog('arrive', rcLog, Q, t);                                               % RC
+         X = struct('age', ageM(t, :), 'dev', obs_SINR(t, :) - emaO, 'cn', cn, 'Q', Q, 't', t, ...
+@@ -491,2 +494,11 @@
+                 cqiAll = max(minC, min(maxC, ref + nsOff));                              % NS
++            case 'cqitab'                                                                     % MX
++                [mxOff, act(t, :)] = mx_offsets('cqitab', env, ref, Q, delays, speeds, H, t);  % MX
++                cqiAll = max(minC, min(maxC, ref + mxOff));                                % MX
++            case 'sizetab'                                                                     % MX
++                [mxOff, act(t, :)] = mx_offsets('sizetab', env, ref, Q, delays, speeds, H, t);  % MX
++                cqiAll = max(minC, min(maxC, ref + mxOff));                                % MX
++            case 'calib36'                                                                     % MX
++                [mxOff, act(t, :)] = mx_offsets('calib36', env, ref, Q, delays, speeds, H, t);  % MX
++                cqiAll = max(minC, min(maxC, ref + mxOff));                                % MX
+             case 'olla_target_class'
+@@ -628,2 +640,5 @@
+             elig = Q.has & (retxReady | hasFree);
++            if isfield(env, 'mx_c2') && env.mx_c2                                            % MX
++                elig = elig & ~((t - Q.arr) > userDeadline_v17(env, N) - env.harq_rtt);      % MX
++            end                                                                              % MX
+             for i = 1:N
+@@ -640,2 +655,12 @@
+             rb(~elig) = 0;
++            if isfield(env, 'mx_probe')                                                      % MX
++                other = randi(mxS, [minC maxC], 1, N);                                       % MX
++                if isfield(env, 'sched_on_ref') && env.sched_on_ref, pot2 = pot;             % MX
++                else, pot2 = pot; new = elig & ~retxReady;                                   % MX
++                    p2 = tbsFromMCSandRB_v17(other - 1, rbFull) * 1e-3; pot2(new) = p2(new); % MX
++                end                                                                          % MX
++                rb2 = schedule_users_v17(env.scheduler, t, N, R_emas, pot2, env.total_RB, dlv); rb2(~elig) = 0;  % MX
++                late = (t - Q.arr) > userDeadline_v17(env, N) - env.harq_rtt;                % MX
++                mxProbe = mxProbe + [1, ~isequal(rb, rb2), sum(rb > 0 & late)];              % MX
++            end                                                                              % MX
+ 
+@@ -695,3 +720,3 @@
+             [H, Q, bl1, isRetxTx] = harqTransmit_v17(sent, SINR_true(t, :), rb, H, Q, env, t, uRow);
+-            rcLog = rc_pktlog('tx', rcLog, H, Q, rb, isRetxTx, env, t);                          % RC
++            rcLog = mx_pktlog('tx', rcLog, H, Q, rb, isRetxTx, env, t);                          % RC
+ 
+@@ -916,3 +941,3 @@
+             end
+-            rcLog = rc_pktlog('fb', rcLog, fbList, t);                                          % RC
++            rcLog = mx_pktlog('fb', rcLog, fbList, t);                                          % RC
+             t_tx = t - env.harq_rtt;
+@@ -928,2 +953,3 @@
+     info.ns = nsN;                                                                        % NS
++    info.mx_probe = mxProbe;                                                              % MX
+     info.d2_fallback = d2_fallback; info.d2_ttis = d2_ttis;

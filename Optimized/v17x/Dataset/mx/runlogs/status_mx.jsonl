@@ -1,0 +1,40 @@
+{"time": "2027-01-01 14:59:08", "event": "start", "pid": 29740, "log": "p_test_mx_tests_seeds_0101145908.log", "kind": "test", "job": "mx_tests('seeds')"}
+{"time": "2027-01-01 14:59:35", "event": "end", "kind": "test", "job": "mx_tests('seeds')", "attempt": 1, "exit": 0, "seconds": 27}
+{"time": "2027-01-01 14:59:35", "event": "start", "pid": 17008, "log": "p_test_mx_tests_cond_0101145935.log", "kind": "test", "job": "mx_tests('cond')"}
+{"time": "2027-01-01 14:59:53", "event": "ERROR", "kind": "test", "job": "mx_tests('cond')", "attempt": 1, "exit": 1, "seconds": 18}
+{"time": "2027-01-01 14:59:53", "event": "HALT", "kind": "test", "job": "mx_tests('cond')"}
+{"time": "2027-01-01 15:00:00", "event": "start", "pid": 14512, "log": "p_test_mx_tests_cond_0101150000.log", "kind": "test", "job": "mx_tests('cond')"}
+{"time": "2027-01-01 15:00:18", "event": "ERROR", "kind": "test", "job": "mx_tests('cond')", "attempt": 1, "exit": 1, "seconds": 18}
+{"time": "2027-01-01 15:00:18", "event": "HALT", "kind": "test", "job": "mx_tests('cond')"}
+{"time": "2027-01-01 15:00:48", "event": "start", "pid": 33464, "log": "p_test_mx_tests_cond_0101150048.log", "kind": "test", "job": "mx_tests('cond')"}
+{"time": "2027-01-01 15:01:27", "event": "end", "kind": "test", "job": "mx_tests('cond')", "attempt": 1, "exit": 0, "seconds": 39}
+{"time": "2027-01-01 15:01:27", "event": "start", "pid": 6260, "log": "p_test_mx_tests_trial_0101150127.log", "kind": "test", "job": "mx_tests('trial')"}
+{"time": "2027-01-01 15:01:45", "event": "end", "kind": "test", "job": "mx_tests('trial')", "attempt": 1, "exit": 0, "seconds": 18}
+{"time": "2027-01-01 15:01:45", "event": "finished", "kind": "test", "job": "mx_tests('cond') mx_tests('trial')"}
+{"time": "2027-01-01 15:02:04", "event": "start", "pid": 15716, "log": "p_test_mx_tests_same_0101150204.log", "kind": "test", "job": "mx_tests('same')"}
+{"time": "2027-01-01 15:05:02", "event": "end", "kind": "test", "job": "mx_tests('same')", "attempt": 1, "exit": 0, "seconds": 178}
+{"time": "2027-01-01 15:05:02", "event": "finished", "kind": "test", "job": "mx_tests('same')"}
+{"time": "2027-01-01 15:05:02", "event": "start", "pid": 8488, "log": "p_test_mx_tests_conserve_0101150502.log", "kind": "test", "job": "mx_tests('conserve')"}
+{"time": "2027-01-01 15:06:47", "event": "end", "kind": "test", "job": "mx_tests('conserve')", "attempt": 1, "exit": 0, "seconds": 105}
+{"time": "2027-01-01 15:06:47", "event": "finished", "kind": "test", "job": "mx_tests('conserve')"}
+{"time": "2027-01-01 15:06:47", "event": "start", "pid": 23208, "log": "p_test_mx_tests_blind_0101150647.log", "kind": "test", "job": "mx_tests('blind')"}
+{"time": "2027-01-01 15:07:14", "event": "end", "kind": "test", "job": "mx_tests('blind')", "attempt": 1, "exit": 0, "seconds": 27}
+{"time": "2027-01-01 15:07:14", "event": "finished", "kind": "test", "job": "mx_tests('blind')"}
+{"time": "2027-01-01 15:07:15", "event": "start", "pid": 2704, "log": "p_test_mx_tests_special_0101150715.log", "kind": "test", "job": "mx_tests('special')"}
+{"time": "2027-01-01 15:07:51", "event": "end", "kind": "test", "job": "mx_tests('special')", "attempt": 1, "exit": 0, "seconds": 36}
+{"time": "2027-01-01 15:07:51", "event": "finished", "kind": "test", "job": "mx_tests('special')"}
+{"time": "2027-01-01 15:07:51", "event": "start", "pid": 13372, "log": "p_test_mx_tests_sched_0101150751.log", "kind": "test", "job": "mx_tests('sched')"}
+{"time": "2027-01-01 15:15:16", "event": "end", "kind": "test", "job": "mx_tests('sched')", "attempt": 1, "exit": 0, "seconds": 446}
+{"time": "2027-01-01 15:15:16", "event": "finished", "kind": "test", "job": "mx_tests('sched')"}
+{"time": "2027-01-01 15:15:23", "event": "start", "pid": 3868, "log": "p_test_mx_tests_refit_0101151523.log", "kind": "test", "job": "mx_tests('refit')"}
+{"time": "2027-01-01 15:16:11", "event": "end", "kind": "test", "job": "mx_tests('refit')", "attempt": 1, "exit": 0, "seconds": 48}
+{"time": "2027-01-01 15:16:11", "event": "finished", "kind": "test", "job": "mx_tests('refit')"}
+{"time": "2027-01-01 15:16:34", "event": "start", "pid": 12400, "log": "p_test_mx_tests_smoke_0101151634.log", "kind": "test", "job": "mx_tests('smoke')"}
+{"time": "2027-01-01 15:20:59", "event": "end", "kind": "test", "job": "mx_tests('smoke')", "attempt": 1, "exit": 0, "seconds": 265}
+{"time": "2027-01-01 15:20:59", "event": "finished", "kind": "test", "job": "mx_tests('smoke')"}
+{"time": "2027-01-01 15:21:07", "event": "start", "pid": 26960, "log": "p_test_mx_time_search_0101152107.log", "kind": "test", "job": "mx_time('search')"}
+{"time": "2027-01-01 15:38:25", "event": "end", "kind": "test", "job": "mx_time('search')", "attempt": 1, "exit": 0, "seconds": 1039}
+{"time": "2027-01-01 15:38:25", "event": "finished", "kind": "test", "job": "mx_time('search')"}
+{"time": "2027-01-01 15:38:26", "event": "start", "pid": 32964, "log": "p_test_mx_time_run_0101153826.log", "kind": "test", "job": "mx_time('run')"}
+{"time": "2027-01-01 15:45:24", "event": "end", "kind": "test", "job": "mx_time('run')", "attempt": 1, "exit": 0, "seconds": 418}
+{"time": "2027-01-01 15:45:24", "event": "finished", "kind": "test", "job": "mx_time('run')"}

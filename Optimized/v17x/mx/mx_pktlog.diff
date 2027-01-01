@@ -1,0 +1,31 @@
+--- rc_pktlog.m
++++ mx/mx_pktlog.m
+@@ -1,2 +1,3 @@
+-function L = rc_pktlog(op, L, varargin)
++function L = mx_pktlog(op, L, varargin)
++% MX (paper/proposals/MX_mixed_sizes_plan.md): copy of rc_pktlog.m; completion at the size of this packet; columns 10 to 12 hold size, decoded bits, acknowledged bits.
+ % rc_pktlog  Passive per-packet log. Reads Q, H, rb and the feedback list; changes none of them and
+@@ -15,3 +16,3 @@
+             N = L;
+-            L = struct('P', nan(256, 9), 'n', 0, 'cur', zeros(1, N), 'bits', zeros(1, N));
++            L = struct('P', nan(256, 12), 'n', 0, 'cur', zeros(1, N), 'bits', zeros(1, N));
+         case 'arrive'
+@@ -20,4 +21,4 @@
+                 L.n = L.n + 1;
+-                if L.n > size(L.P, 1), L.P = [L.P; nan(256, 9)]; end
+-                L.P(L.n, :) = [u, t, Q.dl(u) - t + 1, NaN, NaN, 0, 0, NaN, 0];
++                if L.n > size(L.P, 1), L.P = [L.P; nan(256, 12)]; end
++                L.P(L.n, :) = [u, t, Q.dl(u) - t + 1, NaN, NaN, 0, 0, NaN, 0, Q.size(u), 0, 0];
+                 L.cur(u) = L.n; L.bits(u) = 0;
+@@ -36,3 +37,4 @@
+                     if isRetxTx(u), L.P(k, 9) = 1; end
+-                    if L.bits(u) >= env.pkt_bits
++                    L.P(k, 11) = L.bits(u);                                     % MX
++                    if L.bits(u) >= L.P(k, 10)
+                         L.P(k, 4) = t; L.P(k, 8) = t - L.P(k, 2);
+@@ -44,2 +46,5 @@
+             for i = 1:numel(fbList)
++                if fbList(i).is_ack                                             % MX
++                    kk = L.cur(fbList(i).user); L.P(kk, 12) = L.P(kk, 12) + fbList(i).bits;   % MX
++                end                                                             % MX
+                 if fbList(i).completed

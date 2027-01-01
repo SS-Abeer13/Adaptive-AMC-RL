@@ -1,0 +1,86 @@
+rc memory start: MATLAB 2019 MB, 14:59:23
+NOTE validation seed(s) [80001 81001] are also M1/G2/G3/G10 decision draws (77000+100j+x) (a different stream: decision sampling, not channel generation)
+Seed ranges asserted disjoint (Amendment 15, section 5):
+  G6/R1b calibration traces (= R1b log draw 1)     600001 ..    600500   stage_g6a.m:26; stage_r1b_ack.m:80
+  G6/R1b calibration CRN                           610001 ..    610500   stage_g6a.m:27; stage_r1b_ack.m:81
+  R1b exploration stream                          3050001 ..   3050500   stage_r1b_ack.m:82
+  R1c M1 draws 2-4 traces / CRN                    620001 ..    670500   stage_r1c.m:69-73
+  R1c M1 draws 2-4 exploration                    3060001 ..   3080500   stage_r1c.m:69-73
+  R1c G2/G3 traces, CRN, exploration              4100001 ..   4603500   stage_r1c.m:89-103
+  v17 calibration traces / CRN / draws              60001 ..     62500   calibrateCtx_v17.m:14-18
+  G10 calibration traces / CRN                     901001 ..    912500   stage_g10.m:98,103
+  G10 feasibility draws                             61001 ..     61020   stage_g10.m:145 (61000+j, j<=20)
+  G10 calibration decision draws                  1061000 ..   1081099   stage_g10.m:173 (61000+100*(10000+j)+c)
+  validation traces / CRN (trainer)                 80001 ..     81010   DeepA2C_Shared_v17.m:1122,1126
+  M1-M4 evaluation traces / CRN                    500001 ..    580500   stage_r1b_ack.m:88-90
+  M1/G2/G3 decision draws                           77000 ..    127099   eot/eval_set_eot.m (77000+100j+...)
+  NR2 evaluation traces / CRN                     1000001 ..   1010500   eot/eval_set_eot.m:104-105
+  NR2 decision draws / smoke traces               1020000 ..   1071099   eot/eval_set_eot.m:142 (1020000+100j+10c+s)
+  R6a decision draws                              2340000 ..   2390099   eot/eval_set_eot.m:216
+  G2/G3 (NR-)G10 evaluation traces / CRN           720001 ..    750500   stage_nr_g10.m:102,106
+  FT evaluation traces                            7000001 ..   7000500   ft/eval_ft_pass.m:166
+  FT CRN                                          7100001 ..   7100500   ft/eval_ft_pass.m:167
+  FT decision draws                               7200101 ..   7250099   ft/eval_ft_pass.m:177-236
+  OLLA warm-up stream (W = 0 here, unused)         100000 ..    107000   evalPolicy_presub.m:40
+  D bank traces                                   8000001 ..   8000500   D_experiments_prereg.md section 5
+  D bank CRN                                      8100001 ..   8100500   D_experiments_prereg.md section 5
+  D bank decision draws                           8200101 ..   8250099   D_experiments_prereg.md section 5
+  D2 latency stream                               8300001 ..   8300500   D_experiments_prereg.md section 5
+A17 seed ranges asserted disjoint (12 new ranges against 25 earlier ones):
+  A17 main traces                            9000001 ..   9000500
+  A17 main CRN                               9100001 ..   9100500
+  A17 main decision draws                    9200101 ..   9250099
+  A17 g2 traces                              9300001 ..   9300500
+  A17 g2 CRN                                 9310001 ..   9310500
+  A17 g2 decision draws                      9320101 ..   9370099
+  A17 g3 traces                              9400001 ..   9400500
+  A17 g3 CRN                                 9410001 ..   9410500
+  A17 g3 decision draws                      9420101 ..   9470099
+  A17 control-bank decision draws            8400101 ..   8450099
+  A17 latency stream                         9500001 ..   9500500
+  A17 warm-up stream (envelope)              9702400 ..  10201400
+  MX log/calibration set 1 tr                        20000001 ..   20000500
+  MX log/calibration set 1 crn                       20100001 ..   20100500
+  MX log/calibration set 1 exp                       20200001 ..   20200500
+  MX log/calibration set 1 size                      20300001 ..   20300500
+  MX refit run 1 tr                                  21000001 ..   21003000
+  MX refit run 1 crn                                 21100001 ..   21103000
+  MX refit run 1 exp                                 21200001 ..   21203000
+  MX log/calibration set 2 tr                        20010001 ..   20010500
+  MX log/calibration set 2 crn                       20110001 ..   20110500
+  MX log/calibration set 2 exp                       20210001 ..   20210500
+  MX log/calibration set 2 size                      20310001 ..   20310500
+  MX refit run 2 tr                                  21010001 ..   21013000
+  MX refit run 2 crn                                 21110001 ..   21113000
+  MX refit run 2 exp                                 21210001 ..   21213000
+  MX log/calibration set 3 tr                        20020001 ..   20020500
+  MX log/calibration set 3 crn                       20120001 ..   20120500
+  MX log/calibration set 3 exp                       20220001 ..   20220500
+  MX log/calibration set 3 size                      20320001 ..   20320500
+  MX refit run 3 tr                                  21020001 ..   21023000
+  MX refit run 3 crn                                 21120001 ..   21123000
+  MX refit run 3 exp                                 21220001 ..   21223000
+  MX log/calibration set 4 tr                        20030001 ..   20030500
+  MX log/calibration set 4 crn                       20130001 ..   20130500
+  MX log/calibration set 4 exp                       20230001 ..   20230500
+  MX log/calibration set 4 size                      20330001 ..   20330500
+  MX refit run 4 tr                                  21030001 ..   21033000
+  MX refit run 4 crn                                 21130001 ..   21133000
+  MX refit run 4 exp                                 21230001 ..   21233000
+  MX bank MX tr                                      22000001 ..   22000500
+  MX bank MX crn                                     22100001 ..   22100500
+  MX bank MX decision draws                          22200101 ..   22250099
+  MX bank MX size                                    22300001 ..   22300500
+  MX bank MXU tr                                     23000001 ..   23000500
+  MX bank MXU crn                                    23100001 ..   23100500
+  MX bank MXU decision draws                         23200101 ..   23250099
+  MX bank MXU size                                   23300001 ..   23300500
+  MX bank B tr                                       24000001 ..   24000500
+  MX bank B crn                                      24100001 ..   24100500
+  MX bank B decision draws                           24200101 ..   24250099
+  MX trial (tests and timing) tr                     25000001 ..   25001000
+  MX trial (tests and timing) crn                    25100001 ..   25101000
+  MX trial (tests and timing) exp                    25200001 ..   25201000
+  MX trial (tests and timing) size                   25300001 ..   25301000
+mx test 8: all new seed ranges are disjoint from every earlier one and from each other             PASS
+rc memory end: MATLAB 1976 MB, 14:59:24

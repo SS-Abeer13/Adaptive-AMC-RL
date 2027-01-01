@@ -1,0 +1,15 @@
+rc memory start: MATLAB 1969 MB, 15:00:05
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 3: the smallest CQIs that carry 4, 8, 12, 16, 20 kbit are 3, 6, 8, 11, 13                  FAIL
+{Error using assert
+test failed: 3: the smallest CQIs that carry 4, 8, 12, 16, 20 kbit are 3, 6, 8, 11, 13
+
+Error in mx_tests>report (line 35)
+    assert(ok, 'MX:test', 'test failed: %s', name);
+
+Error in mx_tests>cond (line 138)
+    report('3: the smallest CQIs that carry 4, 8, 12, 16, 20 kbit are 3, 6, 8, 11, 13', isequal(q, [3 6 8 11 13]));
+
+Error in mx_tests (line 18)
+        case 'cond',     cond(cfg);
+} 

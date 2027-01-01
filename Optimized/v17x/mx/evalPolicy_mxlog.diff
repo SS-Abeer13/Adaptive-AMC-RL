@@ -1,0 +1,82 @@
+--- evalPolicy_d1log.m
++++ mx/evalPolicy_mxlog.m
+@@ -1,2 +1,3 @@
+-function [tp, bler, cqi_err, act, info] = evalPolicy_d1log(ptype, policy, SINR_true, obs_SINR, env, meta, U)
++function [tp, bler, cqi_err, act, info] = evalPolicy_mxlog(ptype, policy, SINR_true, obs_SINR, env, meta, U)
++% MX (paper/proposals/MX_mixed_sizes_plan.md): copy of evalPolicy_d1log.m; mixed packet sizes; with policy.model the model controls the link and the random offsets replace half of its choices.
+ % evalPolicy_d1log  D1 prep copy of evalPolicy_presub.m (Amendment 15 prep).
+@@ -76,2 +77,4 @@
+     Q = trafficInit_v17(env, N, W + min(env.burn_in, T - W - 1));
++    Q = mx_qinit(Q, env, N);                                                              % MX
++    mxBase = -2 * ones(1, N);                                                             % MX
+ 
+@@ -321,3 +324,3 @@
+         d1_arr_prev = Q.arr;
+-        [Q, H, d1_missEv] = trafficPre_v17(Q, t, env, H);
++        [Q, H, d1_missEv] = mx_trafficPre(Q, t, env, H);
+         for d1_i = find(d1_missEv)
+@@ -541,2 +544,12 @@
+                 cqiAll = max(minC, min(maxC, ref - 2)); % Fixed-500 base for scheduling
++                if isfield(policy, 'model')                                                   % MX
++                    for ii = 1:N                                                              % MX
++                        obs_ii = double(s_now(:, ii)'); obs19 = zeros(1, 19);                 % MX
++                        obs19(1:min(19, numel(obs_ii))) = obs_ii(1:min(19, numel(obs_ii)));   % MX
++                        mc = dq_best_mcs(policy.model, obs19, ref(ii), minC, maxC, 'dq_full', max(0, Q.tx_rem(ii)), env.total_RB, -2);   % MX
++                        cand = -4:2; cm = max(0, min(14, max(minC, min(maxC, ref(ii) + cand)) - 1));   % MX
++                        dl = cand(cm == mc) + 2; [~, ix] = min(abs(dl) + 1e-6 * (dl > 0));    % MX
++                        mxBase(ii) = dl(ix) - 2; cqiAll(ii) = mc + 1;                         % MX
++                    end                                                                       % MX
++                end                                                                           % MX
+                 act(t, :) = cqiAll - ref;
+@@ -616,3 +629,3 @@
+                         if u_eps < 0.5
+-                            off_taken = -2;
++                            off_taken = mxBase(u);                                  % MX
+                             explored = 0;
+@@ -1055,4 +1068,4 @@
+         ui = fbList(k).user; tb = fbList(k).bits;
+-        rf_pre = max(0, Q.rem(ui) + tb) / env.pkt_bits;
+-        rf_post = max(0, Q.rem(ui)) / env.pkt_bits;
++        rf_pre = max(0, Q.rem(ui) + tb) / Q.size(ui);
++        rf_post = max(0, Q.rem(ui)) / Q.size(ui);
+         rows(k, :) = [t, ui, fbList(k).dec_id, double(fbList(k).is_ack), tb, double(fbList(k).completed), ...
+@@ -1061 +1074,39 @@
+ end
++
++function chosen_mcs = dq_best_mcs(model, obs19, ref_u, minC, maxC, mode, bits_rem, n_rb, base_off)
++% Amendment 15 section 4: argmax of the value model over the action set. Inputs per candidate:
++% [obs19, delta, MCS, payload], delta = offset - base_off, payload = min(TBS(MCS, n_rb), B) by
++% the same function as L0 (gbt_ack_predict_best_mcs). Candidates with the same MCS are merged;
++% the merged candidate takes the offset with the smallest |delta| (ties: the lower offset).
++% Ties in value go to the lower MCS (strict improvement, as L0).
++    if strcmp(mode, 'dq_res'), cand_offsets = -3:-1; else, cand_offsets = -4:2; end
++    cand_cqi = max(minC, min(maxC, ref_u + cand_offsets));
++    cand_mcs = max(0, min(14, cand_cqi - 1));
++    distinct_mcs = sort(unique(cand_mcs), 'ascend');
++    max_q = -Inf; chosen_mcs = distinct_mcs(1);
++    for k = 1:numel(distinct_mcs)
++        mc = distinct_mcs(k);
++        dl = cand_offsets(cand_mcs == mc) - base_off;
++        [~, ix] = min(abs(dl) + 1e-6 * (dl > 0)); d = dl(ix);
++        % merging rule (Amendment 15 r2 section 4): smallest |delta|, ties to the lower offset
++        assert(abs(d) == min(abs(dl)) && d == min(dl(abs(dl) == abs(d))), 'D:merge', 'merging rule violated');
++        ub = min(tbsFromMCSandRB_v17(mc, n_rb), bits_rem);
++        q = dq_value(model, [obs19, d, mc, ub]);
++        if q > max_q + 1e-12
++            max_q = q; chosen_mcs = mc;
++        end
++    end
++end
++
++function v = dq_value(model, x)
++% Raw prediction of an exported HistGradientBoostingRegressor (baseline + leaf values; no link).
++    v = model.baseline;
++    for k = 1:numel(model.trees)
++        t = model.trees{k};
++        idx = 1;
++        while ~t.is_leaf(idx)
++            if x(t.feat(idx)) <= t.th(idx), idx = t.left(idx); else, idx = t.right(idx); end
++        end
++        v = v + t.val(idx);
++    end
++end

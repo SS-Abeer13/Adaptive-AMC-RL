@@ -1,0 +1,15 @@
+rc memory start: MATLAB 1954 MB, 15:07:20
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 5: CQI-table filled from the Nominal-table equals the Nominal-table, traces 1-20           PASS
+mx test 5: Size-table with the same cells equals the Nominal-table, traces 1-20                    PASS
+mx test 5: CQI-table with -2 everywhere equals Fixed, traces 1-20                                  PASS
+mx test 5: Size-table with -2 everywhere equals Fixed, traces 1-20                                 PASS
+mx test 5: Fit-table with -2 everywhere equals Fixed, traces 1-20                                  PASS
+mx test 5: Calibrated table with -2 everywhere equals Fixed, traces 1-20                           PASS
+mx test 5: Calibrated table with the stored cells equals Context-joint-500 (added), traces 1-20    PASS
+rc memory end: MATLAB 2283 MB, 15:07:42

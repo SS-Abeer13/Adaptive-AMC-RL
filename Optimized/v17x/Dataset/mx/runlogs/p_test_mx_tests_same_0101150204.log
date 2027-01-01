@@ -1,0 +1,16 @@
+rc memory start: MATLAB 1984 MB, 15:02:09
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 1: Fixed: mixed-size evaluator with all sizes 12000 equals the old one, traces 1-20        PASS
+mx test 1: Context-joint-500: mixed-size evaluator with all sizes 12000 equals the old one, traces 1-20 PASS
+mx test 1: Fit-rule-ACK: mixed-size evaluator with all sizes 12000 equals the old one, traces 1-20 PASS
+mx test 1: Fit-table-ACK: mixed-size evaluator with all sizes 12000 equals the old one, traces 1-20 PASS
+mx test 1: Nominal-table-ACK: mixed-size evaluator with all sizes 12000 equals the old one, traces 1-20 PASS
+mx test 1: LQ-M1fit1: mixed-size evaluator with all sizes 12000 equals the old one, traces 1-20    PASS
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 1: the mixed-size logger with all sizes 12000 equals traces 1-20 of d1_log_r1b, every field PASS
+rc memory end: MATLAB 2763 MB, 15:04:53

@@ -1,0 +1,15 @@
+rc memory start: MATLAB 1996 MB, 15:05:07
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 2: Fixed: delivered bits never exceed the size, complete exactly when acknowledged, log agrees with okU (2000 packets) PASS
+mx test 2: CQI-table, -4 everywhere: delivered bits never exceed the size, complete exactly when acknowledged, log agrees with okU (2000 packets) PASS
+mx test 2: Size-table, +2 everywhere: delivered bits never exceed the size, complete exactly when acknowledged, log agrees with okU (2000 packets) PASS
+mx test 2: LQ: delivered bits never exceed the size, complete exactly when acknowledged, log agrees with okU (2000 packets) PASS
+rc memory end: MATLAB 2653 MB, 15:06:37

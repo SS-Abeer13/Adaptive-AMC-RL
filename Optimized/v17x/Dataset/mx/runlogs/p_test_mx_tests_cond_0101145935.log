@@ -1,0 +1,12 @@
+rc memory start: MATLAB 1950 MB, 14:59:40
+{Unrecognized function or variable 'createTBS_Table'.
+
+Error in tbsFromMCSandRB_v17 (line 8)
+        tbsTable = createTBS_Table();
+
+Error in mx_tests>cond (line 135)
+    tbs = tbsFromMCSandRB_v17(0:14, 50 * ones(1, 15));
+
+Error in mx_tests (line 18)
+        case 'cond',     cond(cfg);
+} 

@@ -1,0 +1,5 @@
+rc memory start: MATLAB 1947 MB, 15:15:28
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 7: round 1 with the seeds of log 1 reproduces the first 100 traces of d1_log_r1b, every field PASS
+mx test 7: model-controlled round: unreplaced choices are the model's (0 of 400 differ), half replaced (0.468) PASS
+rc memory end: MATLAB 2608 MB, 15:16:03

@@ -1,0 +1,18 @@
+rc memory start: MATLAB 1953 MB, 15:07:56
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+ft_load_objects: verified 29/29 frozen object files against FT_objects.sha256
+  [base-rule-forced] Forced base rule: Fixed (kind=fixed)
+mx test 6: Fixed: with C1 and C2 switched off the evaluator is unchanged, traces 1-20              PASS
+mx test 6: Context-joint-500: with C1 and C2 switched off the evaluator is unchanged, traces 1-20  PASS
+mx test 6: Fit-rule-ACK: with C1 and C2 switched off the evaluator is unchanged, traces 1-20       PASS
+mx test 6: Fit-table-ACK: with C1 and C2 switched off the evaluator is unchanged, traces 1-20      PASS
+mx test 6: Nominal-table-ACK: with C1 and C2 switched off the evaluator is unchanged, traces 1-20  PASS
+mx test 6: LQ-M1fit1: with C1 and C2 switched off the evaluator is unchanged, traces 1-20          PASS
+mx test 6: Fixed: with C1, other offsets never change who is served in that TTI (4000 TTIs; without C1 they do) PASS
+mx test 6: Fixed: with C2, no transmission starts whose ACK would be late (without C2 some do)     PASS
+mx test 6: LQ-M1fit1: with C1, other offsets never change who is served in that TTI (4000 TTIs; without C1 they do) PASS
+mx test 6: LQ-M1fit1: with C2, no transmission starts whose ACK would be late (without C2 some do) PASS
+rc memory end: MATLAB 2727 MB, 15:15:08

@@ -1,0 +1,16 @@
+--- trafficPre_v17.m
++++ mx/mx_trafficPre.m
+@@ -1,2 +1,3 @@
+-function [Q, H, miss] = trafficPre_v17(Q, t, env, H)
++function [Q, H, miss] = mx_trafficPre(Q, t, env, H)
++% MX (paper/proposals/MX_mixed_sizes_plan.md): copy of trafficPre_v17.m; the size of a new packet is env.mx_sizes(user, packet number) when that table is set.
+ % trafficPre_v17  Start of TTI t: expire packets past their deadline (flushing
+@@ -20,4 +21,6 @@
+             Q.has(i) = true;
+-            Q.rem(i) = env.pkt_bits;
+-            if isfield(Q, 'tx_rem'), Q.tx_rem(i) = env.pkt_bits; end
++            Q.npk(i) = Q.npk(i) + 1;                                                      % MX
++            if isfield(env, 'mx_sizes'), Q.size(i) = env.mx_sizes(i, Q.npk(i)); else, Q.size(i) = env.pkt_bits; end   % MX
++            Q.rem(i) = Q.size(i);
++            if isfield(Q, 'tx_rem'), Q.tx_rem(i) = Q.size(i); end
+             Q.arr(i) = t; Q.dl(i) = t + Dv(i) - 1;
