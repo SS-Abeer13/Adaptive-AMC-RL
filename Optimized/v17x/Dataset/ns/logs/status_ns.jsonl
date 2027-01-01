@@ -20,3 +20,9 @@
 {"time": "2027-01-01 05:58:08", "event": "start", "pid": 38952, "log": "p_freeze_rules_0101055808.log", "kind": "freeze", "job": "rules", "position": 0}
 {"time": "2027-01-01 05:58:28", "event": "end", "kind": "freeze", "job": "rules", "exit": 0, "seconds": 20}
 {"time": "2027-01-01 05:58:28", "event": "finished", "kind": "freeze", "job": "rules"}
+{"time": "2027-01-01 06:18:34", "event": "start", "pid": 34924, "log": "p_pass_main_0101061834.log", "kind": "pass", "job": "main", "position": 1}
+{"time": "2027-01-01 08:41:56", "event": "end", "kind": "pass", "job": "main", "exit": 0, "seconds": 8602}
+{"time": "2027-01-01 08:41:56", "event": "finished", "kind": "pass", "job": "main"}
+{"time": "2027-01-01 08:41:56", "event": "start", "pid": 32372, "log": "p_repeat_main_0101084156.log", "kind": "repeat", "job": "main", "position": 0}
+{"time": "2027-01-01 08:45:42", "event": "end", "kind": "repeat", "job": "main", "exit": 0, "seconds": 225}
+{"time": "2027-01-01 08:45:42", "event": "finished", "kind": "repeat", "job": "main"}
