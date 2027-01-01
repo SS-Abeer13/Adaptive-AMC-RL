@@ -1,11 +1,22 @@
 # MX: mixed packet sizes, new traces, scheduler checks, and a learner that collects its own data
 
-Status: written before any MX log was collected, any MX model was trained, any search was run and any evaluation
-trace was generated. It is deposited publicly before any evaluation trace is run.
+Status: written before any MX log was collected, any MX model was trained for use, any search was run to its end and
+any evaluation trace was generated. To time the searches, ten candidates of each were computed on real calibration
+traces; no score was printed or saved (the temporary state file of a timing run is deleted when the run ends). The
+models used in tests are trial models, fitted to 20 trial traces. The plan is deposited publicly before any
+evaluation trace is run.
 
 **All four parts were designed after the results of Amendment 17, RC, PS and NS were known, and after two rounds of
 review.** Parts A and B use new traces and this plan is public before they are run, so they can confirm something.
 Parts C and D are checks of what was found before.
+
+**Changed after Stop 1 and before the deposit: comparisons (a) and (b).** In the first version they were the Fit-table
+against the CQI-table and a learner with all inputs against LQ-nosize. The first side of each knows two things more
+than the second: the full size of the packet and how much of it is still unsent. NS had shown that the second helps
+even when all packets have the same size (Fit-table 72.70 % against Nominal-table 71.94 %; LQ 71.12 % against LQ-hid
+70.26 %, with all four models), so (a) and (b) could both have been ahead although the size itself is worth nothing.
+The two kinds of knowledge are now separated, for rules and learners alike. When this was changed, no MX log, MX model
+for use, search result or evaluation trace existed.
 
 Code: `Optimized/v17x/mx/`. Data: `Optimized/v17x/Dataset/mx/`. Statistics: `paper/analysis/mx_stats.py`.
 No existing file is changed.
@@ -44,10 +55,26 @@ ratio counts packets, as before.
 **Logs.** Four logs of 500 traces, collected as the stored ones (`mx_log.m`: the Fixed rule with offset -2, half of
 the new transmissions with a random offset from -4 to +2, all quantities of `d1/run_d1_relog.m`).
 
-**Learners**, four of each (settings of the stored LQ: 15 leaves, 300 trees, K = 5, learning rate 0.05, at least 40
-samples per leaf, random state 0, base offset -2, same reward, scikit-learn 1.7.1 and NumPy 2.3.5; nothing tuned):
+The MX logs hold two fields more than the stored ones: the size of the packet of every decision (`size_pre`), and, on a
+user's last decision, the size of the packet held at the end of the trace, 0 if none (`size_end`). All old fields are
+as before.
 
-- **LQ-size:** all inputs, as LQ.
+**What a controller knows** about the packet, in three steps:
+
+| Knows | Rule | Learner |
+|---|---|---|
+| no size | CQI-table | LQ-nosize |
+| + full size of the packet | Size-table | LQ-fullsize |
+| + what is still unsent | Fit-table | LQ-all |
+
+**Learners**, four of each, one per MX log (settings of the stored LQ: 15 leaves, 300 trees, K = 5, learning rate
+0.05, at least 40 samples per leaf, random state 0, base offset -2, same reward, scikit-learn 1.7.1 and NumPy 2.3.5;
+nothing tuned):
+
+- **LQ-all:** all inputs, as LQ.
+- **LQ-fullsize:** column 13 holds the full size of the current packet / 12,000, and not its unsent rest (0 if the user
+  has no packet). Columns 14, 16 and 22 are 0, as in LQ-nosize. The same column 13 is used in the training inputs, the
+  successor inputs, the end states and the evaluator (`mx_obsfull.m`).
 - **LQ-nosize:** columns 13, 14, 16 and 22 set to 0, as in NS. It is not told the size or the rest of a packet.
 
 **Rules.** Offsets -4 to +2.
@@ -66,13 +93,13 @@ cells with fewer than 200 decisions (scheduled new transmissions after burn-in, 
 start value, an improvement must exceed 1e-6, ties keep the current value; of two starts the better is kept, on a
 tie start 1. The objective is the original on-time ratio (count at the ACK).
 
-Each search uses 500 calibration traces of MX. The CQI-table and the Fit-table decide the main tests, so each is
-calibrated four times, on four separate sets. Set k has the channels, common random numbers and sizes of log k,
-without its random offsets, so rule k and learner k rest on the same traffic. The other rules are calibrated once,
+Each search uses 500 calibration traces of MX. The CQI-table, the Size-table and the Fit-table decide main tests, so
+each is calibrated four times, on four separate sets. Set k has the channels, common random numbers and sizes of log
+k, without its random offsets, so rule k and learner k rest on the same traffic. The other rules are calibrated once,
 on set 1.
 
-**Evaluation.** 500 new traces of MX and 500 new traces of MX-U. Controllers: LQ-size (4), LQ-nosize (4), CQI-table
-(4), Fit-table (4), Fit-rule, Size-table, Calibrated table, Fixed.
+**Evaluation.** 500 new traces of MX and 500 new traces of MX-U. Controllers: LQ-all (4), LQ-fullsize (4), LQ-nosize
+(4), CQI-table (4), Size-table (4), Fit-table (4), Fit-rule, Calibrated table, Fixed (27).
 
 ## 3. Part B: the original scenario on new traces
 
@@ -130,15 +157,15 @@ the difference within +-0.5 percentage points.
 
 | Family | Bank | Comparisons | Tests |
 |---|---|---|---|
-| MX-1, primary | MX | (a) Fit-table against CQI-table; (b) LQ-size against LQ-nosize; (c) LQ-size against Fit-table (E); (d) LQ-nosize against CQI-table (E) | 16 |
-| MX-2 | MX | LQ-size against Fit-rule, Size-table, Calibrated table, Fixed (16); Size-table against CQI-table 1, Fit-table 1 against Size-table (2) | 18 |
+| MX-1, primary | MX | (a) Size-table against CQI-table; (b) LQ-fullsize against LQ-nosize; (c) LQ-all against Fit-table (E); (d) LQ-nosize against CQI-table (E) | 16 |
+| MX-2 | MX | (e) Fit-table against Size-table; (f) LQ-all against LQ-fullsize; (g) Fit-table against CQI-table; (h) LQ-all against LQ-nosize; LQ-all against Fit-rule, Size-table, Calibrated table and Fixed | 32 |
 | MX-U | MX-U | the four comparisons of MX-1 | 16 |
 | FR-1, primary | new, original | LQ against Fit-rule (E), Fit-table (E), CQI-table (E), Nominal-table (E), Context-joint-500, OLLA-wide | 24 |
 | FR-2 | same | CQI-table against Context-joint-500; Fit-table against CQI-table | 2 |
 | SC | same, C1 and C2 | LQ against Fit-rule, CQI-table, Context-joint-500, for each scheduler | 24 |
 | OL | same | Refit-500 and Refit-3000, each against LQ and against EXF (mean of ten seeds; hierarchical interval) | 16 |
 
-116 tests in all.
+130 tests in all. Version k is compared with version k wherever both sides have four versions.
 
 **What the results will mean.** For (a) and (b):
 
@@ -148,6 +175,16 @@ the difference within +-0.5 percentage points.
 | ahead | otherwise | "With packets of mixed sizes, knowing the packet size helped the rules; for the learners, the effect was [label]." |
 | otherwise | ahead | "With packets of mixed sizes, knowing the packet size helped the learners; for the rules, the effect was [label]." |
 | otherwise | otherwise | "With packets of mixed sizes, knowing the packet size had no consistent advantage." |
+
+For (e), on the rules, and (f), on the learners:
+
+| Label | Sentence |
+|---|---|
+| ahead | "Knowing how much of the packet was still unsent helped [the rules / the learners] further." |
+| behind | "Knowing how much of the packet was still unsent did not help [the rules / the learners]; it cost on-time packets." |
+| not settled | "Knowing how much of the packet was still unsent had no consistent effect on [the rules / the learners]." |
+
+(g) and (h) get their label only. They measure both kinds of knowledge together, the full size and the unsent rest.
 
 For (c), (d) and each comparison of FR-1: ahead "The learner delivered more packets on time than [rule]."; behind
 "[Rule] delivered more packets on time than the learner."; not settled "The learner had no consistent lead over
@@ -164,7 +201,7 @@ consistent lead over the actor-critic."
 **Descriptive only:** means of all controllers under both counts (the count on arrival without any new search or
 training); on-time ratio by packet size for every controller of part A, on the common packet set; goodput,
 first-transmission error and weakest user (count on arrival); an interval that resamples traces and the four versions
-together for (a) to (d); the learning curve of the refit learner on the ten validation traces; all frozen settings
+together for (a) to (h); the learning curve of the refit learner on the ten validation traces; all frozen settings
 with calibration scores and how each search ended.
 
 ## 7. Seeds
@@ -196,17 +233,18 @@ acknowledged).
 
 ## 9. Tests before the deposit (`mx_tests.m`, `mx_tests_py.py`)
 
-1. Same simulator: with all sizes 12,000 the new evaluator and logger equal the old ones bit by bit on calibration
-   traces 1 to 20 (Fixed, Context-joint-500, Fit-rule, Fit-table, Nominal-table, LQ-M1fit1; log: traces 1 to 20 of
+1. Same simulator: with all sizes 12,000 the new evaluator and logger equal the old ones bit by bit (the logger in
+   every old field; `size_pre` and `size_end` are the only extra ones) on calibration traces 1 to 20 (Fixed, Context-joint-500, Fit-rule, Fit-table, Nominal-table, LQ-M1fit1; log: traces 1 to 20 of
    `d1_log_r1b`).
 2. Conservation with mixed sizes; the packet log agrees with `Q.okU`.
 3. Sizes, channels and random numbers of a trace are the same for all controllers; sizes have the right shares,
    independent of user and time.
 4. No LQ-nosize tree splits on columns 13, 14, 16 or 22; size and rest of a packet do not change the choice of the
    CQI-table, the Calibrated table or LQ-nosize; the rest does not change the choice of the Size-table. Before the
-   deposit the LQ-nosize part was run on trial models (fitted to 20 trial traces), because the logs did not exist.
-   It is repeated on the four real LQ-nosize models before the freeze. **If it fails there, the work stops and this
-   is reported.**
+   deposit the parts on the learners were run on trial models (fitted to 20 trial traces), because the logs did not
+   exist. No LQ-fullsize tree splits on columns 14, 16 or 22; the unsent rest does not change its choice, the full
+   size can. Both are repeated on the four real LQ-nosize and the four real LQ-fullsize models before the freeze
+   (`mx_run.py freeze` does so first). **If it fails there, the work stops and this is reported.**
 5. CQI-table filled from the Nominal-table, and the Size-table with the same cells, equal the Nominal-table in the
    original scenario; a table with -2 everywhere equals Fixed.
 6. With C1 and C2 off the evaluator is unchanged; with C1 on, another offset never changes who is served in that
@@ -214,28 +252,37 @@ acknowledged).
 7. Refit round 1 with the seeds of log 1 reproduces the first 100 traces of `d1_log_r1b`; the fit on that whole log
    reproduces LQ-M1fit1 bit by bit; logs joined as rounds are keep their successor states.
 8. Seed ranges disjoint.
-9. A smoke run of every pass on calibration traces; self-test of the statistics reaching every label.
+9. A smoke run of every pass on calibration traces; self-test of the statistics reaching every label and every
+   sentence.
+10. Column 13 of LQ-fullsize: in every row of the trial log, and in every successor state, of the training inputs it is
+    the size in the size table for that user and packet; so it is in the evaluator; with 12,000-bit packets it is 1 at
+    every decision.
+11. The freeze, run once on made-up search results in a temporary folder.
 
 ## 10. Not part of this check
 
 No new tuning of the actor-critic, no published competitor such as SALAD, no other block sizes, no longer traces and
 no training for the count on arrival. The paper states these as limits.
 
-## 11. Hours, timed on the desktop before Stop 1
+## 11. Hours, timed on the desktop before the deposit
 
-Timed: ten candidates of every search (8.9 to 14.9 s a candidate), one log trace (0.12 s with the logging rule,
-3.5 s under model control), one trace of every pass (30.8 s MX, 30.3 s MX-U, 85 s new original bank) and the
-largest fit (340,626 rows, 108 s).
+Timed: ten candidates of every search (8.9 to 14.9 s a candidate), one log trace (0.12 s with the logging rule, 3.5 s
+under model control), one trace of every pass and the largest fit (340,626 rows, 108 s). The passes were timed again
+with the controllers of section 2 (58.9 s MX with 27 controllers, 61.1 s MX-U, 116.4 s new original bank) while another
+program was using the processor: the new original bank, whose controllers had not changed, had taken 85 s on the idle
+machine. The expected hours of the passes are the new times divided by 116.4 / 85; their time limits are set from the
+uncorrected times.
 
 | Jobs | Expected hours | Worst case |
 |---|---|---|
-| 4 logs and 8 models | 0.2 | 0.2 |
+| 4 logs and 12 models | 0.2 | 0.2 |
 | CQI-table, 4 sets and the original one | 30 | 71 |
 | Fit-table, 4 sets | 16 | 32 |
-| Size-table, Calibrated table, Fit-rule, Fixed, OLLA-wide | 12 | 23 |
+| Size-table, 4 sets | 16 | 32 |
+| Calibrated table, Fit-rule, Fixed, OLLA-wide | 8 | 15 |
 | Refit, 4 runs and their curves | 16 | 16 |
-| 3 passes and repeat checks | 21 | 21 |
-| Total | about 95 | about 165 |
+| 3 passes and repeat checks | 24 | 24 |
+| Total | about 110 | about 190 |
 
 The expected hours of the searches assume about 3 sweeps a start. The worst case is every cell searched, 6 sweeps
 and 2 starts. The time limit of a search is 1.5 times its worst case, so that it can reach its own limit of sweeps.

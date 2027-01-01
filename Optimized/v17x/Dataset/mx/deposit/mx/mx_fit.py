@@ -2,7 +2,7 @@
 d/train_d.py for L2, settings of the stored LQ: 15 leaves, 300 trees, K = 5) is called unchanged; only the
 log it reads is set here. Run with the pinned Python (review28/venv_pinned).
 
-usage: mx_fit.py mx                   the eight learners of part A from Dataset/mx/logs/d1_log_mx_<k>.mat
+usage: mx_fit.py mx                   the twelve learners of part A from Dataset/mx/logs/d1_log_mx_<k>.mat
        mx_fit.py refit RUN ROUND      the model of a refit run after ROUND rounds, from all its logs
 """
 import hashlib, json, os, sys
@@ -22,7 +22,9 @@ LOGS = os.path.join(OUT, 'logs')
 MODELS = os.path.join(OUT, 'models')
 D1 = T.LOGS
 LOAD_STORED = T.load_draw
-ARMS = (('LQsize', ()), ('LQnosize', F.HIDDEN))
+FULL_HIDDEN = (14, 16, 22)          # LQ-fullsize: column 13 holds the full packet size instead
+PKT_BITS = 12000.0
+ARMS = (('LQall', (), False), ('LQnosize', F.HIDDEN, False), ('LQfullsize', FULL_HIDDEN, True))
 
 
 def load_file(path):
@@ -61,6 +63,26 @@ def fit_data(D, cols):
         T.load_draw = keep
 
 
+def full_size(D, path):
+    """D with column 13 = packet size / 12,000 in the inputs, the successor inputs and the end states"""
+    m = sio.loadmat(path)
+    size = np.asarray(m['size_pre'], dtype=np.float64).reshape(-1)
+    end = np.asarray(m['size_end'], dtype=np.float64).reshape(-1)
+    live = D['term'] == 0
+    assert len(size) == len(live) and np.all(size > 0) and not np.isnan(end[~live]).any(), 'sizes missing'
+    col = lambda v: (v / PKT_BITS).astype(np.float32).astype(np.float64)     # single, as the logged features
+    E = dict(D)
+    E['X'], E['Xn'], E['Xe'] = D['X'].copy(), D['Xn'].copy(), D['Xe'].copy()
+    E['X'][:, 12] = col(size)
+    E['Xn'][live, 12] = col(size)[D['nxt'][live] - 1]
+    E['Xe'][~live, 12] = col(end[~live])
+    return E
+
+
+def arm_data(D, path, full):
+    return full_size(D, path) if full else D
+
+
 def save(X, models, folder, tag, extra, steps=True):
     model = models[-1]
     os.makedirs(folder, exist_ok=True)
@@ -82,17 +104,19 @@ def save(X, models, folder, tag, extra, steps=True):
 
 def fit_mx():
     for k in (1, 2, 3, 4):
-        D = load_file(os.path.join(LOGS, f'd1_log_mx_{k}.mat'))
-        for arm, cols in ARMS:
-            X, models = fit_data(D, cols)
+        path = os.path.join(LOGS, f'd1_log_mx_{k}.mat')
+        D = load_file(path)
+        for arm, cols, full in ARMS:
+            X, models = fit_data(arm_data(D, path, full), cols)
             save(X, models, MODELS, f'{arm}_draw{k}', dict(log=f'mx_{k}', hidden=list(cols)))
 
 
 def fit_trial():
     """models from 20 trial traces, for the tests and timing before the logs exist"""
-    D = load_file(os.path.join(OUT, 'smoke', 'd1_log_trial.mat'))
-    for arm, cols in ARMS:
-        X, models = fit_data(D, cols)
+    path = os.path.join(OUT, 'smoke', 'd1_log_trial.mat')
+    D = load_file(path)
+    for arm, cols, full in ARMS:
+        X, models = fit_data(arm_data(D, path, full), cols)
         for k in (1, 2, 3, 4):
             save(X, models, os.path.join(OUT, 'smoke', 'models'), f'{arm}_draw{k}', dict(log='trial', hidden=list(cols)))
 

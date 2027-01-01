@@ -84,6 +84,7 @@ function [tp, bler, cqi_err, act, info] = evalPolicy_mx(ptype, policy, SINR_true
     Q = trafficInit_v17(env, N, W + min(env.burn_in, T - W - 1));
     Q = mx_qinit(Q, env, N);                                                              % MX
     mxProbe = [0 0 0]; if isfield(env, 'mx_probe'), mxS = RandStream('twister', 'Seed', env.mx_probe); end   % MX
+    mxC13 = nan(1, N); mx13 = zeros(0, 3);                                                % MX
 
     tp = zeros(T, N);
     bler = nan(T, N);
@@ -548,6 +549,9 @@ function [tp, bler, cqi_err, act, info] = evalPolicy_mx(ptype, policy, SINR_true
                     obs19 = zeros(1, 19);
                     obs19(1:min(19, numel(obs_ii))) = obs_ii(1:min(19, numel(obs_ii)));
                     rem_bits_ii = max(0, Q.tx_rem(ii));
+                    if isfield(env, 'mx_fullsize') && env.mx_fullsize                        % MX
+                        obs19 = mx_obsfull(obs19, Q, ii, env); mxC13(ii) = obs19(13);        % MX
+                    end                                                                      % MX
                     chosen_mcs = dq_best_mcs(policy, obs19, ref(ii), minC, maxC, lower(ptype), rem_bits_ii, env.total_RB, env.fixed_offset);
                     cqiAll(ii) = chosen_mcs + 1;
                 end
@@ -717,6 +721,11 @@ function [tp, bler, cqi_err, act, info] = evalPolicy_mx(ptype, policy, SINR_true
 
             if isempty(U), uRow = []; else, uRow = U(t, :); end
             nsN = ns_count(nsN, sent, Q, rb, retxReady, env, t, b0);                      % NS
+            if isfield(env, 'mx_fullsize') && env.mx_fullsize                                % MX
+                for u = find(rb(:)' > 0 & ~retxReady(:)')                                   % MX
+                    mx13(end+1, :) = [u, Q.arr(u), mxC13(u)];                                % MX
+                end                                                                          % MX
+            end                                                                              % MX
             [H, Q, bl1, isRetxTx] = harqTransmit_v17(sent, SINR_true(t, :), rb, H, Q, env, t, uRow);
             rcLog = mx_pktlog('tx', rcLog, H, Q, rb, isRetxTx, env, t);                          % RC
 
@@ -952,6 +961,7 @@ function [tp, bler, cqi_err, act, info] = evalPolicy_mx(ptype, policy, SINR_true
     info.pkt = rcLog.P(1:rcLog.n, :); info.countFrom = Q.countFrom; info.T = T;                % RC
     info.ns = nsN;                                                                        % NS
     info.mx_probe = mxProbe;                                                              % MX
+    info.mx_c13 = mx13;                                                                   % MX
     info.d2_fallback = d2_fallback; info.d2_ttis = d2_ttis;
     if strcmpi(ptype, 'mlpq_res'), info.mlpq_log = mlpq_log; end
     if any(strcmpi(ptype, {'log_explore', 'log_explore_r6b'}))

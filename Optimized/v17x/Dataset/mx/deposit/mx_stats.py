@@ -1,4 +1,4 @@
-"""mx_stats.py -- MX (paper/proposals/MX_mixed_sizes_plan.md): the 116 tests, labels, sentences, the title rule,
+"""mx_stats.py -- MX (paper/proposals/MX_mixed_sizes_plan.md): the 130 tests, labels, sentences, the title rule,
 the descriptive tables and the cases. Nothing here is tuned.
 
 The test of one comparison is that of a17_stats (paired Wilcoxon r1, Holm within a family, 95 % bootstrap
@@ -22,7 +22,7 @@ DRAWS = [1, 2, 3, 4]
 SEEDS = list(range(1, 11))
 BANKS = ('MX', 'MXU', 'B')
 MARGIN_PP = 0.5
-N_TESTS = {'MX-1': 16, 'MX-2': 18, 'MX-U': 16, 'FR-1': 24, 'FR-2': 2, 'SC': 24, 'OL': 16}
+N_TESTS = {'MX-1': 16, 'MX-2': 32, 'MX-U': 16, 'FR-1': 24, 'FR-2': 2, 'SC': 24, 'OL': 16}
 
 
 def v(stem):
@@ -47,14 +47,16 @@ def cells():
         c[fam].append(dict(key=key, bank=bank, a=a, b=b, draws=draws, eq=eq, name=name, seeds=seeds))
 
     for fam, bank in (('MX-1', 'MX'), ('MX-U', 'MXU')):
-        add(fam, 'a', bank, v('Fit-table'), v('CQI-table'), name='the CQI-table')
-        add(fam, 'b', bank, v('LQ-size'), v('LQ-nosize'), name='the learner without the packet size')
-        add(fam, 'c', bank, v('LQ-size'), v('Fit-table'), eq=True, name='the Fit-table')
+        add(fam, 'a', bank, v('Size-table'), v('CQI-table'), name='the CQI-table')
+        add(fam, 'b', bank, v('LQ-fullsize'), v('LQ-nosize'), name='the learner without the packet size')
+        add(fam, 'c', bank, v('LQ-all'), v('Fit-table'), eq=True, name='the Fit-table')
         add(fam, 'd', bank, v('LQ-nosize'), v('CQI-table'), eq=True, name='the CQI-table')
+    add('MX-2', 'e', 'MX', v('Fit-table'), v('Size-table'), name='the rules')
+    add('MX-2', 'f', 'MX', v('LQ-all'), v('LQ-fullsize'), name='the learners')
+    add('MX-2', 'g', 'MX', v('Fit-table'), v('CQI-table'))
+    add('MX-2', 'h', 'MX', v('LQ-all'), v('LQ-nosize'))
     for r in ('Fit-rule', 'Size-table', 'Calibrated-table', 'Fixed'):
-        add('MX-2', r, 'MX', v('LQ-size'), one(r))
-    add('MX-2', 'Size-table vs CQI-table', 'MX', one('Size-table'), one('CQI-table-M1fit1'), draws=[1])
-    add('MX-2', 'Fit-table vs Size-table', 'MX', one('Fit-table-M1fit1'), one('Size-table'), draws=[1])
+        add('MX-2', r, 'MX', v('LQ-all'), v(r) if r == 'Size-table' else one(r))
     for comp, eq, name in (('Fit-rule-ACK', True, 'the Fit-rule'), ('Fit-table-ACK', True, 'the Fit-table'),
                            ('CQI-table', True, 'the CQI-table'), ('Nominal-table-ACK', True, 'the Nominal-table'),
                            ('Context-joint-500', False, 'the combined table'),
@@ -173,6 +175,13 @@ def ab_sentence(a, b):
     return 'With packets of mixed sizes, knowing the packet size had no consistent advantage.'
 
 
+def unsent_sentence(lab, who):
+    return {'ahead': f'Knowing how much of the packet was still unsent helped {who} further.',
+            'behind': f'Knowing how much of the packet was still unsent did not help {who}; it cost on-time packets.',
+            'not settled': f'Knowing how much of the packet was still unsent had no consistent effect on {who}.'}[lab]
+
+
+BOTH = 'measures the full size and the unsent rest together'
 EQUIV = 'The two were equivalent within half a percentage point.'
 OL_YES = ('A learner of the same kind as the offline learner, trained on its own operation, beat the actor-critic; '
           'the gap is not a matter of learning from logs.')
@@ -182,7 +191,7 @@ OL_NO = 'The refit learner had no consistent lead over the actor-critic.'
 def analyse(P):
     """P: means of the original on-time ratio. Returns (rows, labels, lines)."""
     spec = cells()
-    assert sum(N_TESTS.values()) == 116
+    assert sum(N_TESTS.values()) == 130
     rows, labels, lines = [], {}, []
     for fam, cs in spec.items():
         R = family(P, fam, cs)
@@ -197,6 +206,10 @@ def analyse(P):
                          f"({w} wins, {l} losses, {n} undecided)" + ('; equivalent within 0.5 points' if eq else ''))
             if (fam in ('MX-1', 'MX-U') and c['key'] in 'cd') or fam == 'FR-1':
                 lines.append(f'    "{rule_sentence(lab, c["name"])}"' + (f' "{EQUIV}"' if eq else ''))
+            if fam == 'MX-2' and c['key'] in ('e', 'f'):
+                lines.append(f'    "{unsent_sentence(lab, c["name"])}"')
+            if fam == 'MX-2' and c['key'] in ('g', 'h'):
+                lines.append(f'    ({BOTH})')
             if fam == 'OL' and c['key'] == 'Refit-3000 vs EXF':
                 lines.append(f'    "{OL_YES if lab == "ahead" else OL_NO}"')
         if fam in ('MX-1', 'MX-U'):
@@ -206,7 +219,7 @@ def analyse(P):
     title = labels[('MX-1', 'a')] == 'ahead' and labels[('MX-1', 'b')] == 'ahead'
     labels['title'] = title
     lines.append(f"Title: the words \"the role of the packet size\" {'stay' if title else 'do not stay'} in the title.")
-    assert len(rows) == 116
+    assert len(rows) == 130
     return rows, labels, lines
 
 
@@ -237,9 +250,9 @@ def descriptive(ds, Pall):
             x = np.mean([P[k].mean() for k in P if k[:2] == (bank, n)])
             y = np.mean([Q[k].mean() for k in Q if k[:2] == (bank, n)])
             lines.append(f'{bank} | {n} | {100 * x:.2f} | {100 * y:.2f}')
-    lines += ['', 'Interval of (a) to (d) resampling traces and versions together (margin, %):']
-    for fam in ('MX-1', 'MX-U'):
-        for c in cells()[fam]:
+    lines += ['', 'Interval of (a) to (h) resampling traces and versions together (margin, %):']
+    for fam, keys in (('MX-1', 'abcd'), ('MX-2', 'efgh'), ('MX-U', 'abcd')):
+        for c in [c for c in cells()[fam] if len(c['key']) == 1 and c['key'] in keys]:
             lo, hi = versions_boot(P, c['bank'], c['a'], c['b'])
             lines.append(f"{fam} | {c['key']} | {lo:+.2f} to {hi:+.2f}")
     lines += ['', 'Goodput (Mbit/s), first-transmission error, weakest user (% on arrival):']
@@ -312,18 +325,20 @@ def synthetic(shift, T=120, seed=1):
 
 def selftest():
     A.B = 300
-    seen_labels, seen_ab = set(), set()
+    seen_labels, seen_ab, seen_unsent = set(), set(), set()
     eq_seen = False
     cases = {
         'all equal': {},
-        'both ahead': {('MX', 'Fit-table'): 0.02, ('MX', 'LQ-size'): 0.02, ('B', 'Refit-3000'): 0.02, ('MXU', 'LQ-size'): -0.02},
-        'rules only': {('MX', 'Fit-table'): 0.02, ('MX', 'LQ-size'): -0.02, ('B', 'LQ'): 0.02},
-        'learners only': {('MX', 'LQ-size'): 0.02, ('B', 'LQ'): -0.02},
+        'both ahead': {('MX', 'Size-table'): 0.02, ('MX', 'LQ-fullsize'): 0.02, ('MX', 'Fit-table'): 0.04,
+                       ('MX', 'LQ-all'): 0.04, ('B', 'Refit-3000'): 0.02, ('MXU', 'LQ-all'): -0.02},
+        'rules only': {('MX', 'Size-table'): 0.02, ('MX', 'LQ-fullsize'): -0.02, ('MX', 'LQ-all'): -0.04, ('B', 'LQ'): 0.02},
+        'learners only': {('MX', 'LQ-fullsize'): 0.02, ('MX', 'LQ-all'): 0.02, ('B', 'LQ'): -0.02},
     }
     for name, shift in cases.items():
         P = synthetic(shift)
         rows, labels, lines = analyse(P)
-        assert len(rows) == 116 and all(sum(r['family'] == f for r in rows) == n for f, n in N_TESTS.items())
+        assert len(rows) == 130 and all(sum(r['family'] == f for r in rows) == n for f, n in N_TESTS.items())
+        seen_unsent |= {ln.strip() for ln in lines if 'still unsent' in ln}
         seen_labels |= {v_ for k, v_ in labels.items() if k != 'title' and k[1] != 'ab'}
         seen_ab.add(labels[('MX-1', 'ab')])
         eq_seen |= any('equivalent within' in ln for ln in lines)
@@ -347,11 +362,12 @@ def selftest():
     assert seen_labels == {'ahead', 'behind', 'not settled'}, seen_labels
     assert len(seen_ab) == 4, seen_ab
     assert eq_seen
+    assert len(seen_unsent) == 6, seen_unsent
     for lab in ('ahead', 'behind', 'not settled'):
         assert rule_sentence(lab, 'the Fit-table')
-    assert len(cases_rows()) == 7 and sum(r['tests'] for r in cases_rows()) == 116
-    print('mx_stats self-test PASS: 116 tests in 7 families; every label, all four (a)/(b) sentences, both title '
-          'outcomes, both refit sentences and the equivalence sentence reached')
+    assert len(cases_rows()) == 7 and sum(r['tests'] for r in cases_rows()) == 130
+    print('mx_stats self-test PASS: 130 tests in 7 families; every label, all four (a)/(b) sentences, all six '
+          'unsent-rest sentences, both title outcomes, both refit sentences and the equivalence sentence reached')
 
 
 def main():

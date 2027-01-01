@@ -10,6 +10,8 @@ function mx_tests(part)
 %   refit    : 7  refit logger
 %   seeds    : 8  seed ranges
 %   smoke    : 9  a smoke run of every pass on calibration traces
+%   fullsize : 10 column 13 of LQ-fullsize in the logs and in the evaluator (trial log and trial models)
+%   freeze   : 11 the freeze on made-up search results in a temporary folder
     cfg = mx_paths(); rc_mem('start'); a17_require_freeze(cfg);
     switch part
         case 'trial',    trial(cfg);
@@ -24,6 +26,8 @@ function mx_tests(part)
                          for k = 1:size(T, 1), fprintf('  %-48s %10d .. %10d\n', T{k, :}); end
                          report('8: all new seed ranges are disjoint from every earlier one and from each other', true);
         case 'smoke',    smoke(cfg);
+        case 'fullsize', fullsize(cfg);
+        case 'freeze',   freeze(cfg);
         otherwise, error('MX:part', 'unknown part %s', part);
     end
     rc_mem('end');
@@ -98,7 +102,9 @@ function ok = same_log(cfg, D, n)
     S = load(fullfile(cfg.v17x, 'd1', 'logs', 'd1_log_r1b.mat'));
     m = sum(S.trace_id <= n);
     f = setdiff(fieldnames(S), {'source'});
-    ok = isequal(sort(f), sort(fieldnames(D)));
+    ok = isequal(sort([f; {'size_pre'; 'size_end'}]), sort(fieldnames(D)));
+    ok = ok && all(D.size_pre == 12000) && all(isnan(D.size_end(D.terminal == 0))) && ...
+         all(ismember(D.size_end(D.terminal == 1), [0 12000]));
     for i = 1:numel(f)
         x = S.(f{i}); ok = ok && isequaln(D.(f{i}), x(1:m, :)) && strcmp(class(D.(f{i})), class(x));
     end
@@ -219,6 +225,148 @@ function blind(cfg)
     end
     [~, last] = fileparts(fileparts(folder));
     report(sprintf('4: LQ-nosize predictions do not depend on columns 13, 14, 16, 22 (models in %s)', last), ok);
+    blind_full(cfg, env);
+end
+
+function blind_full(cfg, env)
+% LQ-fullsize: no split on 14, 16, 22; the unsent rest does not change its choice, the full size can
+    folder = fullfile(cfg.mxout, 'models');
+    if ~exist(fullfile(folder, 'LQfullsize_draw4_trees.mat'), 'file'), folder = fullfile(cfg.mxout, 'smoke', 'models'); end
+    M = mx_models(cfg, folder);
+    L = load(fullfile(cfg.mxout, 'smoke', 'd1_log_trial.mat'), 'X_feat');
+    rs = RandStream('twister', 'Seed', 6); N = env.N;
+    split_ok = true; rest_ok = true; size_changes = false;
+    for k = 1:4
+        for t = M.full{k}.trees(:)'
+            u = t{1}.feat(~logical(t{1}.is_leaf)); split_ok = split_ok && ~any(ismember(u, [14 16 22]));
+        end
+        for i = 1:200
+            x = double(L.X_feat(randi(rs, size(L.X_feat, 1)), :));
+            Q = struct('has', true(1, N), 'size', cfg.sizes.MX(randi(rs, 5)) * ones(1, N), ...
+                       'rem', randi(rs, [1 4000], 1, N), 'tx_rem', randi(rs, [0 4000], 1, N));
+            Q2 = Q; Q2.rem = randi(rs, [1 20000], 1, N); Q2.tx_rem = randi(rs, [0 20000], 1, N);
+            Q3 = Q; Q3.size = cfg.sizes.MX(randi(rs, 5)) * ones(1, N);
+            a = choice(M.full{k}, mx_obsfull(x, Q, 1, env), env, Q.tx_rem(1));
+            rest_ok = rest_ok && isequal(mx_obsfull(x, Q, 1, env), mx_obsfull(x, Q2, 1, env)) && ...
+                      a == choice(M.full{k}, mx_obsfull(x, Q2, 1, env), env, Q2.tx_rem(1));
+            size_changes = size_changes || a ~= choice(M.full{k}, mx_obsfull(x, Q3, 1, env), env, Q3.tx_rem(1));
+        end
+    end
+    [~, last] = fileparts(fileparts(folder));
+    report(sprintf('4: no LQ-fullsize tree splits on columns 14, 16, 22 (models in %s)', last), split_ok);
+    report('4: the unsent rest does not change the choice of LQ-fullsize; the full size can', rest_ok && size_changes);
+end
+
+function pick = choice(m, x, env, rest)
+% the MCS of highest value, as dq_best_mcs of the evaluator (payload = min(block size, unsent rest))
+    ref = round(x(1) * 15); cand = -4:2;
+    cm = max(0, min(14, max(env.min_CQI, min(env.max_CQI, ref + cand)) - 1));
+    best = -inf; pick = NaN;
+    for mc = unique(cm)
+        dl = cand(cm == mc) + 2; [~, ix] = min(abs(dl) + 1e-6 * (dl > 0));
+        v = predict(m, [x, dl(ix), mc, min(tbsFromMCSandRB_v17(mc, env.total_RB), rest)]);
+        if v > best + 1e-12, best = v; pick = mc; end
+    end
+end
+
+function fullsize(cfg)
+% column 13: the log's sizes and the evaluator's inputs against the size tables
+    [env, o] = mx_log_env(cfg);
+    s = cfg.seed.trial; P = env.pkt_period;
+    D = load(fullfile(cfg.mxout, 'smoke', 'd1_log_trial.mat'));
+    n = numel(D.t); pre = zeros(n, 1); succ = zeros(n, 1); held = true;
+    for j = unique(double(D.trace_id))'
+        Z = mx_sizes(s.size + j, cfg.sizes.MX, env.N);
+        for r = find(D.trace_id == j)'
+            u = double(D.u(r)); a = double(D.pkt_id(r));
+            pre(r) = Z(u, floor((a - 1) / P) + 1);
+        end
+    end
+    for r = 1:n
+        if D.terminal(r) == 0, succ(r) = pre(D.next_row(r)); continue; end
+        % the user's last arrival of the trace; a packet is held then exactly when column 13 of X_end is above 0
+        if D.X_end(r, 13) > 0
+            ph = mod(double(D.pkt_id(r)) - 1, P); last = ph + 1 + P * floor((o.simTime - 1 - ph) / P);
+            Z = mx_sizes(s.size + double(D.trace_id(r)), cfg.sizes.MX, env.N);
+            succ(r) = Z(double(D.u(r)), floor((last - 1) / P) + 1);
+            held = held && o.simTime - last <= 9;
+        end
+    end
+    term = D.terminal == 1;
+    report(sprintf('10: trial log: the logged size of every decision (%d rows) and of every end state (%d) is that of the table', n, sum(term)), ...
+           held && isequal(double(D.size_pre), pre) && isequal(double(D.size_end(term)), succ(term)) && numel(unique(pre)) == 5);
+    save(fullfile(cfg.mxout, 'smoke', 'trial_expected.mat'), 'pre', 'succ', '-v7');
+    % the evaluator, mixed sizes and then all packets 12000 bits
+    M = mx_models(cfg, fullfile(cfg.mxout, 'smoke', 'models'));
+    A = a17_point('main'); [TR, ~] = mx_calib(cfg, 1, 20, true);
+    e = A.env; e.mx_fullsize = true;
+    for mixed = [true false]
+        ok = true; m = 0;
+        for j = 1:20
+            Z = TR(j).sizes; if ~mixed, Z = 12000 * ones(size(Z)); end
+            rng(61500 + j, 'twister');
+            [~, ~, ~, ~, inf] = evalPolicy_mx('dq_full', M.full{1 + mod(j, 4)}, TR(j).SINR, TR(j).obsS, with(e, 'mx_sizes', Z), TR(j).meta, TR(j).U);
+            c = inf.mx_c13; m = m + size(c, 1);
+            want = Z(sub2ind(size(Z), c(:, 1), floor((c(:, 2) - 1) / P) + 1));
+            ok = ok && isequal(c(:, 3), double(single(want / e.pkt_bits)));
+            if ~mixed, ok = ok && all(c(:, 3) == 1); end
+        end
+        if mixed, what = 'equals the table entry'; else, what = 'is 1 with 12000-bit packets'; end
+        report(sprintf('10: evaluator: column 13 of LQ-fullsize %s at every decision (%d)', what, m), ok && m > 1000);
+    end
+    d = mx_log_run(env, o, 20, struct('tr', 600000, 'crn', 610000, 'exp', 3050000, 'size', 1, 'choices', 12000), []);
+    report('10: logger: with 12000-bit packets column 13 of LQ-fullsize is 1 at every decision', all(d.size_pre == 12000));
+end
+
+function freeze(cfg)
+% the freeze has no search result before step 2: made-up ones, in a temporary folder
+    root = tempname; mkdir(root); mkdir(fullfile(root, 'logs')); mkdir(fullfile(root, 'models'));
+    jobs = mx_jobs(); rs = RandStream('twister', 'Seed', 12); X = cell(size(jobs));
+    for i = 1:numel(jobs)
+        X{i} = made_up(jobs{i}, rs);
+        rc_save(fullfile(root, ['search_' jobs{i} '.mat']), struct('best', X{i}, 'score', rand(rs), ...
+                'ended', 'by itself', 'info', struct('candidates', 1), 'seconds', 1));
+    end
+    src = fullfile(cfg.mxout, 'smoke', 'models');
+    copyfile(fullfile(src, 'LQ*'), fullfile(root, 'models'));
+    for k = 1:4
+        d = fullfile(root, 'refit', sprintf('run%d', k)); mkdir(d);
+        copyfile(fullfile(src, 'LQall_draw1_trees.mat'), fullfile(d, 'round05_trees.mat'));
+        copyfile(fullfile(src, 'LQall_draw1_trees.mat'), fullfile(d, 'round30_trees.mat'));
+    end
+    copyfile(fullfile(cfg.mxout, 'smoke', 'd1_log_trial.mat'), fullfile(root, 'logs', 'd1_log_mx_1.mat'));
+    mx_freeze(root);
+    Z = load(fullfile(root, 'mx_rules.mat'));
+    J = jsondecode(fileread(fullfile(root, 'mx_rules.json')));
+    ok = numel(Z.rules) == numel(jobs) && numel(J) == numel(jobs);
+    for i = 1:numel(jobs)
+        ok = ok && isequal(Z.rules(i).x, X{i}) && strcmp(J(i).job, jobs{i}) && isequal(double(J(i).x(:)), X{i}(:));
+    end
+    report(sprintf('11: freeze dry run: %d made-up settings written to mx_rules.mat and mx_rules.json', numel(jobs)), ok);
+    L = strsplit(strtrim(fileread(fullfile(root, 'mx_frozen.sha256'))), newline);
+    ok = true;
+    for k = 1:numel(L)
+        t = regexp(strtrim(L{k}), '^([0-9a-f]{64}) \*(.+)$', 'tokens', 'once');
+        ok = ok && strcmp(d_sha256(fullfile(root, t{2})), t{1});
+    end
+    n = 2 + numel(dir(fullfile(root, 'models', '*.*'))) - 2 + 8 + 1;
+    report(sprintf('11: freeze dry run: hash list of %d files, every hash matches', numel(L)), ok && numel(L) == n);
+    again = false; try, mx_freeze(root); catch err, again = strcmp(err.identifier, 'MX:freeze'); end
+    report('11: freeze dry run: a second freeze is refused', again);
+    [C, ~] = mx_schemes('MX', Z, mx_models(cfg, src), []);
+    report('11: freeze dry run: the controllers of bank MX are built from the frozen file', numel(C) == 27);
+    rmdir(root, 's');
+end
+
+function x = made_up(job, rs)
+    switch regexp(job, '^[a-z0-9]+', 'match', 'once')
+        case 'cqitab', x = randi(rs, [-4 2], 15, 4);
+        case {'fittab', 'sizetab'}, x = randi(rs, [-4 2], 8, 4);
+        case 'calib36', x = randi(rs, [-4 2], 3, 2, 3, 2);
+        case 'fitrule', x = -2 * ones(2, 3);
+        case 'fixed', x = -2;
+        case 'olla', x = [0.01 1];
+    end
 end
 
 function special(cfg)
@@ -309,14 +457,7 @@ function smoke(cfg)
     jobs = mx_jobs();
     Z.rules = struct('job', jobs, 'x', []);
     for i = 1:numel(jobs)
-        switch regexp(jobs{i}, '^[a-z0-9]+', 'match', 'once')
-            case 'cqitab', x = randi(rs, [-4 2], 15, 4);
-            case {'fittab', 'sizetab'}, x = randi(rs, [-4 2], 8, 4);
-            case 'calib36', x = randi(rs, [-4 2], 3, 2, 3, 2);
-            case 'fitrule', x = -2 * ones(2, 3);
-            case 'fixed', x = -2;
-            case 'olla', x = [0.01 1];
-        end
+        x = made_up(jobs{i}, rs);
         Z.rules(i).x = x;
     end
     M = mx_models(cfg, fullfile(cfg.mxout, 'smoke', 'models'));

@@ -1,5 +1,8 @@
 """mx_tests_py.py -- the Python parts of the tests of MX. Prints PASS or FAIL.
   nosize DIR : no model of any K step of the four LQ-nosize learners splits on 13, 14, 16 or 22
+  fullsize DIR : the same for the four LQ-fullsize learners and columns 14, 16, 22
+  column13   : the training matrix of LQ-fullsize built from the trial log: column 13 of the inputs and of
+               the successor inputs is the size in the size table / 12,000, every other column unchanged
   refit      : fitting on the whole of log r1b, read in two parts and joined as the refit rounds are,
                reproduces LQ-M1fit1 bit by bit
   big        : time of one fit on as many rows as the last refit round (about 340,000)
@@ -31,6 +34,31 @@ def nosize(folder):
             used |= set(F.split_columns(m))
         ok &= len(steps) == 5 and not (used & set(F.HIDDEN))
     return report(f'4: no tree of any step of the four LQ-nosize models splits on 13, 14, 16, 22 ({os.path.basename(folder)})', ok)
+
+
+def fullsize(folder):
+    ok = True
+    for k in (1, 2, 3, 4):
+        steps = joblib.load(os.path.join(folder, f'LQfullsize_draw{k}_steps.joblib'))
+        used = set()
+        for m in steps:
+            used |= set(F.split_columns(m))
+        ok &= len(steps) == 5 and not (used & set(X.FULL_HIDDEN))
+    return report(f'4: no tree of any step of the four LQ-fullsize models splits on 14, 16, 22 ({os.path.basename(folder)})', ok)
+
+
+def column13():
+    path = os.path.join(X.OUT, 'smoke', 'd1_log_trial.mat')
+    e = sio.loadmat(os.path.join(X.OUT, 'smoke', 'trial_expected.mat'))
+    want = lambda v: (v.reshape(-1) / 12000.0).astype(np.float32).astype(np.float64)
+    D = X.load_file(path)
+    E = X.arm_data(D, path, True)
+    live = D['term'] == 0
+    succ = lambda Q: np.where(live[:, None], Q['Xn'], Q['Xe'])
+    rest = [c for c in range(19) if c != 12]
+    ok = np.array_equal(E['X'][:, 12], want(e['pre'])) and np.array_equal(succ(E)[:, 12], want(e['succ']))
+    ok &= np.array_equal(E['X'][:, rest], D['X'][:, rest]) and np.array_equal(succ(E)[:, rest], succ(D)[:, rest])
+    return report(f'10: training inputs of LQ-fullsize: column 13 = table size, inputs and successors ({len(live)} rows)', bool(ok))
 
 
 def part(D, sel):
@@ -75,6 +103,8 @@ if __name__ == '__main__':
     if sys.argv[1] == 'big':
         big()
     else:
-        ok = nosize(sys.argv[2]) if sys.argv[1] == 'nosize' else refit()
+        mode = sys.argv[1]
+        ok = {'nosize': lambda: nosize(sys.argv[2]), 'fullsize': lambda: fullsize(sys.argv[2]),
+              'column13': column13, 'refit': refit}[mode]()
         if not ok:
             raise SystemExit(1)
