@@ -1,0 +1,54 @@
+Offline learner without the remaining packet size (extra check outside the deposited plan)
+
+NS-1 | ACK | against LQ: behind (0 wins, 4 losses, 0 undecided). "Without the remaining packet size, the offline learner delivered fewer packets on time."
+NS-1 | ACK | against Nominal-table-ACK: behind (0 wins, 4 losses, 0 undecided). "Without the remaining packet size, the offline learner delivered fewer packets on time than the Nominal-table."
+NS-1 | ACK | against Fit-table-ACK: behind (0 wins, 4 losses, 0 undecided). "Without the remaining packet size, the offline learner delivered fewer packets on time than the Fit-table."
+NS-1 | ACK | against Time-table-ACK: ahead (4 wins, 0 losses, 0 undecided). "Without the remaining packet size, the offline learner still led over the Time-table."
+NS-1 | ACK | against Rule: ahead (4 wins, 0 losses, 0 undecided). "Without the remaining packet size, the offline learner still led over the Rule."
+NS-2 | RX | against LQ: not settled (0 wins, 3 losses, 1 undecided). "Hiding the remaining packet size had no consistent effect on the offline learner."
+NS-2 | RX | against Nominal-table-RX: behind (0 wins, 4 losses, 0 undecided). "Without the remaining packet size, the offline learner delivered fewer packets on time than the Nominal-table."
+NS-2 | RX | against Fit-table-RX: behind (0 wins, 4 losses, 0 undecided). "Without the remaining packet size, the offline learner delivered fewer packets on time than the Fit-table."
+NS-2 | RX | against Time-table-RX: ahead (4 wins, 0 losses, 0 undecided). "Without the remaining packet size, the offline learner still led over the Time-table."
+NS-2 | RX | against Table-RX: ahead (4 wins, 0 losses, 0 undecided). "Without the remaining packet size, the offline learner still led over the Table-RX."
+NS-3 | ACK | Nominal-table-ACK vs Fit-table-ACK: loss. "The rule also lost on-time packets when it knew only the full packet size."
+NS-3 | RX | Nominal-table-RX vs Fit-table-RX: loss. "The rule also lost on-time packets when it knew only the full packet size."
+
+Means, % (original on-time ratio | RX ratio):
+LQ | 71.12 | 83.56
+LQ-hid | 70.26 | 82.97
+Nominal-table-ACK | 71.94 | 83.17
+Nominal-table-RX | 68.78 | 84.85
+Fit-table-ACK | 72.70 | 83.99
+Fit-table-RX | 65.92 | 86.39
+Fit-rule-ACK | 71.98 | 83.60
+Fit-rule-RX | 69.78 | 85.99
+Time-table-ACK | 61.10 | 76.54
+Time-table-RX | 56.89 | 80.51
+Rule | 59.85 | 78.28
+Table-RX | - | 80.17
+
+2 x 2, ACK count, %:
+group | remaining size not used | remaining size used
+Rules | Rule 59.85; Time-table 61.10; Nominal-table 71.94 | Fit-rule 71.98; Fit-table 72.70
+Offline learner | LQ-hid 70.26 | LQ 71.12
+
+2 x 2, RX count, %:
+group | remaining size not used | remaining size used
+Rules | Table-RX 80.17; Time-table 80.51; Nominal-table 84.85 | Fit-rule 85.99; Fit-table 86.39
+Offline learner | LQ-hid 82.97 | LQ 83.56
+
+Share of the lead that is left (R = Rule for ACK, Table-RX for RX):
+ACK | learner, (LQ-hid - R) / (LQ - R): 0.92
+ACK | rule, (Nominal-table - R) / (Fit-table - R): 0.94
+RX | learner, (LQ-hid - R) / (LQ - R): 0.83
+RX | rule, (Nominal-table - R) / (Fit-table - R): 0.75
+
+Share sent with the smallest fitting CQI, open phase, % (untouched | partly sent) [decisions]:
+LQ | 45.01 | 30.67 | [36515 | 3453]
+LQ-hid | 44.99 | 10.72 | [145504 | 15368]
+Nominal-table-ACK | 45.51 | 18.18 | [36776 | 5186]
+Nominal-table-RX | 39.04 | 23.45 | [36477 | 4542]
+
+Frozen Nominal-tables (8 ranges of g x 4 age ranges), calibration scores and search ends:
+Nominal-table-ACK | calibration 72.653 | ended by itself | start kept 1 | cells searched 18 of 32 | table [[-4, -4, -4, -4], [-3, -3, -3, -3], [-2, -2, -2, -4], [-1, -1, -1, -4], [0, 0, 0, -4], [1, -1, 1, -4], [-4, 0, 0, -2], [1, 2, 2, -4]]
+Nominal-table-RX | calibration 85.351 | ended by itself | start kept 2 | cells searched 23 of 32 | table [[-4, -2, -2, -2], [-3, -2, -2, -2], [-2, -2, -2, -2], [-1, -4, -3, -4], [0, -2, -4, -3], [-2, -3, -3, -3], [-1, -1, -2, -2], [1, 1, -3, 0]]

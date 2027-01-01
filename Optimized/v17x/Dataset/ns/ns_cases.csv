@@ -1,0 +1,4 @@
+stage,description,cases,rows,tests,prereg,source
+NS-1,Learner without the remaining packet size; original count; extra check outside the deposited plan,5,5,20,paper/proposals/NS_hidden_packet_size_plan.md,Optimized/v17x/Dataset/ns/ns_results.csv
+NS-2,Learner without the remaining packet size; RX count; extra check outside the deposited plan,5,5,20,paper/proposals/NS_hidden_packet_size_plan.md,Optimized/v17x/Dataset/ns/ns_results.csv
+NS-3,Nominal-table against Fit-table; both counts; extra check outside the deposited plan,2,2,2,paper/proposals/NS_hidden_packet_size_plan.md,Optimized/v17x/Dataset/ns/ns_results.csv
